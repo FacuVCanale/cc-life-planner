@@ -20,6 +20,7 @@ Cada slash command edita sólo sus archivos. No mezclar.
 
 | Comando / skill | Lee | Escribe |
 |---|---|---|
+| `/onboarding` (onboarding) | `state/*.md` (para detectar contenido existente) | `state/context.md`, `state/goals.md`, `state/tasks.md` (incremental, con confirmación si hay contenido) |
 | `/plan-hoy` (planner-diario) | `state/*.md`, `log/` últimos 7d, Google Calendar | `plans/YYYY-MM-DD.md`, `plans/YYYY-MM-DD.json` |
 | `/capturar` (capturador) | `state/tasks.md`, `state/goals.md` | `state/tasks.md` o `state/goals.md` o `state/inbox.md` |
 | `/log` (logueador) | `plans/YYYY-MM-DD.json` (para inferir task_id) | `log/YYYY-MM-DD.json`, `log/YYYY-MM-DD.md` |

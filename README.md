@@ -17,28 +17,40 @@ Incluye un viewer web local que muestra el plan del día como timeline tipo Goog
 ```bash
 gh repo clone <tu-fork-o-este-repo> cc-life-planner
 cd cc-life-planner
-
-# Copiá los ejemplos a state/ para arrancar
-cp examples/tasks.example.md state/tasks.md
-cp examples/goals.example.md state/goals.md
-cp examples/context.example.md state/context.md
-
-# Editá esos archivos con tu data real
-# Después abrí Claude Code en este directorio:
 claude
 ```
 
-Para el viewer:
+Adentro de Claude Code, corré:
+
+```
+/onboarding
+```
+
+Te lleva paso a paso por las preguntas necesarias para poblar `state/context.md`, `state/goals.md` y `state/tasks.md`. ~10 minutos. Después corré `/plan-hoy` y ya tenés tu primer plan.
+
+Para el viewer (en otra terminal):
 
 ```bash
 node viewer/serve.js
 # abrí http://localhost:5173
 ```
 
+### Setup manual (alternativa)
+
+Si preferís editar los archivos vos:
+
+```bash
+cp examples/tasks.example.md state/tasks.md
+cp examples/goals.example.md state/goals.md
+cp examples/context.example.md state/context.md
+# editá cada uno con tu data real
+```
+
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
+| `/onboarding` | Guía interactiva paso a paso para poblar `state/` desde cero. Empezá por acá. |
 | `/plan-hoy` | Genera el plan del día con justificaciones, escribe `plans/*.md`, `plans/*.json`. |
 | `/capturar <texto>` | Agrega una tarea a `tasks.md` con formato canónico. Si falta info, va a `inbox.md`. |
 | `/log [texto]` | Registra avance del día en `log/YYYY-MM-DD.json`. |
