@@ -2,11 +2,16 @@
 
 ## Recurrentes (clases / reuniones / no negociables)
 
-- Lunes 11:00–13:00: Clase Ing. Soft (presencial)
-- Miércoles 11:00–13:00: Clase Ing. Soft (presencial)
-- Martes 14:00–16:00: Lab Robótica (presencial)
-- Jueves 14:00–16:00: Lab Robótica (presencial)
-- Viernes 09:00–10:00: Standup Alethia (remoto)
+Anotá `(attention: full | partial | passive)` después del título si querés que el planner pueda meter tareas concurrentes:
+- **full** (default): atención total, no concurrente.
+- **partial**: podés hacer admin/shallow al mismo tiempo.
+- **passive**: podés hacer cualquier cosa al mismo tiempo (incluso deep work).
+
+- Lunes 11:00–13:00: Clase Ing. Soft (presencial) (attention: passive)
+- Miércoles 11:00–13:00: Clase Ing. Soft (presencial) (attention: passive)
+- Martes 14:00–16:00: Lab Robótica (presencial) (attention: full)
+- Jueves 14:00–16:00: Lab Robótica (presencial) (attention: full)
+- Viernes 09:00–10:00: Standup Alethia (remoto) (attention: partial)
 
 ## Ventanas de energía
 

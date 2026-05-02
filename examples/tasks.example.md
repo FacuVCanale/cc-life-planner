@@ -30,3 +30,6 @@ Agrupadas por proyecto/tema. Cada tarea: `- [ ] título (id: slug) — vence YYY
 
 - [ ] Renovar licencia conducir (id: licencia) — vence 2026-05-30 — est 2h — energía: admin — depende: nada
 - [ ] Agendar dentista (id: dentista) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
+- [ ] Mirar paper de embriones (id: paper-embriones) — vence TBD — est TBD — energía: shallow — depende: nada
+  <!-- TBD: el planner usa default por energía (shallow → 0.75h) y la marca con * en el plan -->
+

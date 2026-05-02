@@ -32,8 +32,8 @@ Ejemplo:
 
 Reglas:
 - `id`: slug kebab-case, único en todo `tasks.md`. Inferí desde el proyecto y el título: `alethia-auth`, `tp-rob-3`, `quent-deploy`.
-- `vence`: ISO. **Obligatorio**. Si el usuario no dijo cuándo, preguntá. Si no sabe → mandá a `inbox.md`.
-- `est`: estimación en horas. **Obligatorio**. Si no sabe, preguntá; si sigue sin saber → estimación gruesa con flag `~` (e.g. `~2h`) y mencionalo.
+- `vence`: ISO. **Obligatorio**. Si el usuario no dijo cuándo, preguntá. Si no sabe → guardá con `vence: TBD` (no la mandes a inbox — sigue siendo una tarea, solo sin urgencia).
+- `est`: estimación en horas. Si no sabe, **guardá `est: TBD`**. El planner aplica un default por energía (deep=2h, shallow=0.75h, admin=0.25h) y la marca con asterisco en el plan. Cuando el usuario sepa el real, corre `/capturar` para actualizarla.
 - `energía`: deep / shallow / admin. Default `shallow` si no es claro.
 - `depende`: id de otra tarea, o `nada`.
 

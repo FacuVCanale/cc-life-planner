@@ -101,6 +101,9 @@
     const cats = state.plan.categories || {};
     const actuals = actualByTaskId();
     const entries = entryByTaskId();
+    const layout = computeLayout(state.plan.blocks || []);
+    const titleByBlockId = {};
+    for (const b of state.plan.blocks || []) if (b.id) titleByBlockId[b.id] = b.title;
 
     for (const block of state.plan.blocks || []) {
       const startMin = timeStrToMin(block.start);
@@ -114,6 +117,15 @@
       el.className = 'tl-block' + (block.type === 'calendar' ? ' calendar' : '') + (expandedNow ? ' expanded' : '');
       el.style.top = `${top}px`;
       el.style.height = `${Math.max(height, 28)}px`;
+
+      // lane positioning para bloques que se superponen (vía CSS vars en styles.css)
+      const lane = layout.get(block) || { lane: 0, total: 1 };
+      if (lane.total > 1) {
+        el.style.setProperty('--lane', lane.lane);
+        el.style.setProperty('--total', lane.total);
+        el.classList.add('concurrent');
+      }
+
       const color = cats[block.category] || '#64748b';
       el.style.borderLeftColor = color;
       el.style.background = `linear-gradient(to right, ${hexToRgba(color, 0.15)}, var(--surface-2) 30%)`;
@@ -128,10 +140,22 @@
         badgeHtml = `<span class="tl-block-badge ${cls}">${actual}min · ${sign}${Math.round(diffPct)}%</span>`;
       }
 
+      // marcadores extra: estimación default + concurrente
+      let extras = '';
+      const estStar = block.estimated_hours_default ? '<span class="tl-block-mark" title="estimación default — refinala con /capturar">*</span>' : '';
+      if (block.concurrent_with) {
+        const otherTitle = titleByBlockId[block.concurrent_with] || block.concurrent_with;
+        extras += `<div class="tl-block-concurrent" title="concurrente con ${escapeHtml(otherTitle)}">↗ con: ${escapeHtml(otherTitle)}</div>`;
+      }
+      if (block.attention && block.attention !== 'full' && block.type === 'calendar') {
+        extras += `<div class="tl-block-attention">attention: ${escapeHtml(block.attention)}</div>`;
+      }
+
       const detailHtml = expandedNow ? renderDetail(block, entries[block.task_id]) : '';
       el.innerHTML = `
-        <div class="tl-block-title">${escapeHtml(block.title)}${badgeHtml}</div>
+        <div class="tl-block-title">${escapeHtml(block.title)}${estStar}${badgeHtml}</div>
         <div class="tl-block-time">${block.start}–${block.end} · ${escapeHtml(block.category || '')}</div>
+        ${extras}
         ${detailHtml}
       `;
 
@@ -144,6 +168,36 @@
       }
       tl.appendChild(el);
     }
+  }
+
+  // Asigna a cada bloque {lane, total} para superposiciones.
+  // Bloques que se solapan (transitivamente) en el tiempo comparten un "grupo"
+  // y se reparten el ancho horizontalmente.
+  function computeLayout(blocks) {
+    const items = blocks
+      .map((b, i) => ({ b, i, startMin: timeStrToMin(b.start), endMin: timeStrToMin(b.end) }))
+      .sort((a, b) => a.startMin - b.startMin || a.i - b.i);
+
+    const groups = [];
+    for (const it of items) {
+      let merged = false;
+      for (const g of groups) {
+        if (g.maxEnd > it.startMin) {
+          g.items.push(it);
+          g.maxEnd = Math.max(g.maxEnd, it.endMin);
+          merged = true;
+          break;
+        }
+      }
+      if (!merged) groups.push({ items: [it], maxEnd: it.endMin });
+    }
+
+    const layout = new Map();
+    for (const g of groups) {
+      const total = g.items.length;
+      g.items.forEach((it, lane) => layout.set(it.b, { lane, total }));
+    }
+    return layout;
   }
 
   function renderDetail(block, entry) {

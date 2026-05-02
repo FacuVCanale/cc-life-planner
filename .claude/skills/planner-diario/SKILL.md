@@ -31,6 +31,44 @@ slack_dias = (deadline - hoy) - (estimacion_horas * factor_optimismo) / horas_di
 - `horas_disponibles_por_dia` default: **5h** de trabajo efectivo (descontando clases, comidas, transición).
 - Slack negativo o < 1 día → **prioridad máxima**, va arriba aunque incomode.
 
+### 1b. Estimaciones faltantes (`est: TBD`)
+
+Si una tarea tiene `est: TBD` o no tiene estimación, **no preguntes mid-flight** ni la dejes fuera. Aplicá un default según `energía`:
+
+| energía | default est |
+|---|---|
+| deep | 2h |
+| shallow | 0.75h |
+| admin | 0.25h |
+
+En el JSON marcala con `"estimated_hours_default": true`. En el texto del chat mostrala con un asterisco (`est 2h*`) y agregá una línea al final del plan: `* estimaciones default — refinalas con /capturar cuando tengas más info`.
+
+Estas tareas **sí participan del ranking** (con el default). Si después el usuario edita `tasks.md` con un valor real, el próximo `/plan-hoy` lo usa.
+
+### 1c. Bloques concurrentes (atención compartida)
+
+Algunos eventos del calendar permiten hacer otra cosa al mismo tiempo. Se modelan con un atributo `attention` en `state/context.md`:
+
+```markdown
+- Lunes 11:00–13:00: Clase Ing. Soft (attention: passive)
+- Martes 14:00–16:00: Lab Robótica (attention: full)
+- Viernes 09:00–10:00: Standup Alethia
+```
+
+Niveles:
+- **full** (default si no se especifica): atención total, no concurrente.
+- **partial**: podés hacer admin / shallow ligero al mismo tiempo (mails, captura de tareas), no deep work.
+- **passive**: podés hacer cualquier cosa al mismo tiempo (incluso deep).
+
+Cuando un evento tiene `attention: partial | passive`, el planner **puede** schedular una tarea concurrente:
+
+- En el bloque del calendar: agregá `"attention": "passive"` y `"id": "<slug>"` (e.g., `"calendar-clase-ing-soft"`).
+- En el bloque de la tarea concurrente: mismo `start`/`end` (o subset del slot del calendar) + `"concurrent_with": "<calendar-id>"`.
+- En `justification.why_order` mencionalo: `"concurrente con clase Ing. Soft (attention: passive)"`.
+- Limitación: una tarea concurrente solo puede ir contra eventos `partial` (si energía: shallow/admin) o `passive` (cualquier energía). No metas deep work contra `partial`.
+
+Si el usuario tiene poco margen de tiempo en el día, priorizá usar slots concurrentes para tareas que no entrarían de otra forma — es ganancia neta.
+
 ### 2. Score de prioridad
 
 Combina slack con alineación a goals y otros factores:
@@ -149,6 +187,46 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
         "why_order": "única ventana >90min hoy"
       },
       "source": "tasks.md"
+    },
+    {
+      "start": "11:00",
+      "end": "13:00",
+      "type": "calendar",
+      "category": "calendar",
+      "title": "Clase Ing. Soft",
+      "id": "calendar-clase-ing-soft",
+      "attention": "passive",
+      "source": "context.md"
+    },
+    {
+      "start": "11:00",
+      "end": "12:30",
+      "type": "shallow",
+      "category": "alethia",
+      "title": "Triage de tickets",
+      "task_id": "alethia-triage",
+      "estimated_hours": 1,
+      "concurrent_with": "calendar-clase-ing-soft",
+      "justification": {
+        "why_today": "se acumularon 12 tickets esta semana",
+        "why_order": "concurrente con clase Ing. Soft (attention: passive)"
+      },
+      "source": "tasks.md"
+    },
+    {
+      "start": "14:00",
+      "end": "15:30",
+      "type": "deep_work",
+      "category": "personal",
+      "title": "Quent auth flow",
+      "task_id": "quent-auth",
+      "estimated_hours": 2,
+      "estimated_hours_default": true,
+      "justification": {
+        "why_today": "avanza goal mediano 'v1 Quent' sin actividad esta semana",
+        "why_order": "post-comida pero ventana suficiente"
+      },
+      "source": "tasks.md"
     }
   ],
   "deferred": [
@@ -168,10 +246,19 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
 }
 ```
 
+**Notas del schema**:
+- `id` en bloques de calendar: necesario si otros bloques referencian con `concurrent_with`. Slug determinístico desde el título (e.g., `calendar-<slug>`).
+- `attention`: `full` (default) | `partial` | `passive`. Solo en bloques de calendar.
+- `concurrent_with`: id del bloque "padre" (típicamente el calendar event). Solo se permite si el padre tiene `attention: partial` (entonces el hijo debe ser `shallow`/`admin`) o `passive` (cualquier energía).
+- `estimated_hours_default: true`: marca tareas que no tenían `est` en `tasks.md` y se les aplicó default por energía. El viewer lo muestra con un asterisco.
+
 ## Reglas duras
 
 - **No** generes plan sin justificación por bloque.
-- **No** plantees agendas minuto-a-minuto sin buffer.
-- **No** ignores eventos del calendar — son inamovibles.
-- **No** inventes deadlines o estimaciones que no estén en `tasks.md`. Si faltan, preguntá al usuario antes de planificar.
+- **No** plantees agendas minuto-a-minuto sin buffer (excepto bloques concurrentes que comparten slot por diseño).
+- **No** ignores eventos del calendar con `attention: full` — son inamovibles.
+- **No** metas tareas concurrentes contra eventos `attention: full`.
+- **No** metas deep work concurrente contra eventos `attention: partial` (solo shallow/admin).
+- **No** inventes deadlines que no estén en `tasks.md`. Si faltan, preguntá.
+- **Estimaciones faltantes**: aplicá default por energía (sección 1b), no preguntes mid-flight.
 - **Siempre** escribí los dos archivos: `plans/YYYY-MM-DD.md` y `plans/YYYY-MM-DD.json`. El viewer depende del JSON.

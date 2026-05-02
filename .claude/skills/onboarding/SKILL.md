@@ -30,6 +30,14 @@ Hacé estas preguntas, **en grupos lógicos** (no una por una):
 **Grupo A — clases / reuniones recurrentes**:
 > ¿Tenés clases o reuniones recurrentes en la semana? Tirámelas con día y horario, ej "lunes 11–13 clase Ing Soft, viernes 9–10 standup". Si no tenés ninguna, decí "ninguna".
 
+Después, **una pregunta de seguimiento** sobre concurrencia (saltala si dijo "ninguna"):
+> ¿Alguna de esas requiere atención completa, parcial, o podés hacer otra cosa al mismo tiempo? Default: todas requieren atención completa. Decime cuáles cambian. Niveles:
+> - **full** (default): atención total, no concurrente.
+> - **partial**: podés hacer admin/shallow al mismo tiempo (mails, captura).
+> - **passive**: podés hacer cualquier cosa (incluso deep work).
+
+Marcá la anotación en el archivo: `(attention: passive)` después del título del evento.
+
 **Grupo B — ventanas de energía**:
 > ¿Cuándo rendís mejor para trabajo de concentración (deep work)? Default que asumo: mañanas 8–11 alta energía, post-comida media, noche baja. ¿Cambiás algo o lo dejás así?
 
@@ -44,8 +52,9 @@ Formato de `state/context.md`:
 # Contexto
 
 ## Recurrentes
-- Lunes 11:00–13:00: Clase Ing. Soft
-- Viernes 09:00–10:00: Standup Alethia
+- Lunes 11:00–13:00: Clase Ing. Soft (attention: passive)
+- Martes 14:00–16:00: Lab Robótica (attention: full)
+- Viernes 09:00–10:00: Standup Alethia (attention: partial)
 
 ## Ventanas de energía
 - Mañanas (08:00–11:00): alta energía, deep work
@@ -57,6 +66,8 @@ Formato de `state/context.md`:
 - Viernes termino a las 17:00
 - Buffer mínimo entre bloques: 15min
 ```
+
+Si no se especifica `(attention: ...)`, asume `full`.
 
 ### Etapa 2 — `state/goals.md` (objetivos)
 
@@ -102,8 +113,8 @@ Después, **por cada proyecto**, una pregunta única:
 Reglas de captura:
 - Inferí `id` (slug kebab-case): `tp-rob-3`, `alethia-pr-juan`, `quent-auth`.
 - Resolvé deadlines relativos a fecha absoluta ISO usando hoy del sistema.
-- Si falta deadline o est y el usuario dice "no sé": guardalas igual con `vence: TBD` y `est: TBD` — el planner las salta hasta que se completen, pero no se pierden.
-- `energía` default: deep si est ≥ 1h, shallow si < 1h, admin si es trámite.
+- Si falta deadline o est y el usuario dice "no sé": guardalas igual con `vence: TBD` y `est: TBD`. **Importante**: el planner aplica defaults por energía a las que tienen `est: TBD` (deep=2h, shallow=0.75h, admin=0.25h), no las descarta. Cuando sepas el real, refinalas con `/capturar`.
+- `energía` default: deep si est ≥ 1h, shallow si < 1h, admin si es trámite. Si el usuario no dijo el tipo, asumí shallow.
 - `depende`: solo si el usuario lo menciona explícito; default `nada`.
 
 Formato:

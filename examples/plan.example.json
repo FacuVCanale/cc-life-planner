@@ -47,7 +47,24 @@
       "type": "calendar",
       "category": "calendar",
       "title": "Clase Ing. Soft",
+      "id": "calendar-clase-ing-soft",
+      "attention": "passive",
       "source": "context.md"
+    },
+    {
+      "start": "11:00",
+      "end": "12:30",
+      "type": "shallow",
+      "category": "alethia",
+      "title": "Triage tickets Alethia",
+      "task_id": "alethia-triage",
+      "estimated_hours": 1,
+      "concurrent_with": "calendar-clase-ing-soft",
+      "justification": {
+        "why_today": "se acumularon 12 tickets nuevos esta semana",
+        "why_order": "concurrente con clase Ing. Soft (attention: passive)"
+      },
+      "source": "tasks.md"
     },
     {
       "start": "14:00",
@@ -76,6 +93,21 @@
       "justification": {
         "why_today": "quick win, lo venís pateando 3 días",
         "why_order": "energía baja después del deep work"
+      },
+      "source": "tasks.md"
+    },
+    {
+      "start": "17:00",
+      "end": "17:45",
+      "type": "shallow",
+      "category": "personal",
+      "title": "Mirar paper de embriones",
+      "task_id": "paper-embriones",
+      "estimated_hours": 0.75,
+      "estimated_hours_default": true,
+      "justification": {
+        "why_today": "tarea sin est concreto; default por energía (shallow=0.75h)",
+        "why_order": "energía baja, lectura ligera"
       },
       "source": "tasks.md"
     }

@@ -39,9 +39,15 @@ Regla: si una skill necesita modificar un archivo fuera de su columna "escribe",
 
 Cuando `/plan-hoy` genera un plan, **siempre** escribe los dos archivos:
 - `plans/YYYY-MM-DD.md` — texto humano con justificaciones.
-- `plans/YYYY-MM-DD.json` — data estructurada (schema en `.claude/skills/planner-diario/SKILL.md`).
+- `plans/YYYY-MM-DD.json` — data estructurada (schema completo en `.claude/skills/planner-diario/SKILL.md`).
 
 El viewer **sólo** consume el JSON. Si tocás el schema, actualizá también el viewer y `examples/plan.example.json`.
+
+Campos no obvios de un block:
+- `id` (opcional, requerido si otro block referencia con `concurrent_with`): slug determinístico para identificar el bloque.
+- `attention` (solo en bloques `type: calendar`): `full` | `partial` | `passive`. Default `full`.
+- `concurrent_with` (opcional): id del block padre con el que comparte slot. Solo permitido si el padre tiene `attention: partial` (hijo debe ser shallow/admin) o `passive` (cualquier energía).
+- `estimated_hours_default: true` (opcional): la estimación se aplicó por default según energía porque la tarea tenía `est: TBD`. El viewer la muestra con asterisco.
 
 ## Categorías
 
