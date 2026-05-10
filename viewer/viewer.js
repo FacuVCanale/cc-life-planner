@@ -1,8 +1,8 @@
 // cc-life-planner viewer — vista del día
 (() => {
   const TIMELINE_START = 7 * 60;  // 07:00
-  const TIMELINE_END = 23 * 60;   // 23:00
-  const PX_PER_MIN = 1.0;         // 1px = 1min → ~960px total
+  const TIMELINE_END = 26 * 60;   // 02:00 del día siguiente — soporta bloques que cruzan medianoche
+  const PX_PER_MIN = 1.0;         // 1px = 1min → ~1140px total
 
   const state = {
     currentDate: todayISO(),
@@ -15,7 +15,7 @@
   function todayISO() { return new Date().toISOString().slice(0, 10); }
 
   function timeStrToMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
-  function minToStr(m) { return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+  function minToStr(m) { const h = Math.floor(m / 60) % 24; return `${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
   function shiftDate(iso, days) {
     const d = new Date(iso + 'T12:00:00-03:00');
     d.setDate(d.getDate() + days);
@@ -107,7 +107,8 @@
 
     for (const block of state.plan.blocks || []) {
       const startMin = timeStrToMin(block.start);
-      const endMin = timeStrToMin(block.end);
+      let endMin = timeStrToMin(block.end);
+      if (endMin <= startMin) endMin += 1440; // bloque que cruza medianoche
       if (endMin < TIMELINE_START || startMin > TIMELINE_END) continue;
       const top = (Math.max(startMin, TIMELINE_START) - TIMELINE_START) * PX_PER_MIN;
       const height = (Math.min(endMin, TIMELINE_END) - Math.max(startMin, TIMELINE_START)) * PX_PER_MIN;
@@ -175,7 +176,7 @@
   // y se reparten el ancho horizontalmente.
   function computeLayout(blocks) {
     const items = blocks
-      .map((b, i) => ({ b, i, startMin: timeStrToMin(b.start), endMin: timeStrToMin(b.end) }))
+      .map((b, i) => { const sm = timeStrToMin(b.start); let em = timeStrToMin(b.end); if (em <= sm) em += 1440; return { b, i, startMin: sm, endMin: em }; })
       .sort((a, b) => a.startMin - b.startMin || a.i - b.i);
 
     const groups = [];
@@ -254,7 +255,7 @@
     if (log.entries.length > 0) {
       const actuals = actualByTaskId();
       let plannedMin = 0;
-      for (const b of state.plan.blocks || []) if (b.task_id) plannedMin += timeStrToMin(b.end) - timeStrToMin(b.start);
+      for (const b of state.plan.blocks || []) if (b.task_id) { const sm = timeStrToMin(b.start); let em = timeStrToMin(b.end); if (em <= sm) em += 1440; plannedMin += em - sm; }
       const actualMin = log.entries.reduce((s, e) => s + (Number(e.time_spent_min) || 0), 0);
       const done = log.entries.filter((e) => e.status === 'done').length;
       const total = (state.plan.blocks || []).filter((b) => b.task_id).length;
@@ -299,7 +300,7 @@
     const taskId = form.dataset.taskId;
     const formData = new FormData(form);
     const planned = (() => {
-      for (const b of state.plan.blocks || []) if (b.task_id === taskId) return timeStrToMin(b.end) - timeStrToMin(b.start);
+      for (const b of state.plan.blocks || []) if (b.task_id === taskId) { const sm = timeStrToMin(b.start); let em = timeStrToMin(b.end); if (em <= sm) em += 1440; return em - sm; }
       return 0;
     })();
     // tomamos el valor actual del input como TOTAL deseado, no incremento
