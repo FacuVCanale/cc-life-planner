@@ -15,9 +15,35 @@ Lee estos archivos antes de planificar:
 2. `state/goals.md` — objetivos en tres horizontes.
 3. `state/context.md` — restricciones recurrentes (clases, reuniones), patrones de energía.
 4. `log/*.json` últimos 7 días — para calibrar factor de optimismo.
-5. Google Calendar de hoy (vía MCP `mcp__claude_ai_Google_Calendar__*`) — eventos inamovibles.
+5. Google Calendar **de hoy + 6 días siguientes** (vía MCP `mcp__claude_ai_Google_Calendar__*`, calendarios `facundovcanale@gmail.com` + `Universidad`). Hoy son eventos inamovibles; los próximos 6 días son contexto para decidir qué patear y qué adelantar.
 
 ## Metodología
+
+### 0. Determinar hora de arranque del plan
+
+Antes de schedular, leé la **hora actual del sistema** (Bash: `date +%H:%M` en bash o `Get-Date -Format HH:mm` en PowerShell). Comparala con el `floor de jornada` definido en `state/context.md` (default: `11:00`).
+
+- Si **hora_actual < floor**: el plan arranca en `floor` (sigue la regla de morning routine).
+- Si **hora_actual >= floor**: el plan arranca en `hora_actual` redondeada al siguiente cuarto de hora (ej. 14:23 → 14:30, 17:02 → 17:15). **No** empieces antes de la hora actual — ya pasó.
+
+Esto evita generar planes que arranquen "a las 11:00" cuando son las 16:00. Las horas anteriores no entran al plan ni siquiera como deferred — simplemente no existieron como ventana planificable.
+
+Caso borde: si la hora actual deja menos de 1.5h hasta el cierre razonable del día (~22:30), avisá al usuario que el día ya está casi consumido y proponé schedular sólo quick-wins (admin/shallow), no deep work.
+
+### 0b. Modo urgencia (override del floor / cierre)
+
+Cuando la carga real (estimada × factor) **no entra** en la jornada normal y hay un deadline duro a ≤24h, el plan puede romper los límites de jornada. El usuario lo prefiere antes que sacrificar la entrega.
+
+Reglas del override:
+
+- **Preferencia del usuario: estirar la noche, no adelantar la mañana.** Acostarse 01:00–04:00 le cuesta menos que levantarse 07:00. Aplicar overrides en este orden:
+  1. Empujar cierre del día hasta **02:00** del día siguiente.
+  2. Recién si eso no alcanza, considerar arrancar antes del floor (10:00, 09:00, 08:00…) — sólo en último recurso.
+- **Aplica solo en urgencia real**: deadline ≤24h + carga > capacidad normal. No usar para "mejor terminar antes" o tareas con holgura.
+- **Avisar explícitamente** en `strategic_recommendations` que el plan rompe rutina, citando el motivo: *"Modo urgencia activado: deadline X mañana 11:00, carga 17h reales en 10h netas; cierre extendido a 01:30"*.
+- **Sueño consecuencia**: si el cierre extendido come horas de sueño bajo el target de 8h, flagealo. El usuario decide si compensa con siesta o duerme menos esa noche.
+- **Recuperación al día siguiente**: si rompiste rutina hoy, en el plan de mañana sugerí carga liviana en la primera mitad del día (recuperar sueño + arranque más tardío que el floor habitual).
+- **Spillover del día siguiente**: si un bloque del plan de hoy cruza medianoche (ej. `23:45–01:15`), **también** generá `plans/YYYY-MM-DD.json` del día siguiente con un bloque "cola" de `00:00–HH:MM` que referencia el mismo `task_id` y agrega `"spillover_from": "<fecha>"`. Marcá ese plan del día siguiente con `"preliminary": true` — `/plan-hoy` mañana lo sobrescribe con la versión completa. Sin esto, el viewer no muestra la cola en el día siguiente.
 
 ### 1. Calcular slack por tarea
 
@@ -68,6 +94,22 @@ Cuando un evento tiene `attention: partial | passive`, el planner **puede** sche
 - Limitación: una tarea concurrente solo puede ir contra eventos `partial` (si energía: shallow/admin) o `passive` (cualquier energía). No metas deep work contra `partial`.
 
 Si el usuario tiene poco margen de tiempo en el día, priorizá usar slots concurrentes para tareas que no entrarían de otra forma — es ganancia neta.
+
+### 1d. Mirar la semana antes de schedular
+
+Antes de elegir qué entra hoy, armá mentalmente (o en scratch) la **carga de los próximos 7 días**:
+
+- Para cada día de hoy → hoy+6, sumá: horas de calendar (clases + eventos), horas estimadas de tareas que vencen ese día, horas disponibles netas.
+- Identificá los **días apretados** (carga > horas disponibles) y los **días con aire**.
+
+Usá esa vista para decidir mejor:
+
+- **Adelantar**: si una tarea vence el viernes pero el martes está vacío y el jueves saturado, conviene meterla martes — no esperar al filo.
+- **Patear**: si una tarea vence en 3 días y los 3 días están llenos, no la pateés a "mañana" sin chequear que mañana también está saturado. Buscá el primer día con aire real.
+- **Distribuir splits**: una tarea de 8h con deadline en 4 días no debería ir entera el día 1 si los días 2-3 tienen huecos — repartila.
+- **Detectar conflictos no obvios**: dos tareas que vencen el mismo día compiten por el mismo slot — si ya viste la semana, podés mover una al día previo.
+
+En las recomendaciones estratégicas mencioná explícitamente la lectura de la semana cuando justifique una decisión: *"adelanté X al lunes porque el jueves vas a tener clase + entrega Y"*.
 
 ### 2. Score de prioridad
 
