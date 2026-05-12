@@ -80,3 +80,7 @@ viewer/     server Node + frontend vanilla              (commiteado)
 ## Privacidad
 
 Todos los archivos con tu data personal (`state/`, `plans/`, `log/`, `reviews/`) están en `.gitignore`. El repo es público pero tu data nunca se sube. Sólo se commitean templates, código del viewer, y skills.
+
+## Sync entre dispositivos (opcional)
+
+Si querés tener tu data en más de una PC y, de paso, usarla como base de conocimiento navegable, podés mover esas carpetas a un Obsidian vault y sincronizarlas con un repo privado. Setup en ~10 minutos, gratis. Ver [`docs/SYNC.md`](docs/SYNC.md).
