@@ -71,9 +71,14 @@ Mostrá:
 
 ## Regeneración del `.md`
 
-Después de cada upsert, regenerá `log/YYYY-MM-DD.md`:
+Después de cada upsert, regenerá `log/YYYY-MM-DD.md`. **Debe quedar byte-idéntico** a lo que produce
+`regenLogMd()` en `viewer/serve.js` (ambos regeneran la misma vista desde el JSON):
 
 ```markdown
+---
+tipo: log
+capa: fecha
+---
 # Log 2026-05-02
 
 ## tp-rob-3 — TP Robótica fase 3
@@ -84,10 +89,19 @@ Después de cada upsert, regenerá `log/YYYY-MM-DD.md`:
 - 11:30 · done · 15min
 
 ---
-**Resumen**: 160min loggeados · 1 done · 0 partial · 0 deferred
+**Resumen**: 160min loggeados · 1 done · 0 partial · 0 deferred · 0 skipped
+
+**Módulos:** [[uni-robotica]]
 ```
 
 El título de cada sección lo sacás de `plans/YYYY-MM-DD.json` (campo `title` del bloque con ese `task_id`). Si no está en el plan (ad-hoc), usá un placeholder o pediselo al usuario.
+
+Reglas del render (igual que el viewer):
+- **Frontmatter** `tipo: log` / `capa: fecha` al tope (marca la capa "fecha" del grafo).
+- **Footer `**Módulos:**`**: módulos únicos (en orden de aparición) de las entries loggeadas. El módulo de
+  cada entry sale de `block.module` del plan JSON para ese `task_id`. Linkeá sólo al módulo — nunca a otras
+  fechas ni a tasks. Si ninguna entry tiene módulo (todo ad-hoc / sin plan), **omití** la línea del footer.
+- Si una task no tiene `module` en el plan, no contribuye al footer (no inventes módulo).
 
 ## Output al usuario
 

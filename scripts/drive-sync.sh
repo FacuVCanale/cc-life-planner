@@ -27,7 +27,7 @@ if [ "$DIRECTION" != "push" ] && [ "$DIRECTION" != "pull" ]; then
 fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-FOLDERS=(state plans log reviews)
+FOLDERS=(state plans log reviews temas)
 STAMP="$(date +%Y-%m-%d_%H%M%S)"
 
 # Sanity: el remote existe?
@@ -49,6 +49,14 @@ for f in "${FOLDERS[@]}"; do
     src="$remote_path"
     dst="$local_path"
     backup="$REPO_ROOT/.drive-backups/$STAMP/$f"
+  fi
+
+  # En pull, si la carpeta todavía no existe en el remote (ej. `temas` recién agregada,
+  # aún sin push), saltala en vez de fallar: no hay nada que bajar.
+  if [ "$DIRECTION" = "pull" ] && ! rclone lsf "$remote_path" >/dev/null 2>&1; then
+    echo "[$DIRECTION] $f — (no existe en el remote todavía, salto)"
+    mkdir -p "$local_path"
+    continue
   fi
 
   echo "[$DIRECTION] $f"

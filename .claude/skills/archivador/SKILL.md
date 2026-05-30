@@ -40,9 +40,23 @@ Tres formas:
 
 Agrupar por la sección original (`## Costea`, `## Alethia`, etc.). Mantener la línea completa tal cual.
 
-5. Borrar esas líneas de `state/tasks.md`. Si una sección queda vacía (sin tasks), dejá el header pero agregá `- _vacía_` debajo para no romper el formato.
+5. Borrar esas líneas de `state/tasks.md`. Si una sección (`## Tema` o `### Módulo`) queda vacía, dejá el header pero agregá `- _vacía_` debajo para no romper el formato.
 
 6. Reportá: "Archivadas N tasks de M secciones."
+
+### Paso 1b — sincronizar notas-módulo (`temas/`)
+
+Las notas-módulo (`temas/<tema>/<modulo>.md`) tienen una sección `## Tasks activas` que es **vista
+derivada** de `tasks.md`. Después de archivar:
+
+1. Para cada `### Módulo` que perdió tasks, **regenerá entera** su sección `## Tasks activas` desde el
+   estado actual de `tasks.md` (no la parchees línea por línea).
+2. Si un módulo quedó con **0 tasks activas**, seteá `status: dormido` en el frontmatter de su nota (no
+   borres la nota — su conocimiento durable y los días pasados que la referencian persisten).
+3. **Nunca** edites `Brain/` ni borres notas-módulo desde acá.
+
+Si la nota-módulo no existe todavía (data vieja sin migrar), no la crees acá — es trabajo del capturador;
+sólo mencionalo en el reporte.
 
 ### Paso 2 — revisar partial/deferred
 

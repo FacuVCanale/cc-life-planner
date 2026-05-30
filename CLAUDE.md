@@ -20,15 +20,35 @@ Cada slash command edita sólo sus archivos. No mezclar.
 
 | Comando / skill | Lee | Escribe |
 |---|---|---|
-| `/onboarding` (onboarding) | `state/*.md` (para detectar contenido existente) | `state/context.md`, `state/goals.md`, `state/tasks.md` (incremental, con confirmación si hay contenido) |
-| `/archivar` (archivador) | `state/tasks.md`, `log/YYYY-MM-DD.json` (ayer) | `state/tasks.md` (remueve `[x]`), `state/tasks-archive.md` (append). Para partial/deferred consulta al user antes de editar. |
-| `/plan-hoy` (planner-diario) | `state/*.md`, `log/` últimos 7d, Google Calendar | `plans/YYYY-MM-DD.md`, `plans/YYYY-MM-DD.json`. **Invoca `archivador` antes de arrancar.** |
-| `/capturar` (capturador) | `state/tasks.md`, `state/goals.md` | `state/tasks.md` o `state/goals.md` o `state/inbox.md` |
-| `/log` (logueador) | `plans/YYYY-MM-DD.json` (para inferir task_id) | `log/YYYY-MM-DD.json`, `log/YYYY-MM-DD.md` |
-| `/revisar-semana` (revisor-semanal) | `log/` semana, `state/goals.md` | `reviews/YYYY-WW.md` |
+| `/onboarding` (onboarding) | `state/*.md` (para detectar contenido existente) | `state/context.md`, `state/goals.md`, `state/tasks.md` (incremental, con confirmación si hay contenido); **bootstrap de `temas/*.md`** (opcional) |
+| `/archivar` (archivador) | `state/tasks.md`, `log/YYYY-MM-DD.json` (ayer) | `state/tasks.md` (remueve `[x]`), `state/tasks-archive.md` (append); **regenera `## Tasks activas` de los `temas/*.md` afectados** (`status: dormido` si quedan en 0). Para partial/deferred consulta al user antes de editar. |
+| `/plan-hoy` (planner-diario) | `state/*.md`, `log/` últimos 7d, Google Calendar | `plans/YYYY-MM-DD.md` (+ sufijo/footer `[[modulo]]`), `plans/YYYY-MM-DD.json` (+ `block.module`). **Invoca `archivador` antes de arrancar.** |
+| `/capturar` (capturador) | `state/tasks.md`, `state/goals.md` | `state/tasks.md` o `state/goals.md` o `state/inbox.md`; **crea/actualiza `temas/<tema>/<modulo>.md`** |
+| `/log` (logueador) | `plans/YYYY-MM-DD.json` (para inferir task_id y `module`) | `log/YYYY-MM-DD.json`, `log/YYYY-MM-DD.md` (+ footer `[[modulo]]`) |
+| `/revisar-semana` (revisor-semanal) | `log/` semana, `state/goals.md` | `reviews/YYYY-WW.md` (+ `[[modulo/tema]]` y footer) |
 | `/revisar-objetivos` (revisor-objetivos) | `state/goals.md`, `log/` últimos 30-90d | sugiere edits a `state/goals.md` (con confirmación del usuario) |
 
 Regla: si una skill necesita modificar un archivo fuera de su columna "escribe", **pedí confirmación al usuario** antes de tocar.
+
+## Capa de conocimiento (`temas/`) y grafo de Obsidian
+
+El repo está symlinkeado a un vault de Obsidian. Para que el grafo sea útil (y no una nube de nodos-fecha),
+hay una jerarquía de notas-MOC en `temas/`: **categoría → tema → módulo**. Reglas:
+
+- **`state/tasks.md` es el único source of truth de tasks.** Las notas-módulo (`temas/<tema>/<modulo>.md`)
+  son **vista derivada** (su `## Tasks activas` se **regenera** desde `tasks.md`, nunca al revés), igual que
+  `log/*.md` lo es de `log/*.json`. Las tasks **no** son nodos del grafo: van como texto plano.
+- Cada task vive bajo un `## Tema` → `### Módulo` en `tasks.md`. El `### Módulo` determina `block.module` en
+  el JSON del plan y el `[[modulo]]` que linkean las notas-día.
+- **Wikilinks sólo en los `.md`** (plans/log/reviews/temas), **nunca en el JSON** (el viewer consume JSON).
+  Los `.md` linkean al **módulo**, nunca día↔día ni a tasks individuales.
+- **Links planner→Brain son one-way.** Una nota-módulo puede linkear a `Brain/` (ej. `[[supabase]]`,
+  `[[ml]]`), pero **ninguna skill edita `Brain/`** sin confirmación del usuario.
+- **`temas/` está en `.gitignore`** (dato personal, como `state/`/`plans/`/`log/`/`reviews/`): sincroniza por
+  Drive/Obsidian, no por git.
+- Config del grafo (en el vault, no en el repo — `~/second-brain/.obsidian/graph.json`): `showOrphans: false`
+  + color groups (`path:life-planner/temas`, `path:Brain`, `["capa":"fecha"]`). Para ver sólo la capa de
+  conocimiento, filtrá con `-["capa":"fecha"]` en la búsqueda del grafo.
 
 ## Source of truth para logs
 
@@ -45,6 +65,7 @@ Cuando `/plan-hoy` genera un plan, **siempre** escribe los dos archivos:
 El viewer **sólo** consume el JSON. Si tocás el schema, actualizá también el viewer y `examples/plan.example.json`.
 
 Campos no obvios de un block:
+- `module` (opcional): slug del módulo de la task (derivado del `### Módulo` bajo el que vive en `tasks.md`). Alimenta los `[[modulo]]` de las notas-día y el footer que regenera el viewer. El viewer lo ignora para su UI.
 - `id` (opcional, requerido si otro block referencia con `concurrent_with`): slug determinístico para identificar el bloque.
 - `attention` (solo en bloques `type: calendar`): `full` | `partial` | `passive`. Default `full`.
 - `concurrent_with` (opcional): id del block padre con el que comparte slot. Solo permitido si el padre tiene `attention: partial` (hijo debe ser shallow/admin) o `passive` (cualquier energía).
@@ -63,4 +84,4 @@ Las categorías para colorear bloques se definen en cada `plans/*.json` bajo el 
 
 ## Privacidad
 
-`state/`, `plans/`, `log/`, `reviews/` están en `.gitignore`. **Nunca** commitees archivos de esas carpetas, ni siquiera por error. Si el usuario te pide commit, validá con `git status` que no haya archivos de esas rutas staged.
+`state/`, `plans/`, `log/`, `reviews/`, `temas/` están en `.gitignore`. **Nunca** commitees archivos de esas carpetas, ni siquiera por error. Si el usuario te pide commit, validá con `git status` que no haya archivos de esas rutas staged.

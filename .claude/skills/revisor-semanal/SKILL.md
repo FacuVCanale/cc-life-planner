@@ -48,7 +48,15 @@ Si < -30%: o sobreestimás o no estás llenando los bloques. Investigar.
 
 ## Output: `reviews/YYYY-WW.md`
 
+Lleva **frontmatter** (capa "fecha" del grafo) y un **footer `**Módulos tocados:**`** con los módulos
+únicos de la semana (derivados de `block.module` de los planes). En el cuerpo, linkeá **módulos/temas y
+goals** con `[[ ]]` cuando los nombres existan como nota — **nunca** linkees tasks individuales ni fechas.
+
 ```markdown
+---
+tipo: review
+capa: fecha
+---
 # Review semana 2026-W18 (2026-04-27 → 2026-05-03)
 
 ## Completion
@@ -61,11 +69,11 @@ Si < -30%: o sobreestimás o no estás llenando los bloques. Investigar.
 ## Avance contra goals
 
 ### Corto plazo
-- ✅ "Entregar TPF Ing Soft" (2026-05-22): 8h invertidas esta semana, ~40% completado.
+- ✅ "Entregar TPF Ing Soft" (2026-05-22): 8h invertidas esta semana, ~40% completado. [[uni-ingsoft]]
 
 ### Mediano plazo
 - ⚠️ "Lanzar v1 Quent": 0h invertidas. Sin actividad por 2da semana consecutiva.
-- ✅ "Aprobar materias del cuatri": 5h en TP rob, on track.
+- ✅ "Aprobar materias del cuatri": 5h en TP rob, on track. [[uni-robotica]]
 
 ### Largo plazo
 - (sin actividad — esperable, son de horizonte largo)
@@ -83,6 +91,9 @@ Si < -30%: o sobreestimás o no estás llenando los bloques. Investigar.
 2. **Mover bloques de Alethia a tarde** — patrón claro de no llegar a las 8am.
 3. **Bajar factor de optimismo a 1.25** — calibración estable últimas 3 semanas.
 4. **Revisar TP Ing Soft** — quedan 19 días para entrega, ~16h estimadas, holgura cómoda pero no descuidar.
+
+---
+**Módulos tocados:** [[uni-robotica]] · [[uni-ingsoft]] · [[alethia-app]]
 ```
 
 ## Reglas

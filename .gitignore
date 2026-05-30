@@ -7,6 +7,8 @@ log/*
 !log/.gitkeep
 reviews/*
 !reviews/.gitkeep
+temas/*
+!temas/.gitkeep
 
 # rclone pull backups (red de seguridad de drive-sync)
 .drive-backups/

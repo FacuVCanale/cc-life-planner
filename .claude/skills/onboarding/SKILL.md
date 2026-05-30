@@ -101,7 +101,11 @@ Formato:
 Esta es la más larga. Trabajá por **proyecto/tema**, no tarea por tarea.
 
 **Pregunta inicial**:
-> Para tareas, vamos por proyecto. ¿Qué proyectos / temas tenés activos? Ej: "academia, alethia, quent, costea, personal". Una lista corta.
+> Para tareas, vamos por proyecto. ¿Qué proyectos / temas tenés activos? Ej: "universidad, alethia, costea, personal". Una lista corta.
+
+Por cada tema, si tiene **subtemas / módulos** naturales, agrupalos (ej: Universidad → por materia: NLP,
+Robótica, IngSoft; Alethia → AI, App, Pipeline). Si el usuario no los menciona, preguntá rápido: "¿Alethia
+la dividís en partes (ej: AI, app, pipeline) o va todo junto?". Cada task va bajo un `### Módulo`.
 
 Después, **por cada proyecto**, una pregunta única:
 > Tareas activas de **<proyecto>**: tirámelas con el formato más natural que tengas, agrego deadlines y estimaciones. Ejemplo:
@@ -117,18 +121,41 @@ Reglas de captura:
 - `energía` default: deep si est ≥ 1h, shallow si < 1h, admin si es trámite. Si el usuario no dijo el tipo, asumí shallow.
 - `depende`: solo si el usuario lo menciona explícito; default `nada`.
 
-Formato:
+Formato (dos niveles: `## Tema` → `### Módulo`):
 
 ```markdown
 # Tareas
 
-## Academia
+## Universidad
+### Robótica
 - [ ] TP Robótica fase 3 (id: tp-rob-3) — vence 2026-05-08 — est 6h — energía: deep — depende: nada
+### Sistemas Operativos
 - [ ] Estudiar parcial SO (id: so-parcial) — vence TBD — est TBD — energía: deep — depende: nada
 
 ## Alethia
+### App
 - [ ] Review PR Juan (id: alethia-pr-juan) — vence 2026-05-03 — est 0.5h — energía: shallow — depende: nada
 ```
+
+### Etapa 4 — bootstrap de la capa de conocimiento (`temas/`) — opcional/skippable
+
+> Última cosa (la podés saltar): te armo el "mapa" de tus temas en Obsidian para que el grafo conecte
+> proyectos↔módulos↔días. ¿Lo hago ahora o lo dejamos para después?
+
+Si acepta, generá la jerarquía de notas-MOC en `temas/` (ver skill `capturador` → "Sincronizar capa de
+conocimiento" para el formato exacto):
+
+1. **Categorías** (`temas/_categorias/<cat>.md`): agrupá los temas en pocas categorías padre. Preguntá si no
+   es obvio (default sugerido: Trabajo / Estudio / Vida). Cada categoría lista sus temas con `[[ ]]`.
+2. **Temas** (`temas/<tema>/<tema>.md`): uno por `## Tema`. Frontmatter `tipo: tema`, `categoria: <cat>`,
+   `viewer-categoria: <color>`; `Parte de [[<categoria>]].`; sección `## Módulos` con `[[ ]]` a cada módulo.
+3. **Módulos** (`temas/<tema>/<modulo>.md`): uno por `### Módulo`. Frontmatter `tipo: modulo`,
+   `tema: <tema>`, `status: activo`; `Parte de [[<tema>]].`; secciones `## Conocimiento (Brain)` (preguntá
+   UNA vez qué notas del Brain aplican por módulo), `## Tasks activas` (derivada de `tasks.md`),
+   `## Notas durables`.
+
+Si lo saltea, mencioná al cierre que puede armarlo después capturando tasks (el capturador crea las notas
+faltantes on-demand).
 
 ### Cierre
 

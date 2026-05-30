@@ -24,7 +24,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$Folders = @("state", "plans", "log", "reviews")
+$Folders = @("state", "plans", "log", "reviews", "temas")
 $Stamp = Get-Date -Format "yyyy-MM-dd_HHmmss"
 
 # Sanity: el remote existe?

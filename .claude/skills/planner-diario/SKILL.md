@@ -168,22 +168,32 @@ Si difiere del default 1.4 por más de 0.1, **usá el implícito** y anotalo en 
 
 ## Output: formato del plan
 
-### En el chat (idéntico a `plans/YYYY-MM-DD.md`)
+### En `plans/YYYY-MM-DD.md` (el chat muestra lo mismo, sin el frontmatter)
+
+El archivo lleva **frontmatter** (capa del grafo de Obsidian), un **sufijo `· [[modulo]]`** por bloque con
+`task_id`, y un **footer `**Módulos del día:**`** con los módulos únicos tocados. El módulo de cada bloque
+sale del subheader `###` bajo el que vive la task en `state/tasks.md` (mismo valor que va en `block.module`
+del JSON). Bloques `type: calendar`/`buffer` (sin `task_id`) **no** llevan sufijo. **Nunca** linkees a otras
+fechas ni a tasks — sólo al módulo.
 
 ```markdown
+---
+tipo: plan
+capa: fecha
+---
 ## Plan 2026-05-02
 
-08:00–10:00  **Deep work** — TP Robótica fase 3 [academia]
+08:00–10:00  **Deep work** — TP Robótica fase 3 [academia]  ·  [[uni-robotica]]
   ↳ Por qué hoy: vence vie, est 6h con factor 1.4 → 8.4h, holgura 1d
   ↳ Por qué primero: única ventana >90min hoy
 
-10:30–11:00  Review PR Alethia [alethia]
+10:30–11:00  Review PR Alethia [alethia]  ·  [[alethia-app]]
   ↳ Por qué hoy: bloquea a Juan (depende de tu review)
   ↳ Por qué ahora: bajo costo, antes de la clase
 
 11:00–13:00  *Clase Ing. Soft* [calendar]
 
-14:00–15:30  Deep work — Quent auth flow [personal]
+14:00–15:30  Deep work — Quent auth flow [personal]  ·  [[quent-auth-mod]]
   ↳ Por qué hoy: avanza goal mediano "v1 Quent" sin actividad esta semana
   ↳ Por qué ahora: post-comida pero ventana suficiente
 
@@ -197,6 +207,9 @@ Si difiere del default 1.4 por más de 0.1, **usá el implícito** y anotalo en 
 
 ## Calibración
 Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
+
+---
+**Módulos del día:** [[uni-robotica]] · [[alethia-app]] · [[quent-auth-mod]]
 ```
 
 ### En `plans/YYYY-MM-DD.json`
@@ -220,6 +233,7 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
       "end": "10:00",
       "type": "deep_work",
       "category": "academia",
+      "module": "uni-robotica",
       "title": "TP Robótica fase 3",
       "task_id": "tp-rob-3",
       "estimated_hours": 6,
@@ -289,6 +303,10 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
 ```
 
 **Notas del schema**:
+- `module` (opcional): slug del módulo al que pertenece la task, derivado del subheader `###` bajo el que
+  vive en `state/tasks.md` (e.g. task en `## Alethia` → `### AI` ⇒ `"module": "alethia-ai"`). Alimenta el
+  sufijo `· [[modulo]]` y el footer del `.md`, y el footer que regenera el viewer (`regenLogMd`). El viewer
+  lo ignora para su UI. Bloques `calendar`/`buffer` no lo llevan.
 - `id` en bloques de calendar: necesario si otros bloques referencian con `concurrent_with`. Slug determinístico desde el título (e.g., `calendar-<slug>`).
 - `attention`: `full` (default) | `partial` | `passive`. Solo en bloques de calendar.
 - `concurrent_with`: id del bloque "padre" (típicamente el calendar event). Solo se permite si el padre tiene `attention: partial` (entonces el hijo debe ser `shallow`/`admin`) o `passive` (cualquier energía).
@@ -304,3 +322,5 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
 - **No** inventes deadlines que no estén en `tasks.md`. Si faltan, preguntá.
 - **Estimaciones faltantes**: aplicá default por energía (sección 1b), no preguntes mid-flight.
 - **Siempre** escribí los dos archivos: `plans/YYYY-MM-DD.md` y `plans/YYYY-MM-DD.json`. El viewer depende del JSON.
+- **Wikilinks sólo en el `.md`, nunca en el JSON.** En el `.md` linkeá al **módulo** (sufijo por bloque +
+  footer) y nunca a otras fechas ni a tasks individuales. En el JSON va el slug crudo en `block.module`.

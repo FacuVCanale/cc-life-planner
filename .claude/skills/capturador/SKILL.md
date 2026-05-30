@@ -17,7 +17,8 @@ Si dudás, pedí una aclaración cortita ("¿es una tarea concreta o un objetivo
 
 ## Formato — `state/tasks.md`
 
-Agrupado por proyecto/tema (`## Nombre proyecto`). Cada tarea es un checklist item:
+Estructura de **dos niveles**: `## Tema` (proyecto/área) y dentro `### Módulo` (subtema). Cada tarea es un
+checklist item bajo su módulo:
 
 ```markdown
 - [ ] <título corto> (id: <slug-único>) — vence <YYYY-MM-DD> — est <Nh> — energía: <deep|shallow|admin> — depende: <id otra tarea | nada>
@@ -26,8 +27,10 @@ Agrupado por proyecto/tema (`## Nombre proyecto`). Cada tarea es un checklist it
 Ejemplo:
 ```markdown
 ## Alethia
-- [ ] auth flow refactor (id: alethia-auth) — vence 2026-05-10 — est 4h — energía: deep — depende: nada
-- [ ] arreglar bug observability (id: alethia-obs) — vence 2026-05-15 — est 1h — energía: shallow — depende: nada
+### App
+- [ ] admin panel frontend (id: alethia-admin-panel) — vence TBD — est 45h — energía: deep — depende: nada
+### AI
+- [ ] diagnosticar predictor (id: alethia-ai-diagnose) — vence TBD — est 20h — energía: deep — depende: nada
 ```
 
 Reglas:
@@ -36,8 +39,38 @@ Reglas:
 - `est`: estimación en horas. Si no sabe, **guardá `est: TBD`**. El planner aplica un default por energía (deep=2h, shallow=0.75h, admin=0.25h) y la marca con asterisco en el plan. Cuando el usuario sepa el real, corre `/capturar` para actualizarla.
 - `energía`: deep / shallow / admin. Default `shallow` si no es claro.
 - `depende`: id de otra tarea, o `nada`.
+- **Toda tarea va bajo un `### Módulo`.** El módulo determina a qué nota-módulo del grafo pertenece (ver
+  "Sincronizar capa de conocimiento"). Si no es obvio bajo qué módulo va, preguntá; no la dejes suelta
+  directamente bajo el `##`.
 
-Si el proyecto/tema no existe en `tasks.md`, creá la sección `## <Nombre>` y agregalo ahí.
+Si el **tema** (`## <Nombre>`) no existe, creá la sección. Si el **módulo** (`### <Nombre>`) no existe
+dentro del tema, creá el subheader (y su nota-módulo, ver abajo).
+
+## Sincronizar capa de conocimiento (`temas/`)
+
+El vault de Obsidian tiene una jerarquía de notas-MOC en `temas/`: categoría → tema → módulo. Las tasks
+**no** son nodos del grafo; aparecen como texto plano dentro de la sección `## Tasks activas` de su
+nota-módulo, que es una **vista derivada** de `tasks.md` (igual que `log/*.md` lo es de `log/*.json`).
+
+Cada vez que creás/editás una task:
+
+1. **Ubicá el módulo** (el `### <Módulo>` bajo el que va la task). Slug del módulo = kebab-case, prefijado
+   por el tema cuando ayuda a la unicidad (`alethia-ai`, `costea-ui`, `uni-robotica`, `edi-tramites`).
+2. **Si la nota-módulo no existe** (`temas/<tema>/<modulo>.md`): creala con frontmatter
+   `tipo: modulo`, `tema: <tema>`, `capa: conocimiento`, `tags: [life-planner, modulo]`, `status: activo`;
+   `# <Tema> · <Módulo>`; línea `Parte de [[<tema>]].`; y secciones `## Conocimiento (Brain)` (preguntá UNA
+   vez qué notas del Brain aplican, ej. `[[supabase]]`, `[[ml]]`), `## Tasks activas`, `## Notas durables`.
+   Si el `### Módulo` es nuevo, agregá también su `[[<modulo>]]` a la sección `## Módulos` de la nota-tema.
+3. **Si el tema no existe** como nota: creá `temas/<tema>/<tema>.md` (`tipo: tema`, `categoria: <cat>`,
+   `viewer-categoria: <color>`) con `Parte de [[<categoria>]].`, y sumá el tema a la nota-categoría.
+4. **Regenerá entera** la sección `## Tasks activas` de la nota-módulo afectada desde `tasks.md` (no la
+   parchees línea por línea). Formato de cada línea: `` - `<id>` — <título> — <vence/est relevante> ``.
+
+Reglas duras de esta capa:
+- **`tasks.md` es el único source of truth de tasks.** Las notas-módulo son vista; nunca al revés.
+- **Wikilinks planner→Brain son one-way.** Podés linkear a `Brain/` desde una nota-módulo, pero **no edites
+  archivos de `Brain/`** desde esta skill sin confirmación del usuario.
+- Mapeo header→slug: lowercase-kebab (`GS-VTO`→`gs-vto`, `Personal / Hobby`→`personal`).
 
 ## Formato — `state/goals.md`
 
