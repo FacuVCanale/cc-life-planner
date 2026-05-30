@@ -58,8 +58,10 @@ Cada vez que creás/editás una task:
    por el tema cuando ayuda a la unicidad (`alethia-ai`, `costea-ui`, `uni-robotica`, `edi-tramites`).
 2. **Si la nota-módulo no existe** (`temas/<tema>/<modulo>.md`): creala con frontmatter
    `tipo: modulo`, `tema: <tema>`, `capa: conocimiento`, `tags: [life-planner, modulo]`, `status: activo`;
-   `# <Tema> · <Módulo>`; línea `Parte de [[<tema>]].`; y secciones `## Conocimiento (Brain)` (preguntá UNA
-   vez qué notas del Brain aplican, ej. `[[supabase]]`, `[[ml]]`), `## Tasks activas`, `## Notas durables`.
+   `# <Tema> · <Módulo>`; línea `Parte de [[<tema>]].`; y secciones, en este orden:
+   `## Estado actual` (snapshot vivo del módulo, lo mantiene el `logueador`; arrancá con una línea o vacío),
+   `## Conocimiento (Brain)` (preguntá UNA vez qué notas del Brain aplican, ej. `[[supabase]]`, `[[ml]]`),
+   `## Tasks activas`, y `## Aprendizajes` (decisiones/hallazgos durables, append).
    Si el `### Módulo` es nuevo, agregá también su `[[<modulo>]]` a la sección `## Módulos` de la nota-tema.
 3. **Si el tema no existe** como nota: creá `temas/<tema>/<tema>.md` (`tipo: tema`, `categoria: <cat>`,
    `viewer-categoria: <color>`) con `Parte de [[<categoria>]].`, y sumá el tema a la nota-categoría.

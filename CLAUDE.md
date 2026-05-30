@@ -24,7 +24,7 @@ Cada slash command edita sólo sus archivos. No mezclar.
 | `/archivar` (archivador) | `state/tasks.md`, `log/YYYY-MM-DD.json` (ayer) | `state/tasks.md` (remueve `[x]`), `state/tasks-archive.md` (append); **regenera `## Tasks activas` de los `temas/*.md` afectados** (`status: dormido` si quedan en 0). Para partial/deferred consulta al user antes de editar. |
 | `/plan-hoy` (planner-diario) | `state/*.md`, `log/` últimos 7d, Google Calendar | `plans/YYYY-MM-DD.md` (+ sufijo/footer `[[modulo]]`), `plans/YYYY-MM-DD.json` (+ `block.module`). **Invoca `archivador` antes de arrancar.** |
 | `/capturar` (capturador) | `state/tasks.md`, `state/goals.md` | `state/tasks.md` o `state/goals.md` o `state/inbox.md`; **crea/actualiza `temas/<tema>/<modulo>.md`** |
-| `/log` (logueador) | `plans/YYYY-MM-DD.json` (para inferir task_id y `module`) | `log/YYYY-MM-DD.json`, `log/YYYY-MM-DD.md` (+ footer `[[modulo]]`) |
+| `/log` (logueador) | `plans/YYYY-MM-DD.json` (para inferir task_id y `module`) | `log/YYYY-MM-DD.json`, `log/YYYY-MM-DD.md` (+ footer `[[modulo]]`); **actualiza `## Estado actual`/`## Aprendizajes` de la nota-módulo si la sesión cambió el estado** |
 | `/revisar-semana` (revisor-semanal) | `log/` semana, `state/goals.md` | `reviews/YYYY-WW.md` (+ `[[modulo/tema]]` y footer) |
 | `/revisar-objetivos` (revisor-objetivos) | `state/goals.md`, `log/` últimos 30-90d | sugiere edits a `state/goals.md` (con confirmación del usuario) |
 
@@ -35,9 +35,13 @@ Regla: si una skill necesita modificar un archivo fuera de su columna "escribe",
 El repo está symlinkeado a un vault de Obsidian. Para que el grafo sea útil (y no una nube de nodos-fecha),
 hay una jerarquía de notas-MOC en `temas/`: **categoría → tema → módulo**. Reglas:
 
-- **`state/tasks.md` es el único source of truth de tasks.** Las notas-módulo (`temas/<tema>/<modulo>.md`)
-  son **vista derivada** (su `## Tasks activas` se **regenera** desde `tasks.md`, nunca al revés), igual que
+- **`state/tasks.md` es el único source of truth de tasks.** En las notas-módulo (`temas/<tema>/<modulo>.md`),
+  `## Tasks activas` es **vista derivada** de `tasks.md` (se **regenera**, nunca al revés), igual que
   `log/*.md` lo es de `log/*.json`. Las tasks **no** son nodos del grafo: van como texto plano.
+- **El brain guarda ESTADO, no fechas.** Cada nota-módulo tiene `## Estado actual` (snapshot vivo, se
+  sobrescribe) y `## Aprendizajes` (durables, append). El `logueador` los actualiza al loguear si la sesión
+  cambió el estado. Los días crudos (`plans/`, `log/`) siguen en el repo/Drive pero **fuera del grafo de
+  Obsidian** (excluidos en `.obsidian/app.json` → `userIgnoreFilters`): no importa la fecha, importa el estado.
 - Cada task vive bajo un `## Tema` → `### Módulo` en `tasks.md`. El `### Módulo` determina `block.module` en
   el JSON del plan y el `[[modulo]]` que linkean las notas-día.
 - **Wikilinks sólo en los `.md`** (plans/log/reviews/temas), **nunca en el JSON** (el viewer consume JSON).

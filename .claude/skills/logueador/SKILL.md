@@ -103,12 +103,40 @@ Reglas del render (igual que el viewer):
   fechas ni a tasks. Si ninguna entry tiene módulo (todo ad-hoc / sin plan), **omití** la línea del footer.
 - Si una task no tiene `module` en el plan, no contribuye al footer (no inventes módulo).
 
+## Actualizar el estado en el brain (al final del log)
+
+El log crudo (`log/*.json`/`.md`) es temporal: importa para el planner (calibración, reviews). Pero el
+**second brain** no guarda fechas — guarda el **estado de las cosas**. Por eso, al final de cada log, si la
+sesión **cambió el estado** de un módulo o dejó un **aprendizaje durable**, actualizá la nota-módulo
+correspondiente (`temas/<tema>/<modulo>.md`). El módulo lo sacás de `block.module` del plan (o del
+`### Módulo` de la task en `tasks.md`).
+
+Dos secciones de la nota-módulo:
+
+- **`## Estado actual`** — snapshot vivo, **se sobrescribe** (no se acumula, sin fechas). 1-4 líneas en
+  prosa: qué está hecho, qué falta, blocker actual, próximo paso. Reescribilo para que refleje dónde está
+  el módulo **ahora**. Ej: tras loguear "diagnostiqué el predictor, el problema es la normalización de
+  inputs", el `## Estado actual` de `alethia-ai` pasa a *"Predictor no converge (R2<0). Causa identificada:
+  normalización de features en el pipeline de inputs. Próximo: rehacer el preprocesamiento y reentrenar."*
+- **`## Aprendizajes`** — **se acumula** (append), pero sólo señal alta: decisiones, hallazgos, cosas que
+  vas a querer recordar. No metas "avancé 30min" acá.
+
+Reglas:
+- **Sólo si cambió algo.** Si la sesión no movió el estado ni dejó aprendizaje (ej. "30min, sin novedades"),
+  **no toques** la nota-módulo.
+- **Curado, no transcript.** No copies el log entry literal. Destilá el estado. La fecha/tiempo ya viven en
+  `log/*.json` — no los dupliques en el brain.
+- Mostrale al usuario en 1 línea qué actualizaste en el brain, para que pueda corregir.
+- Esto lo hace `/log` (con criterio del modelo). El logueo rápido desde el viewer NO actualiza el brain —
+  es sólo registro de tiempo; la curación pasa cuando corrés `/log`.
+
 ## Output al usuario
 
 Después de cada log:
 - Confirmá la entry agregada/actualizada.
 - Si hay plan de hoy con `estimated_hours` para esa task, mostrá diff: "estimaste 2h, llevás 2h25, +21%".
 - Si la entry cierra la tarea (`status: done`), recordá si quedaba algo pendiente del plan del día.
+- Si actualizaste el brain, decí qué módulo y qué cambió (1 línea).
 
 ## Reglas duras
 

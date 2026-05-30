@@ -150,9 +150,9 @@ conocimiento" para el formato exacto):
 2. **Temas** (`temas/<tema>/<tema>.md`): uno por `## Tema`. Frontmatter `tipo: tema`, `categoria: <cat>`,
    `viewer-categoria: <color>`; `Parte de [[<categoria>]].`; sección `## Módulos` con `[[ ]]` a cada módulo.
 3. **Módulos** (`temas/<tema>/<modulo>.md`): uno por `### Módulo`. Frontmatter `tipo: modulo`,
-   `tema: <tema>`, `status: activo`; `Parte de [[<tema>]].`; secciones `## Conocimiento (Brain)` (preguntá
-   UNA vez qué notas del Brain aplican por módulo), `## Tasks activas` (derivada de `tasks.md`),
-   `## Notas durables`.
+   `tema: <tema>`, `status: activo`; `Parte de [[<tema>]].`; secciones `## Estado actual` (snapshot vivo,
+   lo mantiene el `logueador`), `## Conocimiento (Brain)` (preguntá UNA vez qué notas del Brain aplican por
+   módulo), `## Tasks activas` (derivada de `tasks.md`), `## Aprendizajes` (decisiones/hallazgos durables).
 
 Si lo saltea, mencioná al cierre que puede armarlo después capturando tasks (el capturador crea las notas
 faltantes on-demand).
