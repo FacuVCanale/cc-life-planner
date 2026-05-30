@@ -32,27 +32,36 @@ Regla: si una skill necesita modificar un archivo fuera de su columna "escribe",
 
 ## Capa de conocimiento (`temas/`) y grafo de Obsidian
 
-El repo está symlinkeado a un vault de Obsidian. Para que el grafo sea útil (y no una nube de nodos-fecha),
-hay una jerarquía de notas-MOC en `temas/`: **categoría → tema → módulo**. Reglas:
+El vault de Obsidian de Facu accede al repo vía symlink: `~/second-brain/life-planner` → `~/code/cc-life-planner`
+(el git del vault gitignorea `/life-planner`; la data sincroniza por Drive, no por el git del vault). Para que
+el grafo sea un **mapa de conocimiento** y no una nube de fechas, hay una jerarquía de notas-MOC en `temas/`:
+**categoría → tema → módulo**. El principio: **el brain guarda el ESTADO de las cosas, no las fechas.**
 
-- **`state/tasks.md` es el único source of truth de tasks.** En las notas-módulo (`temas/<tema>/<modulo>.md`),
-  `## Tasks activas` es **vista derivada** de `tasks.md` (se **regenera**, nunca al revés), igual que
-  `log/*.md` lo es de `log/*.json`. Las tasks **no** son nodos del grafo: van como texto plano.
-- **El brain guarda ESTADO, no fechas.** Cada nota-módulo tiene `## Estado actual` (snapshot vivo, se
-  sobrescribe) y `## Aprendizajes` (durables, append). El `logueador` los actualiza al loguear si la sesión
-  cambió el estado. Los días crudos (`plans/`, `log/`) siguen en el repo/Drive pero **fuera del grafo de
-  Obsidian** (excluidos en `.obsidian/app.json` → `userIgnoreFilters`): no importa la fecha, importa el estado.
-- Cada task vive bajo un `## Tema` → `### Módulo` en `tasks.md`. El `### Módulo` determina `block.module` en
-  el JSON del plan y el `[[modulo]]` que linkean las notas-día.
-- **Wikilinks sólo en los `.md`** (plans/log/reviews/temas), **nunca en el JSON** (el viewer consume JSON).
-  Los `.md` linkean al **módulo**, nunca día↔día ni a tasks individuales.
-- **Links planner→Brain son one-way.** Una nota-módulo puede linkear a `Brain/` (ej. `[[supabase]]`,
-  `[[ml]]`), pero **ninguna skill edita `Brain/`** sin confirmación del usuario.
+**Anatomía de una nota-módulo** (`temas/<tema>/<modulo>.md`), en orden:
+- `## Estado actual` — snapshot vivo del módulo, **se sobrescribe** (sin fechas). Lo mantiene el `logueador`.
+- `## Conocimiento (Brain)` — links one-way a notas de `Brain/` (ej. `[[supabase]]`, `[[ml]]`).
+- `## Tasks activas` — **vista derivada** de `tasks.md` (se regenera, nunca al revés), texto plano (las tasks no son nodos).
+- `## Aprendizajes` — decisiones/hallazgos durables, **se acumula** (append), sólo señal alta.
+
+Reglas:
+- **`state/tasks.md` es el único source of truth de tasks.** Cada task vive bajo un `## Tema` → `### Módulo`.
+  El `### Módulo` determina `block.module` en el JSON del plan y a qué nota-módulo pertenece.
+- **El brain tiene el estado, los días no van al grafo.** El `logueador`, al final de `/log`, actualiza
+  `## Estado actual` / `## Aprendizajes` del módulo si la sesión cambió algo (distila, no copia el log). Los
+  días crudos (`plans/`, `log/`) siguen en repo/Drive (los usa el planner para calibración/reviews) pero están
+  **excluidos del grafo** vía `.obsidian/app.json` → `userIgnoreFilters`. El logueo rápido del **viewer** NO
+  actualiza el brain (sólo registra tiempo); la curación pasa en `/log`.
+- **Wikilinks sólo en los `.md`** (temas/reviews; plans/log llevan footer `[[modulo]]` pero están fuera del
+  grafo), **nunca en el JSON** (el viewer consume JSON). Nunca linkees día↔día ni tasks individuales.
+- **Links planner→Brain son one-way.** Una nota-módulo linkea a `Brain/`, pero **ninguna skill edita `Brain/`**
+  sin confirmación del usuario.
 - **`temas/` está en `.gitignore`** (dato personal, como `state/`/`plans/`/`log/`/`reviews/`): sincroniza por
-  Drive/Obsidian, no por git.
-- Config del grafo (en el vault, no en el repo — `~/second-brain/.obsidian/graph.json`): `showOrphans: false`
-  + color groups (`path:life-planner/temas`, `path:Brain`, `["capa":"fecha"]`). Para ver sólo la capa de
-  conocimiento, filtrá con `-["capa":"fecha"]` en la búsqueda del grafo.
+  Drive (`drive-sync.sh` incluye `temas`), no por git.
+- Config del grafo (en el vault, no en el repo): `~/second-brain/.obsidian/app.json` → `userIgnoreFilters`
+  excluye `life-planner/{plans,log,examples,scripts,viewer,docs}` del grafo/búsqueda; `graph.json` →
+  `showOrphans: false` + color groups por `path` (`life-planner/temas` = verde, `Brain` = violeta,
+  `life-planner/reviews` = ámbar). **Ojo:** editar `.obsidian/*.json` con Obsidian abierto lo pisa (editá con
+  la app cerrada); y agregar carpetas dentro del symlink necesita **quit+relaunch** de Obsidian (Cmd+R no basta).
 
 ## Source of truth para logs
 
