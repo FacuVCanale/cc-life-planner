@@ -1,35 +1,35 @@
 # Tareas
 
-Agrupadas por proyecto/tema. Cada tarea: `- [ ] título (id: slug) — vence YYYY-MM-DD — est Nh — energía: deep|shallow|admin — depende: id|nada`.
+Agrupadas por proyecto/tema (`## Tema`) y subtema (`### Módulo`). Cada tarea: `- [ ] título (id: slug) — vence YYYY-MM-DD — est Nh — energía: deep|shallow|admin — depende: id|nada`.
 
-## Academia
+## Ferretería
+### Inventario
+- [ ] Recontar stock de tornillería y bulones (id: ferr-inventario-recuento) — vence 2026-05-18 — est 4h — energía: deep — depende: nada
+- [ ] Cargar productos nuevos al sistema (id: ferr-inventario-altas) — vence 2026-05-22 — est 2h — energía: shallow — depende: nada
+### Ventas
+- [ ] Arreglar el sistema que duplica tickets (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h — energía: deep — depende: nada
+### Proveedores
+- [ ] Pedido mensual al proveedor de pinturas (id: ferr-prov-pintura) — vence 2026-05-10 — est 0.5h — energía: admin — depende: nada
 
-- [ ] TP Robótica fase 3 (id: tp-rob-3) — vence 2026-05-08 — est 6h — energía: deep — depende: nada
-- [ ] TPF Ing Soft documento final (id: tpf-ingsoft-doc) — vence 2026-05-22 — est 8h — energía: deep — depende: tpf-ingsoft-impl
-- [ ] TPF Ing Soft implementación (id: tpf-ingsoft-impl) — vence 2026-05-18 — est 12h — energía: deep — depende: nada
-- [ ] Estudiar parcial Sistemas Operativos (id: so-parcial) — vence 2026-05-25 — est 10h — energía: deep — depende: nada
+## Cocina
+### Menú
+- [ ] Armar el menú de la semana (id: cocina-menu-semana) — vence 2026-05-11 — est 1h — energía: shallow — depende: nada
+### Compras
+- [ ] Pedido a la verdulería (id: cocina-compras-verduleria) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
+### Eventos
+- [ ] Cotizar catering para un casamiento (id: cocina-eventos-catering) — vence 2026-05-20 — est 3h — energía: deep — depende: nada
 
-## Alethia
-
-- [ ] Refactor auth flow (id: alethia-auth) — vence 2026-05-20 — est 4h — energía: deep — depende: nada
-- [ ] Bug observability dashboard (id: alethia-obs) — vence 2026-05-15 — est 1h — energía: shallow — depende: nada
-- [ ] Review PR #142 de Juan (id: alethia-pr-142) — vence 2026-05-03 — est 0.5h — energía: shallow — depende: nada
-- [ ] Setup monitoring producción (id: alethia-monitoring) — vence 2026-05-30 — est 3h — energía: shallow — depende: alethia-obs
-
-## Quent (proyecto personal)
-
-- [ ] Auth flow v1 (id: quent-auth) — vence 2026-06-01 — est 5h — energía: deep — depende: nada
-- [ ] Documentación pública README (id: quent-doc) — vence 2026-05-15 — est 2h — energía: shallow — depende: quent-auth
-- [ ] Deploy a Railway (id: quent-deploy) — vence 2026-06-10 — est 1.5h — energía: admin — depende: quent-auth
-
-## Costea
-
-- [ ] Investigar issue #257 (id: costea-257) — vence 2026-05-12 — est 2h — energía: deep — depende: nada
+## Gimnasio
+### Rutinas
+- [ ] Armar rutina de hipertrofia para cliente nuevo (id: gym-rutina-hipertrofia) — vence 2026-05-15 — est 2h — energía: deep — depende: nada
+### Clientes
+- [ ] Seguimiento mensual de progreso de clientes (id: gym-clientes-seguimiento) — vence 2026-05-30 — est 1.5h — energía: shallow — depende: nada
+### Clases
+- [ ] Reorganizar horarios de clases grupales (id: gym-clases-horarios) — vence TBD — est 1h — energía: admin — depende: nada
 
 ## Personal / admin
-
-- [ ] Renovar licencia conducir (id: licencia) — vence 2026-05-30 — est 2h — energía: admin — depende: nada
-- [ ] Agendar dentista (id: dentista) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
-- [ ] Mirar paper de embriones (id: paper-embriones) — vence TBD — est TBD — energía: shallow — depende: nada
+### Trámites
+- [ ] Renovar habilitación municipal (id: habilitacion) — vence 2026-05-30 — est 2h — energía: admin — depende: nada
+- [ ] Pagar el seguro del local (id: seguro-local) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
+- [ ] Mirar curso de marketing para PyMEs (id: curso-marketing) — vence TBD — est TBD — energía: shallow — depende: nada
   <!-- TBD: el planner usa default por energía (shallow → 0.75h) y la marca con * en el plan -->
-

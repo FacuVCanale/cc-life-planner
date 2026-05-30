@@ -81,17 +81,17 @@ capa: fecha
 ---
 # Log 2026-05-02
 
-## tp-rob-3 — TP Robótica fase 3
+## ferr-ventas-pos — Arreglar el POS que duplica tickets
 - 10:12 · done · 145min
-- terminé fase 3, falta documentación
+- encontré el bug en el cierre de caja, falta testear
 
-## ad-hoc-mail-tutor — Responder mail tutor
+## ad-hoc-llamado-proveedor — Llamar al proveedor de pinturas
 - 11:30 · done · 15min
 
 ---
 **Resumen**: 160min loggeados · 1 done · 0 partial · 0 deferred · 0 skipped
 
-**Módulos:** [[uni-robotica]]
+**Módulos:** [[ferr-ventas]]
 ```
 
 El título de cada sección lo sacás de `plans/YYYY-MM-DD.json` (campo `title` del bloque con ese `task_id`). Si no está en el plan (ad-hoc), usá un placeholder o pediselo al usuario.
@@ -115,9 +115,9 @@ Dos secciones de la nota-módulo:
 
 - **`## Estado actual`** — snapshot vivo, **se sobrescribe** (no se acumula, sin fechas). 1-4 líneas en
   prosa: qué está hecho, qué falta, blocker actual, próximo paso. Reescribilo para que refleje dónde está
-  el módulo **ahora**. Ej: tras loguear "diagnostiqué el predictor, el problema es la normalización de
-  inputs", el `## Estado actual` de `alethia-ai` pasa a *"Predictor no converge (R2<0). Causa identificada:
-  normalización de features en el pipeline de inputs. Próximo: rehacer el preprocesamiento y reentrenar."*
+  el módulo **ahora**. Ej: tras loguear "encontré por qué el POS duplica tickets, es el cierre de caja",
+  el `## Estado actual` de `ferr-ventas` pasa a *"El POS duplica tickets al cerrar caja. Causa identificada:
+  doble submit en el cierre. Próximo: agregar lock al botón y testear con el cajero."*
 - **`## Aprendizajes`** — **se acumula** (append), pero sólo señal alta: decisiones, hallazgos, cosas que
   vas a querer recordar. No metas "avancé 30min" acá.
 

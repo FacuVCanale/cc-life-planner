@@ -62,18 +62,18 @@ capa: fecha
 ## Completion
 - Total: 12 done / 18 planeadas (67%)
 - Por categoría:
-  - academia: 5/5 (100%)
-  - alethia: 3/6 (50%) ← bajo
-  - personal: 4/7 (57%)
+  - ferreteria: 5/5 (100%)
+  - cocina: 3/6 (50%) ← bajo
+  - gimnasio: 4/7 (57%)
 
 ## Avance contra goals
 
 ### Corto plazo
-- ✅ "Entregar TPF Ing Soft" (2026-05-22): 8h invertidas esta semana, ~40% completado. [[uni-ingsoft]]
+- ✅ "Lanzar el menú de otoño" (2026-05-22): 8h invertidas esta semana, ~40% completado. [[cocina-menu]]
 
 ### Mediano plazo
-- ⚠️ "Lanzar v1 Quent": 0h invertidas. Sin actividad por 2da semana consecutiva.
-- ✅ "Aprobar materias del cuatri": 5h en TP rob, on track. [[uni-robotica]]
+- ⚠️ "Armar servicio de catering": 0h invertidas. Sin actividad por 2da semana consecutiva.
+- ✅ "Estabilizar el control de stock": 5h en inventario, on track. [[ferr-inventario]]
 
 ### Largo plazo
 - (sin actividad — esperable, son de horizonte largo)
@@ -83,22 +83,22 @@ capa: fecha
 - Factor implícito 1.22, default 1.4 → estás siendo *menos* optimista que tu factor. Bajar a 1.25?
 
 ## Patrones
-- Viernes loggeaste 90min, mitad del resto. Patrón consistente últimas 3 semanas.
-- "Alethia" sub-completada — bloques los puse muy temprano (8am) y faltaste 2 veces.
+- Sábados loggeaste 90min, mitad del resto. Patrón consistente últimas 3 semanas.
+- "Cocina" sub-completada — bloques los puse muy temprano (8am) y faltaste 2 veces.
 
 ## Sugerencias para la semana siguiente
-1. **Bloquear 2h sábado para Quent v1** — auth flow es el siguiente milestone.
-2. **Mover bloques de Alethia a tarde** — patrón claro de no llegar a las 8am.
+1. **Bloquear 2h el sábado para el catering** — cotizar es el siguiente milestone.
+2. **Mover bloques de Cocina a la tarde** — patrón claro de no llegar a las 8am.
 3. **Bajar factor de optimismo a 1.25** — calibración estable últimas 3 semanas.
-4. **Revisar TP Ing Soft** — quedan 19 días para entrega, ~16h estimadas, holgura cómoda pero no descuidar.
+4. **Revisar el menú de otoño** — quedan 19 días para el lanzamiento, ~16h estimadas, holgura cómoda pero no descuidar.
 
 ---
-**Módulos tocados:** [[uni-robotica]] · [[uni-ingsoft]] · [[alethia-app]]
+**Módulos tocados:** [[ferr-inventario]] · [[cocina-menu]] · [[gym-rutinas]]
 ```
 
 ## Reglas
 
-- **Sé específico**: "bajo en alethia" no sirve; "bloques de 8am, faltaste 2 días" sí.
+- **Sé específico**: "bajo en cocina" no sirve; "bloques de 8am, faltaste 2 días" sí.
 - **Cuantificá**: porcentajes, horas, conteos. Sin números no hay revisión.
 - **Sugerencias accionables**: cada sugerencia tiene que poder traducirse a una acción concreta esta semana.
 - **No prescribas**: el usuario decide. Vos sugerís y justificás.

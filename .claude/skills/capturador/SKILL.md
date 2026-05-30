@@ -26,15 +26,15 @@ checklist item bajo su módulo:
 
 Ejemplo:
 ```markdown
-## Alethia
-### App
-- [ ] admin panel frontend (id: alethia-admin-panel) — vence TBD — est 45h — energía: deep — depende: nada
-### AI
-- [ ] diagnosticar predictor (id: alethia-ai-diagnose) — vence TBD — est 20h — energía: deep — depende: nada
+## Ferretería
+### Ventas
+- [ ] arreglar POS que duplica tickets (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h — energía: deep — depende: nada
+### Inventario
+- [ ] recontar stock de tornillería (id: ferr-inventario-recuento) — vence 2026-05-18 — est 4h — energía: deep — depende: nada
 ```
 
 Reglas:
-- `id`: slug kebab-case, único en todo `tasks.md`. Inferí desde el proyecto y el título: `alethia-auth`, `tp-rob-3`, `quent-deploy`.
+- `id`: slug kebab-case, único en todo `tasks.md`. Inferí desde el proyecto y el título: `ferr-ventas-pos`, `cocina-menu-semana`, `gym-rutina-hipertrofia`.
 - `vence`: ISO. **Obligatorio**. Si el usuario no dijo cuándo, preguntá. Si no sabe → guardá con `vence: TBD` (no la mandes a inbox — sigue siendo una tarea, solo sin urgencia).
 - `est`: estimación en horas. Si no sabe, **guardá `est: TBD`**. El planner aplica un default por energía (deep=2h, shallow=0.75h, admin=0.25h) y la marca con asterisco en el plan. Cuando el usuario sepa el real, corre `/capturar` para actualizarla.
 - `energía`: deep / shallow / admin. Default `shallow` si no es claro.
@@ -55,7 +55,7 @@ nota-módulo, que es una **vista derivada** de `tasks.md` (igual que `log/*.md` 
 Cada vez que creás/editás una task:
 
 1. **Ubicá el módulo** (el `### <Módulo>` bajo el que va la task). Slug del módulo = kebab-case, prefijado
-   por el tema cuando ayuda a la unicidad (`alethia-ai`, `costea-ui`, `uni-robotica`, `edi-tramites`).
+   por el tema cuando ayuda a la unicidad (`ferr-ventas`, `cocina-menu`, `gym-rutinas`).
 2. **Si la nota-módulo no existe** (`temas/<tema>/<modulo>.md`): creala con frontmatter
    `tipo: modulo`, `tema: <tema>`, `capa: conocimiento`, `tags: [life-planner, modulo]`, `status: activo`;
    `# <Tema> · <Módulo>`; línea `Parte de [[<tema>]].`; y secciones, en este orden:
@@ -72,7 +72,7 @@ Reglas duras de esta capa:
 - **`tasks.md` es el único source of truth de tasks.** Las notas-módulo son vista; nunca al revés.
 - **Wikilinks planner→Brain son one-way.** Podés linkear a `Brain/` desde una nota-módulo, pero **no edites
   archivos de `Brain/`** desde esta skill sin confirmación del usuario.
-- Mapeo header→slug: lowercase-kebab (`GS-VTO`→`gs-vto`, `Personal / Hobby`→`personal`).
+- Mapeo header→slug: lowercase-kebab (`Ferretería`→`ferreteria`, `Personal / Hobby`→`personal`).
 
 ## Formato — `state/goals.md`
 

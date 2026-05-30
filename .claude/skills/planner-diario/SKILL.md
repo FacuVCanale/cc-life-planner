@@ -76,9 +76,9 @@ Estas tareas **sí participan del ranking** (con el default). Si después el usu
 Algunos eventos del calendar permiten hacer otra cosa al mismo tiempo. Se modelan con un atributo `attention` en `state/context.md`:
 
 ```markdown
-- Lunes 11:00–13:00: Clase Ing. Soft (attention: passive)
-- Martes 14:00–16:00: Lab Robótica (attention: full)
-- Viernes 09:00–10:00: Standup Alethia
+- Lunes 11:00–13:00: Turno en el mostrador (attention: passive)
+- Martes 18:00–19:00: Clase de spinning que doy (attention: full)
+- Viernes 09:00–10:00: Reunión con proveedores
 ```
 
 Niveles:
@@ -90,7 +90,7 @@ Cuando un evento tiene `attention: partial | passive`, el planner **puede** sche
 
 - En el bloque del calendar: agregá `"attention": "passive"` y `"id": "<slug>"` (e.g., `"calendar-clase-ing-soft"`).
 - En el bloque de la tarea concurrente: mismo `start`/`end` (o subset del slot del calendar) + `"concurrent_with": "<calendar-id>"`.
-- En `justification.why_order` mencionalo: `"concurrente con clase Ing. Soft (attention: passive)"`.
+- En `justification.why_order` mencionalo: `"concurrente con el turno en el mostrador (attention: passive)"`.
 - Limitación: una tarea concurrente solo puede ir contra eventos `partial` (si energía: shallow/admin) o `passive` (cualquier energía). No metas deep work contra `partial`.
 
 Si el usuario tiene poco margen de tiempo en el día, priorizá usar slots concurrentes para tareas que no entrarían de otra forma — es ganancia neta.
@@ -183,33 +183,33 @@ capa: fecha
 ---
 ## Plan 2026-05-02
 
-08:00–10:00  **Deep work** — TP Robótica fase 3 [academia]  ·  [[uni-robotica]]
-  ↳ Por qué hoy: vence vie, est 6h con factor 1.4 → 8.4h, holgura 1d
+08:00–10:00  **Deep work** — Arreglar el POS que duplica tickets [ferreteria]  ·  [[ferr-ventas]]
+  ↳ Por qué hoy: vence en 10d, est 3h con factor 1.4 → 4.2h, conviene arrancar
   ↳ Por qué primero: única ventana >90min hoy
 
-10:30–11:00  Review PR Alethia [alethia]  ·  [[alethia-app]]
-  ↳ Por qué hoy: bloquea a Juan (depende de tu review)
-  ↳ Por qué ahora: bajo costo, antes de la clase
+10:30–11:00  Pedido a la verdulería [cocina]  ·  [[cocina-compras]]
+  ↳ Por qué hoy: hay que pedir hoy para tener todo mañana
+  ↳ Por qué ahora: quick win antes de abrir el local
 
-11:00–13:00  *Clase Ing. Soft* [calendar]
+11:00–13:00  *Turno en el mostrador* [calendar]
 
-14:00–15:30  Deep work — Quent auth flow [personal]  ·  [[quent-auth-mod]]
-  ↳ Por qué hoy: avanza goal mediano "v1 Quent" sin actividad esta semana
+14:00–15:30  Deep work — Rutina de hipertrofia para cliente nuevo [gimnasio]  ·  [[gym-rutinas]]
+  ↳ Por qué hoy: el cliente arranca el lunes, hay que tenerla lista
   ↳ Por qué ahora: post-comida pero ventana suficiente
 
 ## Para después
-- Doc Quent → 2026-05-05. Holgura 2 semanas, hoy compite con TP que vence vie.
-- Bug observability Alethia → 2026-05-04. Bajo riesgo (1h, vence en 13d).
+- Cotizar catering casamiento → 2026-05-05. Holgura 2 semanas, hoy compite con el POS.
+- Recontar stock tornillería → 2026-05-04. Bajo riesgo (vence en 13d).
 
 ## Recomendaciones
-- Goal mediano "v1 Quent" tenía 0 tareas activas esta semana. Bloqueé 90min hoy.
-- Si Quent auth te lleva más de 2h, considerá pasar el block del jueves a esto también.
+- El módulo "eventos" de la cocina tenía 0 tareas activas esta semana. Bloqueé tiempo el lunes.
+- Si el fix del POS te lleva más de 3h, considerá pasar el block del jueves a esto también.
 
 ## Calibración
 Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
 
 ---
-**Módulos del día:** [[uni-robotica]] · [[alethia-app]] · [[quent-auth-mod]]
+**Módulos del día:** [[ferr-ventas]] · [[cocina-compras]] · [[gym-rutinas]]
 ```
 
 ### En `plans/YYYY-MM-DD.json`
@@ -220,26 +220,26 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
   "generated_at": "2026-05-02T07:15:00-03:00",
   "calibration_factor": 1.4,
   "categories": {
-    "academia": "#3b82f6",
-    "alethia":  "#10b981",
-    "costea":   "#f59e0b",
-    "personal": "#a78bfa",
-    "calendar": "#94a3b8",
-    "buffer":   "#e5e7eb"
+    "ferreteria": "#f59e0b",
+    "cocina":     "#10b981",
+    "gimnasio":   "#3b82f6",
+    "personal":   "#a78bfa",
+    "calendar":   "#94a3b8",
+    "buffer":     "#e5e7eb"
   },
   "blocks": [
     {
       "start": "08:00",
       "end": "10:00",
       "type": "deep_work",
-      "category": "academia",
-      "module": "uni-robotica",
-      "title": "TP Robótica fase 3",
-      "task_id": "tp-rob-3",
-      "estimated_hours": 6,
-      "deadline": "2026-05-08",
+      "category": "ferreteria",
+      "module": "ferr-ventas",
+      "title": "Arreglar el POS que duplica tickets",
+      "task_id": "ferr-ventas-pos",
+      "estimated_hours": 3,
+      "deadline": "2026-05-12",
       "justification": {
-        "why_today": "vence vie, est 6h con factor 1.4 → 8.4h, holgura 1d",
+        "why_today": "vence en 10d, est 3h con factor 1.4 → 4.2h, conviene arrancar",
         "why_order": "única ventana >90min hoy"
       },
       "source": "tasks.md"
@@ -249,8 +249,8 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
       "end": "13:00",
       "type": "calendar",
       "category": "calendar",
-      "title": "Clase Ing. Soft",
-      "id": "calendar-clase-ing-soft",
+      "title": "Turno en el mostrador",
+      "id": "calendar-mostrador",
       "attention": "passive",
       "source": "context.md"
     },
@@ -258,14 +258,15 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
       "start": "11:00",
       "end": "12:30",
       "type": "shallow",
-      "category": "alethia",
-      "title": "Triage de tickets",
-      "task_id": "alethia-triage",
+      "category": "cocina",
+      "module": "cocina-menu",
+      "title": "Armar el menú de la semana",
+      "task_id": "cocina-menu-semana",
       "estimated_hours": 1,
-      "concurrent_with": "calendar-clase-ing-soft",
+      "concurrent_with": "calendar-mostrador",
       "justification": {
-        "why_today": "se acumularon 12 tickets esta semana",
-        "why_order": "concurrente con clase Ing. Soft (attention: passive)"
+        "why_today": "para tener el menú listo el lunes",
+        "why_order": "concurrente con el turno en el mostrador (attention: passive)"
       },
       "source": "tasks.md"
     },
@@ -273,13 +274,14 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
       "start": "14:00",
       "end": "15:30",
       "type": "deep_work",
-      "category": "personal",
-      "title": "Quent auth flow",
-      "task_id": "quent-auth",
+      "category": "gimnasio",
+      "module": "gym-rutinas",
+      "title": "Rutina de hipertrofia para cliente nuevo",
+      "task_id": "gym-rutina-hipertrofia",
       "estimated_hours": 2,
       "estimated_hours_default": true,
       "justification": {
-        "why_today": "avanza goal mediano 'v1 Quent' sin actividad esta semana",
+        "why_today": "avanza el objetivo de sumar clientes, sin actividad esta semana",
         "why_order": "post-comida pero ventana suficiente"
       },
       "source": "tasks.md"
@@ -287,14 +289,14 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
   ],
   "deferred": [
     {
-      "title": "Doc Quent",
-      "task_id": "quent-doc",
+      "title": "Cotizar catering casamiento",
+      "task_id": "cocina-eventos-catering",
       "moved_to": "2026-05-05",
-      "reason": "holgura 2 semanas, hoy compite con TP que vence vie"
+      "reason": "holgura 2 semanas, hoy compite con el fix del POS que vence antes"
     }
   ],
   "strategic_recommendations": [
-    "Goal mediano 'v1 Quent' tenía 0 tareas activas esta semana. Bloqueé 90min hoy."
+    "El módulo 'eventos' de la cocina tenía 0 tareas activas esta semana. Bloqueé tiempo el lunes."
   ],
   "calibration_notes": [
     "Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto)."
@@ -304,7 +306,7 @@ Factor 1.4 aplicado. Últimos 14 días: 13% optimista (estable, no ajusto).
 
 **Notas del schema**:
 - `module` (opcional): slug del módulo al que pertenece la task, derivado del subheader `###` bajo el que
-  vive en `state/tasks.md` (e.g. task en `## Alethia` → `### AI` ⇒ `"module": "alethia-ai"`). Alimenta el
+  vive en `state/tasks.md` (e.g. task en `## Ferretería` → `### Ventas` ⇒ `"module": "ferr-ventas"`). Alimenta el
   sufijo `· [[modulo]]` y el footer del `.md`, y el footer que regenera el viewer (`regenLogMd`). El viewer
   lo ignora para su UI. Bloques `calendar`/`buffer` no lo llevan.
 - `id` en bloques de calendar: necesario si otros bloques referencian con `concurrent_with`. Slug determinístico desde el título (e.g., `calendar-<slug>`).

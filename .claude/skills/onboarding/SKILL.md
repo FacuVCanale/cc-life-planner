@@ -28,7 +28,7 @@ Empezá con un mensaje corto explicando qué viene:
 Hacé estas preguntas, **en grupos lógicos** (no una por una):
 
 **Grupo A — clases / reuniones recurrentes**:
-> ¿Tenés clases o reuniones recurrentes en la semana? Tirámelas con día y horario, ej "lunes 11–13 clase Ing Soft, viernes 9–10 standup". Si no tenés ninguna, decí "ninguna".
+> ¿Tenés actividades o reuniones recurrentes en la semana? Tirámelas con día y horario, ej "lunes 11–13 turno en el mostrador, viernes 9–10 reunión con proveedores". Si no tenés ninguna, decí "ninguna".
 
 Después, **una pregunta de seguimiento** sobre concurrencia (saltala si dijo "ninguna"):
 > ¿Alguna de esas requiere atención completa, parcial, o podés hacer otra cosa al mismo tiempo? Default: todas requieren atención completa. Decime cuáles cambian. Niveles:
@@ -52,9 +52,9 @@ Formato de `state/context.md`:
 # Contexto
 
 ## Recurrentes
-- Lunes 11:00–13:00: Clase Ing. Soft (attention: passive)
-- Martes 14:00–16:00: Lab Robótica (attention: full)
-- Viernes 09:00–10:00: Standup Alethia (attention: partial)
+- Lunes 11:00–13:00: Turno en el mostrador (attention: passive)
+- Martes 18:00–19:00: Clase de spinning que doy (attention: full)
+- Viernes 09:00–10:00: Reunión con proveedores (attention: partial)
 
 ## Ventanas de energía
 - Mañanas (08:00–11:00): alta energía, deep work
@@ -63,7 +63,7 @@ Formato de `state/context.md`:
 
 ## Otros
 - Horas disponibles por día: 5h
-- Viernes termino a las 17:00
+- Sábados el local cierra a las 13:00
 - Buffer mínimo entre bloques: 15min
 ```
 
@@ -74,9 +74,9 @@ Si no se especifica `(attention: ...)`, asume `full`.
 > Pasamos a objetivos. Te pregunto por tres horizontes; podés tirar 1–3 por horizonte, o "skip" si no tenés todavía.
 
 **Pregunta única con 3 partes**:
-> 1. **Corto plazo** (esta semana / este mes): ¿qué tenés que entregar / lograr? Si tienen deadline, dame fecha. Ej: "entregar TP final el 22/5".
-> 2. **Mediano plazo** (semestre): ¿qué proyectos / metas tenés? Deadline opcional. Ej: "lanzar Quent v1, aprobar materias del cuatri".
-> 3. **Largo plazo** (año+): ¿hacia dónde vas? Ej: "pivot a research embriones".
+> 1. **Corto plazo** (esta semana / este mes): ¿qué tenés que entregar / lograr? Si tienen deadline, dame fecha. Ej: "renovar la habilitación el 30/5".
+> 2. **Mediano plazo** (semestre): ¿qué proyectos / metas tenés? Deadline opcional. Ej: "armar el servicio de catering, llegar a 50 clientes en el gimnasio".
+> 3. **Largo plazo** (año+): ¿hacia dónde vas? Ej: "abrir una segunda sucursal".
 
 Si el usuario no tiene de algún horizonte, marcalo como "(en blanco)" y seguí.
 
@@ -86,14 +86,14 @@ Formato:
 # Objetivos
 
 ## Corto plazo (semana / mes)
-- Entregar TP final Ing Soft (deadline: 2026-05-22)
+- Renovar la habilitación municipal (deadline: 2026-05-30)
 
 ## Mediano plazo (semestre)
-- Lanzar Quent v1 (deadline: 2026-07-01)
-- Aprobar materias del cuatrimestre (deadline: 2026-07-15)
+- Armar el servicio de catering para eventos (deadline: 2026-07-01)
+- Llegar a 50 clientes activos en el gimnasio (deadline: 2026-07-15)
 
 ## Largo plazo (año+)
-- Pivot a research embriones (sin deadline)
+- Abrir una segunda sucursal de la ferretería (sin deadline)
 ```
 
 ### Etapa 3 — `state/tasks.md` (tareas activas)
@@ -101,21 +101,22 @@ Formato:
 Esta es la más larga. Trabajá por **proyecto/tema**, no tarea por tarea.
 
 **Pregunta inicial**:
-> Para tareas, vamos por proyecto. ¿Qué proyectos / temas tenés activos? Ej: "universidad, alethia, costea, personal". Una lista corta.
+> Para tareas, vamos por proyecto. ¿Qué proyectos / temas tenés activos? Ej: "ferretería, cocina, gimnasio, personal". Una lista corta.
 
-Por cada tema, si tiene **subtemas / módulos** naturales, agrupalos (ej: Universidad → por materia: NLP,
-Robótica, IngSoft; Alethia → AI, App, Pipeline). Si el usuario no los menciona, preguntá rápido: "¿Alethia
-la dividís en partes (ej: AI, app, pipeline) o va todo junto?". Cada task va bajo un `### Módulo`.
+Por cada tema, si tiene **subtemas / módulos** naturales, agrupalos (ej: Ferretería → por área: Inventario,
+Ventas, Proveedores; Cocina → Menú, Compras, Eventos). Si el usuario no los menciona, preguntá rápido:
+"¿La ferretería la dividís en partes (ej: inventario, ventas, proveedores) o va todo junto?". Cada task va
+bajo un `### Módulo`.
 
 Después, **por cada proyecto**, una pregunta única:
 > Tareas activas de **<proyecto>**: tirámelas con el formato más natural que tengas, agrego deadlines y estimaciones. Ejemplo:
-> - "TP Robótica fase 3, vence vie 8/5, ~6h"
-> - "Review PR de Juan, mañana, 30min"
+> - "Arreglar el POS que duplica tickets, vence lun 12/5, ~3h"
+> - "Pedido a la verdulería, mañana, 15min"
 >
 > Si no sabés deadline o estimación, decímelo y lo marcamos como "TBD" — esas no se planean hasta que las completes.
 
 Reglas de captura:
-- Inferí `id` (slug kebab-case): `tp-rob-3`, `alethia-pr-juan`, `quent-auth`.
+- Inferí `id` (slug kebab-case): `ferr-ventas-pos`, `cocina-compras-verduleria`, `gym-rutina-hipertrofia`.
 - Resolvé deadlines relativos a fecha absoluta ISO usando hoy del sistema.
 - Si falta deadline o est y el usuario dice "no sé": guardalas igual con `vence: TBD` y `est: TBD`. **Importante**: el planner aplica defaults por energía a las que tienen `est: TBD` (deep=2h, shallow=0.75h, admin=0.25h), no las descarta. Cuando sepas el real, refinalas con `/capturar`.
 - `energía` default: deep si est ≥ 1h, shallow si < 1h, admin si es trámite. Si el usuario no dijo el tipo, asumí shallow.
@@ -126,15 +127,15 @@ Formato (dos niveles: `## Tema` → `### Módulo`):
 ```markdown
 # Tareas
 
-## Universidad
-### Robótica
-- [ ] TP Robótica fase 3 (id: tp-rob-3) — vence 2026-05-08 — est 6h — energía: deep — depende: nada
-### Sistemas Operativos
-- [ ] Estudiar parcial SO (id: so-parcial) — vence TBD — est TBD — energía: deep — depende: nada
+## Ferretería
+### Ventas
+- [ ] Arreglar POS que duplica tickets (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h — energía: deep — depende: nada
+### Inventario
+- [ ] Recontar stock de tornillería (id: ferr-inventario-recuento) — vence TBD — est TBD — energía: deep — depende: nada
 
-## Alethia
-### App
-- [ ] Review PR Juan (id: alethia-pr-juan) — vence 2026-05-03 — est 0.5h — energía: shallow — depende: nada
+## Cocina
+### Compras
+- [ ] Pedido a la verdulería (id: cocina-compras-verduleria) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
 ```
 
 ### Etapa 4 — bootstrap de la capa de conocimiento (`temas/`) — opcional/skippable

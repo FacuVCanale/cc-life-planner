@@ -7,11 +7,11 @@ Anotá `(attention: full | partial | passive)` después del título si querés q
 - **partial**: podés hacer admin/shallow al mismo tiempo.
 - **passive**: podés hacer cualquier cosa al mismo tiempo (incluso deep work).
 
-- Lunes 11:00–13:00: Clase Ing. Soft (presencial) (attention: passive)
-- Miércoles 11:00–13:00: Clase Ing. Soft (presencial) (attention: passive)
-- Martes 14:00–16:00: Lab Robótica (presencial) (attention: full)
-- Jueves 14:00–16:00: Lab Robótica (presencial) (attention: full)
-- Viernes 09:00–10:00: Standup Alethia (remoto) (attention: partial)
+- Lunes 11:00–13:00: Turno en el mostrador de la ferretería (attention: passive)
+- Miércoles 11:00–13:00: Turno en el mostrador de la ferretería (attention: passive)
+- Martes 18:00–19:00: Clase de spinning que doy (attention: full)
+- Jueves 18:00–19:00: Clase de spinning que doy (attention: full)
+- Viernes 09:00–10:00: Reunión con proveedores (attention: partial)
 
 ## Ventanas de energía
 
@@ -23,7 +23,7 @@ Anotá `(attention: full | partial | passive)` después del título si querés q
 
 ## Días cortos
 
-- Viernes: termino a las 17:00 (gimnasio).
+- Sábados: el local cierra a las 13:00, tarde libre.
 - Domingos: solo planning + revisión semanal, no trabajo deep.
 
 ## Otros

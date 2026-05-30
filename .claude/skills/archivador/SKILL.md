@@ -31,14 +31,14 @@ Tres formas:
 
 ## Archivado 2026-05-12 (N tasks)
 
-### Costea
-- [x] COSTEA: fix #296 — chat colapsa costo (id: costea-fix-296) — vence 2026-05-12 — est 1h — energía: deep
+### Ferretería
+- [x] Arreglar POS que duplica tickets (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h — energía: deep
 
-### Alethia
-- [x] Terminar PDD arrocero AdecoAgro (id: alethia-pdd-arrocero) — vence 2026-05-11 — est TBD — energía: deep
+### Cocina
+- [x] Cotizar catering casamiento (id: cocina-eventos-catering) — vence 2026-05-11 — est TBD — energía: deep
 ```
 
-Agrupar por la sección original (`## Costea`, `## Alethia`, etc.). Mantener la línea completa tal cual.
+Agrupar por la sección original (`## Ferretería`, `## Cocina`, etc.). Mantener la línea completa tal cual.
 
 5. Borrar esas líneas de `state/tasks.md`. Si una sección (`## Tema` o `### Módulo`) queda vacía, dejá el header pero agregá `- _vacía_` debajo para no romper el formato.
 
@@ -101,21 +101,21 @@ Resumen final al chat:
 
 ## Archivado 2026-05-12 (5 tasks)
 
-### Costea
-- [x] COSTEA: fix #296 ... (id: costea-fix-296) — vence 2026-05-12 — est 1h
-- [x] COSTEA: fix #297 ... (id: costea-fix-297) — vence 2026-05-12 — est 0.5h
+### Ferretería
+- [x] Arreglar POS ... (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h
+- [x] Cargar productos nuevos ... (id: ferr-inventario-altas) — vence 2026-05-12 — est 0.5h
 
-### Alethia
-- [x] Terminar PDD arrocero ... (id: alethia-pdd-arrocero) — vence 2026-05-11
-- [x] Armar set preguntas AdecoAgro ... (id: alethia-preguntas-adecoagro) — vence 2026-05-13
+### Cocina
+- [x] Cotizar catering casamiento ... (id: cocina-eventos-catering) — vence 2026-05-11
+- [x] Armar menú de otoño ... (id: cocina-menu-otono) — vence 2026-05-13
 
 ## Archivado 2026-05-15 (3 tasks)
 
-### Academia
-- [x] DM1 Parcialito 3 (id: dm1-parcialito-3) — vence 2026-05-22
+### Gimnasio
+- [x] Reorganizar horarios de clases (id: gym-clases-horarios) — vence 2026-05-22
 
 ### Personal / Hobby
-- [DROP] MOD TameableVanilla (id: mod-tameablevanilla) — dropeada 2026-05-15: pierdo interés, abandonado
+- [DROP] Hacer un curso de marketing (id: curso-marketing) — dropeada 2026-05-15: pierdo interés, abandonado
 ```
 
 Notas:

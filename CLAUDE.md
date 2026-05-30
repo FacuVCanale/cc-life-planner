@@ -88,9 +88,9 @@ Campos no obvios de un block:
 
 Las categorías para colorear bloques se definen en cada `plans/*.json` bajo el campo `categories: {nombre: color_hex}`. Reusá las del último plan a menos que el usuario agregue una nueva. Default palette:
 
-- `academia`: `#3b82f6` (azul)
-- `alethia`: `#10b981` (verde)
-- `costea`: `#f59e0b` (ámbar)
+- `ferreteria`: `#f59e0b` (ámbar)
+- `cocina`: `#10b981` (verde)
+- `gimnasio`: `#3b82f6` (azul)
 - `personal`: `#a78bfa` (violeta)
 - `calendar`: `#94a3b8` (gris — eventos externos)
 - `buffer`: `#e5e7eb` (gris claro — descansos/transiciones)

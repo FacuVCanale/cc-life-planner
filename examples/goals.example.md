@@ -2,17 +2,17 @@
 
 ## Corto plazo (semana / mes)
 
-- Entregar TPF Ing Soft (deadline: 2026-05-22)
-- Aprobar parcial Sistemas Operativos (deadline: 2026-05-25)
-- Renovar licencia conducir antes que venza (deadline: 2026-05-30)
+- Renovar la habilitación municipal antes que venza (deadline: 2026-05-30)
+- Lanzar el menú de otoño en la cocina (deadline: 2026-05-22)
+- Dejar el sistema de ventas de la ferretería sin bugs (deadline: 2026-05-25)
 
 ## Mediano plazo (semestre)
 
-- Lanzar Quent v1 público (deadline: 2026-07-01)
-- Aprobar todas las materias del cuatrimestre (deadline: 2026-07-15)
-- Estabilizar Alethia con monitoring + observability decentes (deadline: sin deadline)
+- Armar el servicio de catering para eventos (deadline: 2026-07-01)
+- Llegar a 50 clientes activos en el gimnasio (deadline: 2026-07-15)
+- Estabilizar el control de stock de la ferretería (sin deadline)
 
 ## Largo plazo (año+)
 
-- Pivot a research de embriones (sin deadline)
-- Lanzar segundo proyecto SaaS rentable (deadline: 2027-03-01)
+- Abrir una segunda sucursal de la ferretería (sin deadline)
+- Franquiciar el gimnasio (deadline: 2027-03-01)

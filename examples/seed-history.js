@@ -17,33 +17,33 @@ const LOG_DIR = path.join(ROOT, 'log');
 const DAYS = Number(process.argv[2] || 14);
 
 const CATEGORIES = {
-  academia: '#3b82f6',
-  alethia:  '#10b981',
-  costea:   '#f59e0b',
-  personal: '#a78bfa',
-  calendar: '#94a3b8',
-  buffer:   '#e5e7eb',
+  ferreteria: '#f59e0b',
+  cocina:     '#10b981',
+  gimnasio:   '#3b82f6',
+  personal:   '#a78bfa',
+  calendar:   '#94a3b8',
+  buffer:     '#e5e7eb',
 };
 
 const TASK_POOL = [
-  { id: 'tp-rob-3',         title: 'TP Robótica fase 3',         category: 'academia', est: 2.0, deadline: '2026-05-08' },
-  { id: 'tpf-ingsoft-impl', title: 'TPF Ing Soft impl',          category: 'academia', est: 2.5, deadline: '2026-05-18' },
-  { id: 'so-parcial',       title: 'Estudiar SO parcial',        category: 'academia', est: 1.5, deadline: '2026-05-25' },
-  { id: 'alethia-auth',     title: 'Refactor auth flow Alethia', category: 'alethia',  est: 1.5, deadline: '2026-05-20' },
-  { id: 'alethia-obs',      title: 'Bug observability',          category: 'alethia',  est: 1.0, deadline: '2026-05-15' },
-  { id: 'alethia-pr-142',   title: 'Review PR #142',             category: 'alethia',  est: 0.5, deadline: '2026-05-03' },
-  { id: 'quent-auth',       title: 'Quent auth v1',              category: 'personal', est: 1.5, deadline: '2026-06-01' },
-  { id: 'quent-doc',        title: 'Quent README',               category: 'personal', est: 1.0, deadline: '2026-05-15' },
-  { id: 'costea-257',       title: 'Costea issue #257',          category: 'costea',   est: 1.0, deadline: '2026-05-12' },
-  { id: 'dentista',         title: 'Agendar dentista',           category: 'personal', est: 0.25, deadline: '2026-05-10' },
+  { id: 'ferr-ventas-pos',       title: 'Arreglar POS que duplica tickets', category: 'ferreteria', est: 2.0, deadline: '2026-05-12' },
+  { id: 'ferr-inventario-recuento', title: 'Recontar stock tornillería',    category: 'ferreteria', est: 2.5, deadline: '2026-05-18' },
+  { id: 'ferr-prov-pintura',     title: 'Pedido proveedor de pinturas',     category: 'ferreteria', est: 0.5, deadline: '2026-05-10' },
+  { id: 'cocina-menu-semana',    title: 'Armar el menú de la semana',       category: 'cocina',     est: 1.0, deadline: '2026-05-11' },
+  { id: 'cocina-eventos-catering', title: 'Cotizar catering casamiento',    category: 'cocina',     est: 1.5, deadline: '2026-05-20' },
+  { id: 'cocina-compras-verduleria', title: 'Pedido a la verdulería',       category: 'cocina',     est: 0.25, deadline: '2026-05-10' },
+  { id: 'gym-rutina-hipertrofia', title: 'Rutina de hipertrofia cliente',   category: 'gimnasio',   est: 1.5, deadline: '2026-05-15' },
+  { id: 'gym-clientes-seguimiento', title: 'Seguimiento de clientes',       category: 'gimnasio',   est: 1.0, deadline: '2026-05-30' },
+  { id: 'habilitacion',          title: 'Renovar habilitación municipal',   category: 'personal',   est: 1.0, deadline: '2026-05-12' },
+  { id: 'seguro-local',          title: 'Pagar el seguro del local',        category: 'personal',   est: 0.25, deadline: '2026-05-10' },
 ];
 
 const CALENDAR_EVENTS = {
-  1: [{ start: '11:00', end: '13:00', title: 'Clase Ing. Soft' }],            // lunes
-  2: [{ start: '14:00', end: '16:00', title: 'Lab Robótica' }],               // martes
-  3: [{ start: '11:00', end: '13:00', title: 'Clase Ing. Soft' }],            // miércoles
-  4: [{ start: '14:00', end: '16:00', title: 'Lab Robótica' }],               // jueves
-  5: [{ start: '09:00', end: '10:00', title: 'Standup Alethia' }],            // viernes
+  1: [{ start: '11:00', end: '13:00', title: 'Turno en el mostrador' }],     // lunes
+  3: [{ start: '11:00', end: '13:00', title: 'Turno en el mostrador' }],     // miércoles
+  2: [{ start: '18:00', end: '19:00', title: 'Clase de spinning' }],         // martes
+  4: [{ start: '18:00', end: '19:00', title: 'Clase de spinning' }],         // jueves
+  5: [{ start: '09:00', end: '10:00', title: 'Reunión con proveedores' }],   // viernes
 };
 
 function todayISO() {

@@ -45,19 +45,19 @@ Mostrá un reporte por horizonte (corto / mediano / largo) y al final una **list
 # Revisión de objetivos — ventana 30 días
 
 ## Corto plazo
-- ✅ "Entregar TPF Ing Soft" (deadline 2026-05-22) — **on track**: 12h invertidas, 4 tareas activas.
+- ✅ "Lanzar el menú de otoño" (deadline 2026-05-22) — **on track**: 12h invertidas, 4 tareas activas.
 
 ## Mediano plazo
-- ⚠️ "Lanzar v1 Quent" — **dormido**: 0h en 30d. Última actividad 2026-04-15.
-- ✅ "Aprobar materias del cuatri" — **ok**: 38h, on track.
-- 🔥 "Refactor Alethia auth" — **en riesgo**: 0h, deadline 2026-05-20 (18d).
+- ⚠️ "Armar servicio de catering" — **dormido**: 0h en 30d. Última actividad 2026-04-15.
+- ✅ "Llegar a 50 clientes en el gimnasio" — **ok**: 38h, on track.
+- 🔥 "Estabilizar el control de stock" — **en riesgo**: 0h, deadline 2026-05-20 (18d).
 
 ## Largo plazo
-- 🌱 "Pivot a research embriones" — **dormido** (esperable a este horizonte): 0h en 30d.
+- 🌱 "Abrir una segunda sucursal" — **dormido** (esperable a este horizonte): 0h en 30d.
 
 ## Edits propuestos a goals.md
-1. Mover "Lanzar v1 Quent" → archivar, o agendar 2h esta semana. ¿Cuál?
-2. Reescribir "Refactor Alethia auth" con un milestone concreto para esta semana, o pasar deadline.
+1. Mover "Armar servicio de catering" → archivar, o agendar 2h esta semana. ¿Cuál?
+2. Reescribir "Estabilizar el control de stock" con un milestone concreto para esta semana, o pasar deadline.
 3. (sin cambios para los demás)
 
 ¿Aplico alguno? Decime cuáles y los escribo.

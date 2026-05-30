@@ -1,19 +1,25 @@
+---
+tipo: log
+capa: fecha
+---
 # Log 2026-05-02
 
-## tp-rob-3 — TP Robótica fase 3
+## ferr-ventas-pos — Arreglar el sistema que duplica tickets
 - 10:12 · done · 145min
-- terminé fase 3, falta documentación
+- encontré el bug en el cierre de caja, falta testear
 
-## alethia-pr-142 — Review PR #142 de Juan
+## cocina-menu-semana — Armar el menú de la semana
 - 11:00 · done · 35min
-- aprobado con 2 comentarios menores
+- menú cerrado, falta pasar la lista de compras
 
-## quent-auth — Quent auth flow
+## gym-rutina-hipertrofia — Armar rutina de hipertrofia
 - 15:45 · partial · 95min
-- avancé endpoints, falta validación de session token
+- avancé tren superior, falta tren inferior y core
 
-## ad-hoc-mail-tutor — Responder mail tutor TPF
+## ad-hoc-llamado-proveedor — Llamar al proveedor de pinturas
 - 16:50 · done · 20min
 
 ---
-**Resumen**: 295min loggeados · 3 done · 1 partial · 0 deferred
+**Resumen**: 295min loggeados · 3 done · 1 partial · 0 deferred · 0 skipped
+
+**Módulos:** [[ferr-ventas]] · [[cocina-menu]] · [[gym-rutinas]]
