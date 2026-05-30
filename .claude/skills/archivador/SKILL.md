@@ -1,0 +1,118 @@
+---
+name: archivador
+description: Limpia state/tasks.md antes de planificar — archiva tasks [x] a tasks-archive.md y pregunta al user qué hacer con partial/deferred del log de ayer. Se invoca automáticamente al inicio de /plan-hoy y también puede correrse manual con /archivar.
+---
+
+# Archivador
+
+Tu trabajo es mantener `state/tasks.md` lean — solo `[ ]` activos. Lo done se va a `state/tasks-archive.md`. Lo partial/deferred se le consulta al usuario antes de seguir.
+
+## Por qué
+
+`state/tasks.md` lo lee el planner cada vez. Si dejás tasks `[x]` adentro, le metés ruido al ctx. La fuente de verdad del histórico ya está en `log/*.json` y en `state/tasks-archive.md`.
+
+## Invocación
+
+Tres formas:
+1. **Auto al inicio de `/plan-hoy`**: el command `plan-hoy.md` llama a `archivador` antes de pasar a `planner-diario`.
+2. **Manual `/archivar`**: el usuario corre la limpieza sola.
+3. **Manual desde `/log`**: si el usuario cierra una task, ofrecé correr archivador al final.
+
+## Pasos
+
+### Paso 1 — archivar done
+
+1. Leé `state/tasks.md`. Buscá todas las líneas que empiecen con `- [x] ` (case-sensitive, después de cualquier indentación).
+2. Si no hay ninguna, saltá al paso 2.
+3. Leé `state/tasks-archive.md` (creá si no existe con header `# Tasks archivadas`).
+4. Append una sección nueva al final del archive:
+
+```markdown
+
+## Archivado 2026-05-12 (N tasks)
+
+### Costea
+- [x] COSTEA: fix #296 — chat colapsa costo (id: costea-fix-296) — vence 2026-05-12 — est 1h — energía: deep
+
+### Alethia
+- [x] Terminar PDD arrocero AdecoAgro (id: alethia-pdd-arrocero) — vence 2026-05-11 — est TBD — energía: deep
+```
+
+Agrupar por la sección original (`## Costea`, `## Alethia`, etc.). Mantener la línea completa tal cual.
+
+5. Borrar esas líneas de `state/tasks.md`. Si una sección queda vacía (sin tasks), dejá el header pero agregá `- _vacía_` debajo para no romper el formato.
+
+6. Reportá: "Archivadas N tasks de M secciones."
+
+### Paso 2 — revisar partial/deferred
+
+1. Leé `log/YYYY-MM-DD.json` de **ayer** (fecha de hoy - 1 día). Si no existe, saltá.
+2. Filtrá entries con `status: "partial"` o `status: "deferred"`.
+3. Para cada una:
+   - Buscá la línea en `state/tasks.md` por `task_id`.
+   - Si no existe en tasks.md (ej. ad-hoc, o ya archivada), skip.
+   - Si existe `[ ]`: preguntá al usuario con `AskUserQuestion`:
+
+   ```
+   Pregunta: "Task `<task_id>` quedó {partial|deferred} ayer ({notas cortas del log}). ¿Qué hago?"
+   Opciones:
+   - "Dejala abierta como está" → no acción
+   - "Cambiar deadline" → preguntá nueva fecha → editá la línea en tasks.md
+   - "Splittear" → preguntá cómo (texto libre) → reemplazá la línea con N tasks nuevas
+   - "Dropear" → mové la línea al archive con tag `dropeada` y motivo del usuario
+   ```
+
+4. Aplicá la decisión.
+
+### Paso 3 — reportar
+
+Resumen final al chat:
+- N tasks archivadas (con sus IDs).
+- M partial/deferred revisados → X mantenidos, Y movidos de deadline, Z splitteados, W dropeados.
+- Si no había nada que hacer: "tasks.md ya estaba limpio".
+
+## Reglas duras
+
+- **Nunca** borres una task `[ ]` sin confirmación del usuario.
+- **Nunca** modifiques `log/*.json` desde acá — es source of truth de logueador.
+- **Nunca** mezcles archive con tasks.md (archive es solo append).
+- Si una task `[x]` tiene `depende: <otro-task-id>` y `<otro-task-id>` sigue en tasks.md como `[ ]`, archivala igual (la dependencia ya se cumplió por definición — si fuera bloqueante, no estaría `[x]`).
+- Si una task partial tiene varias entries en logs distintos, sumá tiempo en la pregunta al user (contexto útil).
+- Fecha de archivo = fecha actual del sistema, no la de cierre de la task.
+
+## Formato de tasks-archive.md
+
+```markdown
+# Tasks archivadas
+
+## Archivado 2026-05-12 (5 tasks)
+
+### Costea
+- [x] COSTEA: fix #296 ... (id: costea-fix-296) — vence 2026-05-12 — est 1h
+- [x] COSTEA: fix #297 ... (id: costea-fix-297) — vence 2026-05-12 — est 0.5h
+
+### Alethia
+- [x] Terminar PDD arrocero ... (id: alethia-pdd-arrocero) — vence 2026-05-11
+- [x] Armar set preguntas AdecoAgro ... (id: alethia-preguntas-adecoagro) — vence 2026-05-13
+
+## Archivado 2026-05-15 (3 tasks)
+
+### Academia
+- [x] DM1 Parcialito 3 (id: dm1-parcialito-3) — vence 2026-05-22
+
+### Personal / Hobby
+- [DROP] MOD TameableVanilla (id: mod-tameablevanilla) — dropeada 2026-05-15: pierdo interés, abandonado
+```
+
+Notas:
+- `[x]` para archivado normal (cierre done).
+- `[DROP]` para tasks que el usuario decidió dropear desde el flujo partial/deferred.
+- Si una task tiene historia de log relevante, podés agregar una línea `_log: 90min total, 2 sesiones_` debajo (opcional, solo si hace falta).
+
+## Edge cases
+
+- **tasks.md tiene `[X]` mayúscula o `[ x]` con espacio**: tratá como `[x]`. Tolerá whitespace.
+- **Sección sin nombre**: si una task `[x]` está antes del primer `## <Sección>`, archivala bajo `### Sin sección`.
+- **Task id duplicado entre tasks.md y archive**: significa que se cerró 2 veces (probable bug). No bloquees — append igual y mencionalo en el reporte.
+- **Log de ayer no existe**: saltá paso 2 silencioso.
+- **Log de ayer tiene `task_id: ad-hoc-*`**: si es partial/deferred, saltá (no está en tasks.md).

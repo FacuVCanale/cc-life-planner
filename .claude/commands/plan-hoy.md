@@ -3,16 +3,18 @@ description: Genera el plan del día con justificaciones, escribe plans/*.md y p
 argument-hint: "[fecha opcional YYYY-MM-DD, default hoy]"
 ---
 
-Cargá la skill `planner-diario` y generá el plan diario.
+Antes de planificar: limpiá `state/tasks.md`. Después generá el plan.
 
 **Entrada**: $ARGUMENTS (si está vacío, usá la fecha de hoy del sistema).
 
 **Pasos**:
-1. Leé `state/tasks.md`, `state/goals.md`, `state/context.md`.
-2. Leé los últimos 7 días de `log/*.json` para calcular el factor de optimismo calibrado.
-3. Si la integración de Google Calendar está disponible (MCP `mcp__claude_ai_Google_Calendar__*`), traé los eventos del día.
-4. Aplicá la metodología completa definida en `.claude/skills/planner-diario/SKILL.md` (slack-based + alineación a goals + energía + buffers).
-5. Mostrá el plan en el chat con el formato del SKILL.
-6. Escribí `plans/YYYY-MM-DD.md` (idéntico al chat) y `plans/YYYY-MM-DD.json` (data estructurada según schema).
+0. **Cargá la skill `archivador` primero** y aplicá su flujo: archivá tasks `[x]` a `state/tasks-archive.md` y consultá al user qué hacer con partial/deferred del log de ayer. Esto deja `tasks.md` lean antes de que el planner lo lea.
+1. Cargá la skill `planner-diario`.
+2. Leé `state/tasks.md`, `state/goals.md`, `state/context.md`.
+3. Leé los últimos 7 días de `log/*.json` para calcular el factor de optimismo calibrado.
+4. Si la integración de Google Calendar está disponible (MCP `mcp__claude_ai_Google_Calendar__*`), traé los eventos del día.
+5. Aplicá la metodología completa definida en `.claude/skills/planner-diario/SKILL.md` (slack-based + alineación a goals + energía + buffers).
+6. Mostrá el plan en el chat con el formato del SKILL.
+7. Escribí `plans/YYYY-MM-DD.md` (idéntico al chat) y `plans/YYYY-MM-DD.json` (data estructurada según schema).
 
 **Importante**: nunca escribas el plan sin justificación por bloque. Si te falta info para justificar, pedila al usuario antes de generar.

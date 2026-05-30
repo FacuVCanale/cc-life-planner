@@ -8,6 +8,9 @@ log/*
 reviews/*
 !reviews/.gitkeep
 
+# rclone pull backups (red de seguridad de drive-sync)
+.drive-backups/
+
 # Node
 node_modules/
 *.log

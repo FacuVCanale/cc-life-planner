@@ -1,115 +1,124 @@
-# Sync entre dispositivos (opcional)
+# Sync entre dispositivos
 
-Tu data personal (`state/`, `plans/`, `log/`, `reviews/`) vive fuera del repo público — todo `.gitignored`. Si querés sincronizarla entre PCs **y** además aprovecharla como base de conocimiento navegable, podés mover esas carpetas a un **Obsidian vault** y sincronizar el vault con un **repo privado** vía el plugin Obsidian Git.
+Tu data personal (`state/`, `plans/`, `log/`, `reviews/`) vive fuera del repo público — todo `.gitignored`. Para tenerla en más de una PC hay que sincronizarla a un lugar privado aparte.
 
-Setup total: ~10 minutos, una vez. Todo gratis.
+La ruta recomendada usa **rclone** + **Google Drive**: un CLI, gratis, cross-platform (Windows + Mac + Linux), sin instalar la app de escritorio de Drive ni montar unidades. Subís y bajás con un comando.
 
-## Arquitectura
+## Arquitectura (rclone + Drive)
 
 ```
-<ObsidianVault>/
-└── life-planner/           ← acá vive tu data personal
-    ├── state/
-    ├── plans/
-    ├── log/
-    └── reviews/
+Google Drive (privado)
+└── life-planner/
+    ├── state/    plans/    log/    reviews/
+    └── .backups/<timestamp>/   ← red de seguridad
 
 <este repo>/
-├── state/   ← junction/symlink a ObsidianVault/life-planner/state
-├── plans/   ← junction/symlink a ObsidianVault/life-planner/plans
-├── log/     ← junction/symlink a ObsidianVault/life-planner/log
-└── reviews/ ← junction/symlink a ObsidianVault/life-planner/reviews
+├── state/ plans/ log/ reviews/   ← carpetas reales, se quedan acá
+└── scripts/drive-sync.{ps1,sh}   ← suben/bajan contra Drive
 ```
 
-Las slash commands siguen escribiendo a `state/`, `plans/`, etc. — el OS resuelve los links transparentemente. El viewer también. Cero cambios en el código.
+La data **no se mueve** del repo. Las skills y el viewer escriben a `state/`, `plans/`, etc. como siempre. rclone sólo espeja esas carpetas contra `Drive:/life-planner/` cuando corrés `push` o `pull`. Cero symlinks, cero cambios en el código.
 
-## Setup (primer dispositivo)
+## Setup (primer dispositivo — donde está la data)
 
-### 1. Crear vault (si no tenés uno)
+### 1. Instalar rclone
 
-Cualquier carpeta sirve. Ejemplo: `~/Documents/ObsidianVault/` (Mac/Linux) o `C:\Users\<vos>\Documents\ObsidianVault\` (Windows).
+- **Windows:** `scoop install rclone` (o `winget install Rclone.Rclone`)
+- **Mac:** `brew install rclone`
+- **Linux:** `curl https://rclone.org/install.sh | sudo bash`
 
-### 2. Mover la data y crear los links
+### 2. Conectar tu Google Drive (una vez, OAuth)
 
-**Windows (PowerShell):**
+Corré en una terminal:
+
+```
+rclone config create gdrive drive
+```
+
+Esto abre el navegador → logueás con tu cuenta de Google → "Allow" → listo. Queda un remote llamado `gdrive`. Verificá con `rclone listremotes` (tiene que aparecer `gdrive:`).
+
+> Si la terminal no puede abrir navegador (server headless), usá `rclone authorize "drive"` en una máquina con navegador y pegá el token. Ver https://rclone.org/drive/.
+
+### 3. Primer push (sembrar Drive)
 
 ```powershell
-.\scripts\sync-setup.ps1
-# o directo:
-.\scripts\sync-setup.ps1 -VaultPath C:\Users\<vos>\Documents\ObsidianVault
+# Windows
+.\scripts\drive-sync.ps1 push
 ```
-
-**Mac / Linux:**
-
 ```bash
-chmod +x scripts/sync-setup.sh
-./scripts/sync-setup.sh ~/Documents/ObsidianVault
+# Mac / Linux
+chmod +x scripts/drive-sync.sh
+./scripts/drive-sync.sh push
 ```
 
-El script:
-- Crea `<vault>/life-planner/` con las 4 subcarpetas.
-- Mueve tu data existente desde el repo al vault.
-- Reemplaza las carpetas del repo por junctions (Windows) o symlinks (Mac/Linux).
-- Es idempotente: si lo corrés de nuevo, no rompe nada.
+Sube `state/ plans/ log/ reviews/` a `gdrive:life-planner/`. La primera vez crea las carpetas.
 
-### 3. Crear un repo privado para el vault
-
-En GitHub, creá un repo **privado** vacío. Ej: `tu-usuario/my-life-vault`.
-
-### 4. Conectar Obsidian al vault
-
-1. Abrí Obsidian → "Open folder as vault" → elegí la carpeta del vault.
-2. Settings → Community plugins → desactivá Restricted mode.
-3. Browse → buscá **"Obsidian Git"** → Install → Enable.
-4. Settings del plugin → configurá:
-   - **Auto pull** al abrir: ON, cada 10 min.
-   - **Auto backup** (commit + push): ON, cada 10 min.
-   - **Commit message**: `vault: {{date}}` o lo que prefieras.
-
-### 5. Inicializar git en el vault y conectar al remote
-
-Desde una terminal en la raíz del vault (no del repo):
-
-```bash
-cd <path-al-vault>
-git init
-git remote add origin git@github.com:tu-usuario/my-life-vault.git
-git add .
-git commit -m "initial vault"
-git branch -M main
-git push -u origin main
-```
-
-(O usá HTTPS si no tenés SSH configurado.)
-
-Listo. Obsidian va a auto-pull + auto-push cada 10 minutos.
-
-## Setup (segundo dispositivo)
+## Setup (segundo dispositivo — ej. la Mac)
 
 1. Cloná **este** repo (cc-life-planner) como siempre.
-2. Cloná tu **vault privado** donde quieras: `git clone git@github.com:tu-usuario/my-life-vault.git ~/Documents/ObsidianVault`.
-3. Corré el script de sync apuntando al vault recién clonado:
-   ```powershell
-   .\scripts\sync-setup.ps1 -VaultPath C:\Users\<vos>\Documents\ObsidianVault
-   ```
-   o
+2. Instalá rclone (`brew install rclone`).
+3. Conectá el mismo Drive. Dos opciones:
+   - **Re-autenticar:** `rclone config create gdrive drive` (mismo flujo OAuth).
+   - **Copiar la config** desde la otra PC: copiá el archivo que imprime `rclone config file` (en Windows suele ser `%APPDATA%\rclone\rclone.conf`) al equivalente en la Mac (`~/.config/rclone/rclone.conf`). Así no re-autenticás.
+4. Bajá todo:
    ```bash
-   ./scripts/sync-setup.sh ~/Documents/ObsidianVault
+   ./scripts/drive-sync.sh pull
    ```
-   En este paso, como el repo está recién clonado, no hay data que mover; el script sólo crea los links.
-4. Abrí Obsidian, abrí el vault, activá Obsidian Git, listo.
 
-## ¿Y para los demás que usan tu fork?
+Listo: la Mac queda con la misma data.
 
-Es **opcional**. El comportamiento default del repo (sin correr el script) sigue funcionando: data vive en las carpetas locales, sin sync. El que quiera sync entre PCs corre el script una vez.
+## Uso diario
 
-## Troubleshooting
+La data se sincroniza on-demand, no en tiempo real. Regla de oro:
 
-- **Windows: "el junction no se crea"** → asegurate de estar en PowerShell (no cmd) y que el path del vault no tenga caracteres raros. Los junctions no requieren admin.
-- **Mac: "Permission denied"** → `chmod +x scripts/sync-setup.sh`.
-- **Conflicto de merge en el vault** → abrí el vault en una IDE/Obsidian, resolvé manualmente, commiteá. Igual que cualquier repo git.
-- **Quiero revertir** → borrá las junctions/symlinks del repo, copiá los archivos desde `<vault>/life-planner/<folder>/` de vuelta a las carpetas originales.
+- **`pull` al empezar** a laburar en una máquina (bajás lo último).
+- **`push` al terminar** (subís lo que cambiaste).
+
+```powershell
+.\scripts\drive-sync.ps1 pull     # arranco
+# ... trabajo, /plan-hoy, /log, etc. ...
+.\scripts\drive-sync.ps1 push     # cierro
+```
+
+Como usás una PC por vez (no las dos en paralelo), con esto alcanza y no hay conflictos.
+
+### Red de seguridad
+
+Los scripts usan `rclone sync` (espejo) con `--backup-dir`: si un `sync` sobreescribe o borra algo, la versión vieja queda archivada con timestamp en vez de perderse.
+- `push` → `gdrive:life-planner/.backups/<fecha>/`
+- `pull` → `<repo>/.drive-backups/<fecha>/` (gitignored)
+
+Aun así, **si te olvidás de `pull` y hacés `push` con data vieja**, el espejo pisa lo nuevo en Drive (recuperable desde `.backups/`, pero molesto). Por eso: pull primero, siempre.
+
+### Automatizar (opcional)
+
+Si no querés acordarte, podés colgar el `push` de una tarea programada (Windows Task Scheduler / `launchd` en Mac), o correrlo desde un hook al cerrar la sesión de Claude Code. No viene configurado para evitar pushes a destiempo.
 
 ## Privacidad
 
-El vault es un repo **privado** aparte. Este repo (público) nunca ve tu data — las carpetas `state/`, `plans/`, `log/`, `reviews/` siguen en `.gitignore`, y como son junctions/symlinks, git ni siquiera intenta indexarlas.
+El remote `gdrive` apunta a **tu** Drive privado. Este repo (público) nunca ve tu data: `state/`, `plans/`, `log/`, `reviews/` siguen en `.gitignore`, y rclone sube a una carpeta privada de tu cuenta. El token de OAuth vive en `rclone.conf` local — no lo commitees.
+
+---
+
+## Alternativa: Obsidian vault + junctions
+
+Si además querés navegar tu data como base de conocimiento, podés mover las 4 carpetas a un Obsidian vault y sincronizar el vault con un repo privado vía Obsidian Git. Esta ruta usa junctions/symlinks desde el repo.
+
+Los scripts `scripts/sync-setup.{ps1,sh}` arman ese setup (mueven la data al vault y dejan junctions). Detalle:
+
+1. Creá un vault (cualquier carpeta) y un repo privado vacío en GitHub.
+2. Corré `.\scripts\sync-setup.ps1 -VaultPath <ruta-al-vault>` (o `./scripts/sync-setup.sh <ruta>` en Mac). Mueve la data y crea los junctions.
+3. Abrí el vault en Obsidian, instalá el plugin **Obsidian Git**, configurá auto-pull/auto-push cada ~10 min contra el repo privado.
+
+En el segundo dispositivo: cloná este repo y el vault privado, corré el script apuntando al vault clonado, abrí Obsidian.
+
+Tradeoff vs rclone: sync automático cada 10 min y data navegable en Obsidian, a cambio de instalar Obsidian y mantener junctions. Para sólo sincronizar, rclone es más liviano.
+
+## Troubleshooting
+
+- **Windows: "script is not digitally signed / execution policy"** → corré el script con bypass puntual: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\drive-sync.ps1 push`. O habilitá scripts para tu usuario una vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **`rclone: command not found`** → no quedó en el PATH. Reabrí la terminal o revisá la instalación.
+- **`No existe el remote 'gdrive:'`** → corré `rclone config create gdrive drive` (paso 2).
+- **OAuth no abre navegador** → `rclone authorize "drive"` en otra máquina y pegá el token; ver https://rclone.org/drive/.
+- **Mac: `permission denied`** → `chmod +x scripts/drive-sync.sh`.
+- **Recuperar algo pisado** → buscá en `.backups/<fecha>/` (Drive) o `.drive-backups/<fecha>/` (local).
