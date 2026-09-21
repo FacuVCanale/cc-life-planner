@@ -132,13 +132,15 @@ function claudeQuota(logFile, usage, from, to) {
   for (const line of fs.readFileSync(logFile, 'utf8').split('\n')) {
     const [ts, r5, r7, reset] = line.trim().split(/\s+/);
     const t = Date.parse(ts);
-    if (!line.trim() || Number.isNaN(t) || t < from || t > to) continue;
-    const week = Math.round(Number(reset) / 3600);
     const used = Number(r7);
-    const seg = segs.get(week) ?? { resets_at: Number(reset), t0: t, t1: t, used_start: used, used_end: used };
-    seg.t1 = t; seg.used_end = Math.max(seg.used_end, used); seg.used_start = Math.min(seg.used_start, used);
-    seg.five_hour_last = Number(r5);
-    segs.set(week, seg);
+    // "-" marca un dato ausente en esa muestra del statusline.
+    if (!line.trim() || Number.isNaN(t) || t < from || t > to || Number.isNaN(used) || Number.isNaN(Number(reset))) continue;
+    const week = Math.round(Number(reset) / 3600);
+    const seg = segs.get(week);
+    if (!seg) { segs.set(week, { resets_at: Number(reset), t0: t, t1: t, used_start: used, used_end: used, five_hour_last: Number(r5), discarded: 0 }); continue; }
+    // El semanal no baja dentro de una semana: una muestra menor viene de una sesión con datos viejos.
+    if (used < seg.used_end) { seg.discarded += 1; continue; }
+    seg.t1 = t; seg.used_end = used; seg.five_hour_last = Number(r5);
   }
   return [...segs.values()].map((seg) => {
     const tok = zero();
@@ -149,7 +151,7 @@ function claudeQuota(logFile, usage, from, to) {
       resets_at: new Date(seg.resets_at * 1000).toISOString(),
       from: new Date(seg.t0).toISOString(), to: new Date(seg.t1).toISOString(),
       used_pct_start: seg.used_start, used_pct_end: seg.used_end, consumed_pct: consumed,
-      five_hour_pct_last: seg.five_hour_last,
+      five_hour_pct_last: seg.five_hour_last, discarded_samples: seg.discarded,
       tokens: tok, api_usd: Math.round(usd * 100) / 100,
       tokens_per_pct: consumed > 0 ? Math.round(tok.total / consumed) : null,
       api_usd_per_pct: consumed > 0 ? Math.round((usd / consumed) * 100) / 100 : null,
