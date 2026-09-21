@@ -5,7 +5,7 @@
 // Uso:
 //   node scripts/token-usage.js --from 2026-09-18T12:55Z --to 2026-09-18T23:59Z \
 //     [--claude-session <uuid>]... [--codex] [--cwd <regex>] [--labels labels.json] \
-//     [--out usage.json] [--table]
+//     [--rate-log ~/.claude/rate-limits.log] [--out usage.json] [--table]
 //
 // Fuentes (sólo lectura):
 //   Claude Code: ~/.claude/projects/*/<uuid>.jsonl (el orquestador) y <uuid>/subagents/agent-*.jsonl
@@ -24,8 +24,13 @@
 // m_equiv mide el trabajo en sub-entregas medianas (S = 0,5; M = 1, la escala del triage). Con
 // labels, cada grupo suma tokens por m_equiv y la salida resume por kind.
 //
-// Salida: JSON { window, groups, by_kind, unlabeled, codex_quota } en stdout o en --out; --table
-// imprime además un resumen legible.
+// --rate-log: el registro de % de cuota que escribe ~/.claude/statusline.sh. Con eso la salida da
+// tokens y dólares de API equivalente por punto de la cuota semanal de Claude, sumando todas las
+// sesiones de Claude Code de la cuenta en la ventana (la cuota es una sola). api_usd usa precio de
+// lista (CLAUDE_PRICES); sirve para comparar con mediciones de terceros, no es lo que se paga.
+//
+// Salida: JSON { window, groups, by_kind, unlabeled, claude_quota, codex_quota } en stdout o en
+// --out; --table imprime además un resumen legible.
 
 const fs = require('fs');
 const os = require('os');
@@ -61,9 +66,14 @@ function findClaudeSession(uuid) {
   throw new Error(`sesión de Claude ${uuid} no encontrada en ${base}`);
 }
 
-function claudeGroup(file, key, extra, from, to) {
+// Precio de lista en USD por millón (API equivalente), para convertir la cuota a dólares y
+// compararla con mediciones de terceros. Modelos sin precio conocido quedan sin api_usd.
+const CLAUDE_PRICES = {
+  'claude-opus-5': { input: 5, write_5m: 6.25, write_1h: 10, read: 0.5, output: 25 },
+};
+
+function claudeUsage(file, from, to) {
   const seen = new Map();
-  const g = { source: 'claude', key, ...extra, first: null, last: null, tokens: zero(), by_model: {} };
   for (const d of jsonl(file)) {
     if (d.type !== 'assistant') continue;
     const m = d.message || {};
@@ -72,21 +82,79 @@ function claudeGroup(file, key, extra, from, to) {
     const t = Date.parse(d.timestamp);
     if (t < from || t > to) continue;
     const prev = seen.get(m.id);
-    if (!prev || (u.output_tokens || 0) > prev.output) {
-      seen.set(m.id, {
-        input_fresh: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0),
-        cache_read: u.cache_read_input_tokens || 0,
-        output: u.output_tokens || 0,
-        model: m.model,
-      });
-    }
-    span(g, t);
+    if (prev && (u.output_tokens || 0) <= prev.output) continue;
+    const write = u.cache_creation_input_tokens || 0;
+    const write1h = u.cache_creation?.ephemeral_1h_input_tokens || 0;
+    const e = {
+      t, model: m.model,
+      input_fresh: (u.input_tokens || 0) + write,
+      cache_read: u.cache_read_input_tokens || 0,
+      output: u.output_tokens || 0,
+    };
+    const p = CLAUDE_PRICES[m.model];
+    e.api_usd = p ? ((u.input_tokens || 0) * p.input + (write - write1h) * p.write_5m + write1h * p.write_1h + e.cache_read * p.read + e.output * p.output) / 1e6 : null;
+    seen.set(m.id, e);
   }
-  for (const u of seen.values()) {
+  return [...seen.values()];
+}
+
+function claudeGroup(file, key, extra, from, to) {
+  const g = { source: 'claude', key, ...extra, first: null, last: null, tokens: zero(), by_model: {}, api_usd: 0, unpriced_responses: 0 };
+  for (const u of claudeUsage(file, from, to)) {
     add(g.tokens, u);
     add((g.by_model[u.model] ??= zero()), u);
+    if (u.api_usd === null) g.unpriced_responses += 1; else g.api_usd += u.api_usd;
+    span(g, u.t);
   }
+  g.api_usd = Math.round(g.api_usd * 100) / 100;
   return g;
+}
+
+// Todas las respuestas de Claude Code de la cuenta en la ventana (orquestadores y subagentes de
+// cualquier proyecto): la cuota semanal es una sola.
+function claudeAllUsage(from, to) {
+  const base = path.join(os.homedir(), '.claude', 'projects');
+  const out = [];
+  const walk = (dir) => {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, f.name);
+      if (f.isDirectory()) walk(full);
+      else if (f.name.endsWith('.jsonl') && fs.statSync(full).mtimeMs >= from) out.push(...claudeUsage(full, from, to));
+    }
+  };
+  walk(base);
+  return out;
+}
+
+// ~/.claude/rate-limits.log (lo escribe ~/.claude/statusline.sh): "<ts> <5h%> <7d%> <reset 7d>".
+function claudeQuota(logFile, usage, from, to) {
+  const segs = new Map();
+  for (const line of fs.readFileSync(logFile, 'utf8').split('\n')) {
+    const [ts, r5, r7, reset] = line.trim().split(/\s+/);
+    const t = Date.parse(ts);
+    if (!line.trim() || Number.isNaN(t) || t < from || t > to) continue;
+    const week = Math.round(Number(reset) / 3600);
+    const used = Number(r7);
+    const seg = segs.get(week) ?? { resets_at: Number(reset), t0: t, t1: t, used_start: used, used_end: used };
+    seg.t1 = t; seg.used_end = Math.max(seg.used_end, used); seg.used_start = Math.min(seg.used_start, used);
+    seg.five_hour_last = Number(r5);
+    segs.set(week, seg);
+  }
+  return [...segs.values()].map((seg) => {
+    const tok = zero();
+    let usd = 0;
+    for (const u of usage) if (u.t >= seg.t0 && u.t <= seg.t1) { add(tok, u); usd += u.api_usd ?? 0; }
+    const consumed = seg.used_end - seg.used_start;
+    return {
+      resets_at: new Date(seg.resets_at * 1000).toISOString(),
+      from: new Date(seg.t0).toISOString(), to: new Date(seg.t1).toISOString(),
+      used_pct_start: seg.used_start, used_pct_end: seg.used_end, consumed_pct: consumed,
+      five_hour_pct_last: seg.five_hour_last,
+      tokens: tok, api_usd: Math.round(usd * 100) / 100,
+      tokens_per_pct: consumed > 0 ? Math.round(tok.total / consumed) : null,
+      api_usd_per_pct: consumed > 0 ? Math.round((usd / consumed) * 100) / 100 : null,
+    };
+  });
 }
 
 function claudeGroups(uuid, from, to) {
@@ -260,6 +328,9 @@ function table(out) {
         (k.m_equiv ? `  ${M(k.total_per_m_equiv)}/m_eq · mediana ${M(k.total_per_m_equiv_median)} [${M(k.total_per_m_equiv_min)}–${M(k.total_per_m_equiv_max)}] · nuevos+salida ${M(k.fresh_plus_output_per_m_equiv)}/m_eq` : ''));
     }
   }
+  for (const q of out.claude_quota) {
+    lines.push('', `cuota Claude (reset ${q.resets_at}): ${q.used_pct_start}% → ${q.used_pct_end}% usado = ${q.consumed_pct} pts · ${M(q.tokens.total)} tokens de todas las sesiones · US$${q.api_usd} API equiv · ${q.tokens_per_pct ? M(q.tokens_per_pct) : '-'}/pt · US$${q.api_usd_per_pct ?? '-'}/pt · 5h ${q.five_hour_pct_last}%`);
+  }
   for (const q of out.codex_quota) {
     lines.push('', `cuota Codex (reset ${q.resets_at}): ${q.used_pct_start}% → ${q.used_pct_end}% usado = ${q.consumed_pct} pts · ${M(q.tokens.total)} tokens de todas las sesiones · ${q.tokens_per_pct ? M(q.tokens_per_pct) : '-'}/pt (nuevos+salida ${q.fresh_plus_output_per_pct ? M(q.fresh_plus_output_per_pct) : '-'}/pt)`);
   }
@@ -277,6 +348,8 @@ function main() {
 
   const groups = [];
   for (const uuid of args('--claude-session')) groups.push(...claudeGroups(uuid, from, to));
+  let claude_quota = [];
+  if (arg('--rate-log')) claude_quota = claudeQuota(arg('--rate-log'), claudeAllUsage(from, to), from, to);
   let codex_quota = [];
   if (flag('--codex')) {
     const c = codexGroups(from, to, cwd ? new RegExp(cwd) : null);
@@ -292,7 +365,7 @@ function main() {
   const out = {
     window: { from: new Date(from).toISOString(), to: new Date(to).toISOString() },
     labels: labelsFile ? path.resolve(labelsFile) : null,
-    groups, by_kind, unlabeled, codex_quota,
+    groups, by_kind, unlabeled, claude_quota, codex_quota,
   };
   const json = JSON.stringify(out, null, 2);
   if (arg('--out')) fs.writeFileSync(arg('--out'), json + '\n');
