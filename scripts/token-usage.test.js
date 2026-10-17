@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { claudeRateSamples, codexWeeklySamples, weeklySegments, creditFlow, resetKey } = require('./token-usage');
+const { isoWeek, claudeRateSamples, codexWeeklySamples, weeklySegments, creditFlow, resetKey } = require('./token-usage');
 
 const o = { tz: 'UTC', hitPct: 100, nearPct: 90, resetDrop: 10, topupMin: 1000, creditUsd: 0.04, now: Date.parse('2026-10-17T00:00:00Z') };
 
@@ -100,4 +100,11 @@ test('créditos: el ruido de sesiones paralelas no cuenta como recarga y el gast
   assert.equal(c.top_ups[0].added, 62500);
   assert.equal(c.spent_total, 2500);
   assert.equal(c.spent_in(t(1), t(4)), 2500);
+});
+
+test('semana ISO: lunes a domingo y el cambio de año', () => {
+  assert.equal(isoWeek('2026-10-12'), '2026-W42');
+  assert.equal(isoWeek('2026-10-18'), '2026-W42');
+  assert.equal(isoWeek('2026-10-19'), '2026-W43');
+  assert.equal(isoWeek('2027-01-01'), '2026-W53');
 });

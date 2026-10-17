@@ -174,7 +174,24 @@ function quotaProfile(segs, tz) {
     }
   }
   const round = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, r1(v)]));
-  return { pts_by_local_hour: by_hour.map(r1), pts_by_weekday: round(by_weekday), pts_by_local_day: round(by_day) };
+  // Por semana ISO (lunes a domingo, fecha local): puede pasar de 100 si la cuota se reinició antes de tiempo.
+  return { pts_by_local_hour: by_hour.map(r1), pts_by_weekday: round(by_weekday), pts_by_local_day: round(by_day), pts_by_iso_week: round(byIsoWeek(by_day)) };
+}
+
+// Semana ISO de una fecha AAAA-MM-DD ("2026-W42").
+function isoWeek(date) {
+  const d = new Date(`${date}T00:00:00Z`);
+  const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const firstThursday = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const week = 1 + Math.round(((d - firstThursday) / 86400e3 - 3 + ((firstThursday.getUTCDay() + 6) % 7)) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
+}
+
+function byIsoWeek(byDay) {
+  const out = {};
+  for (const [day, v] of Object.entries(byDay)) { const w = isoWeek(day); out[w] = (out[w] || 0) + v; }
+  return out;
 }
 
 // Ventanas cortas (5 h): samples [{ t, used, resets_at }] frescas y en orden. Una ventana nueva
@@ -583,6 +600,7 @@ function creditFlow(readings, o) {
     spent_total_usd: xs.length ? Math.round(spent(xs[0].t, xs[xs.length - 1].t) * o.creditUsd) : 0,
     top_ups_usd: Math.round(topUps.reduce((a, x) => a + x.added, 0) * o.creditUsd),
     spent_by_local_day: Object.fromEntries(Object.entries(byDay).map(([k, v]) => [k, r1(v)])),
+    spent_by_iso_week: Object.fromEntries(Object.entries(byIsoWeek(byDay)).map(([k, v]) => [k, r1(v)])),
     spent_in: spent,
   };
 }
@@ -737,6 +755,8 @@ function table(out) {
     if (w) lines.push(`  ventanas de ${w.window_minutes / 60} h: ${w.windows} · pico p50 ${w.peak_pct.p50}% p90 ${w.peak_pct.p90}% máx ${w.peak_pct.max}% · topes ${w.hits} · cerca ${w.near}`);
     const hours = l.pts_by_local_hour.map((v, h) => [h, v]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
     lines.push(`  horas locales con más consumo semanal: ${hours.map(([h, v]) => `${String(h).padStart(2, '0')}h ${v} pts`).join(' · ')}`);
+    lines.push(`  puntos por semana ISO: ${Object.entries(l.pts_by_iso_week).map(([w, v]) => `${w} ${v}`).join(' · ')}`);
+    if (l.credits?.spent_by_iso_week) lines.push(`  créditos por semana ISO: ${Object.entries(l.credits.spent_by_iso_week).filter(([, v]) => Math.abs(v) >= 1).map(([w, v]) => `${w} ${v}`).join(' · ')}`);
     if (l.credits?.readings) lines.push(`  créditos: ${l.credits.first.balance} (${l.credits.first.at}) → ${l.credits.last.balance} (${l.credits.last.at}) · recargas ${l.credits.top_ups.map((x) => `${x.at} +${x.added}`).join(', ') || 'ninguna'} · gastado ${l.credits.spent_total}`);
     if (l.plan_by_period) lines.push(`  plan: ${l.plan_by_period.map((p) => `${p.plan} ${p.from}…${p.to}`).join(' → ')}`);
     for (const [id, x] of Object.entries(l.other_limits ?? {})) {
@@ -800,4 +820,4 @@ if (require.main === module) {
   try { main(); } catch (e) { console.error(`token-usage: ${e.message}`); process.exit(1); }
 }
 
-module.exports = { claudeRateSamples, codexWeeklySamples, weeklySegments, segmentOut, shortWindows, creditFlow, resetKey, codexThread };
+module.exports = { isoWeek, claudeRateSamples, codexWeeklySamples, weeklySegments, segmentOut, shortWindows, creditFlow, resetKey, codexThread };
