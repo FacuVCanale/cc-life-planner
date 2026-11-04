@@ -29,18 +29,19 @@ No omitas el push después de una escritura. Para ver el planner en Obsidian, `~
 | onboarding | `state/*.md` | `state/context.md`, `goals.md`, `tasks.md`; bootstrap opcional en `~/second-brain/Projects/` |
 | archivador | tasks, archive, pausadas, log de ayer | tasks/archive/pausadas; `## Tasks activas` y status de Projects afectadas |
 | planner-diario | state, logs recientes, Calendar, Projects relevantes, repos relevantes | los dos `plans/YYYY-MM-DD.*` |
-| capturador | tasks, goals, inbox | uno de esos archivos; nota Project del módulo afectado |
+| capturador | tasks, goals, notas de proyectos | tasks o goals; notas de proyectos afectadas |
 | logueador | plan/log del día; scanner git en ese modo | los dos `log/YYYY-MM-DD.*`; estado/cierre/aprendizajes Project si cambió |
-| revisor-semanal | semana, goals/tasks, cierres | `reviews/YYYY-WW.md` |
+| revisor-semanal | semana, goals/tasks, Bandeja, esperas, cierres | `reviews/YYYY-WW.md`; propone cambios sin editar tasks |
 | revisor-objetivos | goals, 30–90d, cierres | propone edits; modifica `goals.md` sólo con confirmación |
 
 Si una skill necesita escribir fuera de su fila, requiere confirmación explícita.
 
 ## Sources of truth
 
-- `state/tasks.md`: único source of truth de tasks activas.
-- `state/tasks-archive.md`: historia append-only.
-- `state/tasks-pausadas.md`: trabajo vivo pausado; sólo se mueve con confirmación. El planner diario no lo lee.
+- [docs/PROYECTOS.md](docs/PROYECTOS.md) define el modelo y el formato canónico: áreas (`##`), proyectos (`###`, id `proy-<slug>`), metadata, próxima acción y tareas breves. No hay tareas sueltas: lo que falta ubicar queda en `## Bandeja` al final de `state/tasks.md`.
+- `state/tasks.md`: única fuente de proyectos activos o en espera, prioridades, próximas acciones y tareas abiertas. Tope de 6 proyectos `tengo que`; Facu confirma prioridades propuestas y decide cuál baja para hacer lugar.
+- `state/tasks-archive.md`: historia append-only de tareas hechas y proyectos cerrados completos. El detalle y la historia de trabajo van en la nota del vault.
+- `state/tasks-pausadas.md`: proyectos pausados completos; sólo se mueven con confirmación. El planner diario no lo lee.
 - `log/YYYY-MM-DD.json`: source of truth del log. El Markdown se regenera con `viewer/log-utils.js` (`upsertEntry`, `regenLogMd`).
 - `plans/YYYY-MM-DD.json`: source of truth para el viewer; el Markdown es la vista humana equivalente.
 - `~/second-brain`: conocimiento durable. Los días crudos permanecen en el planner.
@@ -49,23 +50,25 @@ Si una skill necesita escribir fuera de su fila, requiere confirmación explíci
 
 Las notas-proyecto viven en `~/second-brain/Projects/<Contexto>/<module>.md`. Localizalas por slug con `viewer/vault-extractor.js`; no hardcodees la carpeta.
 
-Orden del cuerpo: `## Estado actual`, `## Cierre` si aplica, `## Conocimiento (Brain)`, `## Tasks activas`, `## Aprendizajes`. `Tasks activas` siempre se regenera desde `tasks.md`.
+Orden del cuerpo: `## Estado actual`, `## Cierre` si aplica, `## Conocimiento (Brain)`, `## Tasks activas`, `## Aprendizajes`. Regenerá `Tasks activas` desde todos los proyectos de `tasks.md` cuya `nota:` apunta al slug de esa nota: un renglón por proyecto (nombre, prioridad, estado) y sus tareas abiertas debajo. El campo `module` de planes/logs identifica ese slug; no se infiere del id del proyecto. `task-module-map.json` es un artefacto histórico; las skills resuelven la relación por `nota:`.
 
 El frontmatter sigue `~/second-brain/_meta/taxonomy.md`: `type: project`, `status: active|dormido|cerrado|archived`, `context`, `module`, `repos`, `people`, `companies`, `decisions`, `summary`, `tags`.
 
-Links Planner→Brain son one-way. Ninguna skill edita `Brain/Conventions/` sin confirmación explícita. No borres una nota Project al quedarse sin tasks: `cerrado` requiere checklist de cierre completo; de otro modo queda `dormido`.
+Links Planner→Brain son one-way. Ninguna skill edita `Brain/Conventions/` sin confirmación explícita. Un proyecto sin tareas abiertas requiere preguntar si se cierra o tiene una próxima acción nueva. Una nota puede recibir varios proyectos: `status: cerrado` requiere confirmación de cierre de todos ellos y checklist completo; de otro modo queda `active` si tiene trabajo vivo, o `dormido`. Nunca borres la nota.
 
 ## Plan diario
 
 El plan es un tablero:
 
 - `blocks[]`: sólo Calendar/buffers con `start`/`end`.
-- `must_dos[]`: imprescindibles sin hora.
-- `carriles[]`: trabajo flexible sin hora.
-- `alertas[]`: riesgos/bloqueos.
+- `must_dos[]`: próximas acciones de proyectos `tengo que` activos y tareas/proyectos con fecha dura en los próximos 7 días, de cualquier prioridad, ordenados por fecha y sin duplicados.
+- `carriles[]`: sólo ante pedido explícito de adelantar; `debería` primero y luego `puedo adelantar`, sin repetir MUST-DO. En el plan por defecto queda vacío.
+- `alertas[]`: riesgos/bloqueos y una línea por proyecto `tengo que` en espera, con quién/qué y desde cuándo según evidencia.
 - `proximos_anclas[]`: compromisos futuros con fecha.
 
 El Markdown lleva las cinco secciones y footer de módulos; wikilinks sólo en Markdown. El schema detallado está en `.claude/skills/planner-diario/references/plan-schema.md` y el ejemplo canónico en `examples/plan.example.json`.
+
+`/plan-hoy` contesta «¿qué tengo que hacer?» sin completar con prioridades menores. `/plan-hoy adelantar` agrega la respuesta a «¿qué puedo adelantar?». Los hábitos de contexto no crean MUST-DO ni carriles por sí solos: una acción a priorizar debe pertenecer a un proyecto.
 
 Repo scouts sólo para tareas candidatas de código cuyo estado pueda cambiar la decisión. Los scouts aportan estado/táctica. Un deadline duro requiere evidencia explícita del usuario, tasks, Calendar o un compromiso documentado en la nota-proyecto; no se infiere de actividad o menciones vagas.
 
