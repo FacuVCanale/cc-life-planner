@@ -18,7 +18,7 @@ Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define milestones, priorid
 5. Ejecutá `./scripts/open-viewer.sh`, inspeccioná el plan renderizado y corregí problemas visibles.
 6. Ejecutá `./scripts/drive-sync.sh push`.
 
-Usá America/Argentina/Buenos_Aires para la fecha y hora del plan, aunque la máquina esté en otra zona.
+Usá America/Argentina/Buenos_Aires para la fecha del plan y `generated_at`, aunque la máquina esté en otra zona. Los bloques de Calendar llevan la hora en la zona del evento (Edimburgo mientras Facu vive ahí); si una entrega tiene hora, se escribe en esa misma zona.
 
 ## Reconciliar antes de priorizar
 
@@ -31,7 +31,7 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 
 ## Fuentes relevantes
 
-Calendar incluye `facundovcanale@gmail.com` y `Universidad`. Usá el conector Google Calendar disponible (en Claude, `mcp__claude_ai_Google_Calendar__list_events`; en Codex, su equivalente descubierto). Identificá el calendario exacto antes de leer; si una fuente falta, señalá la cobertura sin inventar eventos.
+Calendar incluye `facundovcanale@gmail.com`, `Universidad` y `Alethia` (reuniones del equipo; si sólo da libre/ocupado, el bloque va como «Alethia, ocupado» sin inventar el título). Usá el conector Google Calendar disponible (en Claude, `mcp__claude_ai_Google_Calendar__list_events`; en Codex, su equivalente descubierto). Identificá el calendario exacto antes de leer; si una fuente falta, señalá la cobertura sin inventar eventos.
 
 Leé el `## Cierre` de los módulos candidatos para empujar el mínimo pendiente y detectar scope creep. Corré scouts sólo para repos asociados a tareas de código candidatas cuando el estado del repo pueda cambiar la prioridad o el siguiente paso. Un día sin tareas de código no requiere explorar `~/code/*`.
 
@@ -40,7 +40,8 @@ Los ítems de `## Hábitos diarios` de `state/context.md` entran todos los días
 ## Las dos preguntas
 
 - Por defecto (`/plan-hoy [fecha]`), «¿qué tengo que hacer?»: `must_dos` contiene las próximas acciones de milestones `tengo que` activos y toda tarea o milestone con fecha dura entre la fecha del plan y seis días después, de cualquier prioridad. Incluí también vencidos con una alerta. Ordená por fecha, sin fecha al final, y deduplicá la misma acción por ID.
-- Si vence un milestone, proponé su próxima acción concreta con la fecha del milestone; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del milestone en el título/justificación y omití `task_id`, sin inventar tareas.
+- Si vence un milestone, proponé su próxima acción concreta con la fecha del milestone; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del milestone en el título/justificación y omití `task_id`, sin inventar tareas. Esto vale igual para la próxima acción de un `tengo que` sin vencimiento en la ventana.
+- `deadline` es la fecha de la acción misma. Si la próxima acción es un paso previo a la entrega (leer una consigna, juntar datos), la fecha del milestone va en `why` y la acción no lleva `deadline`.
 - «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de milestones `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
 - En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay acciones obligatorias de milestones, conservá los hábitos diarios en MUST-DO; sólo queda vacío si tampoco hay hábitos. No lo completes con otros milestones.
 - Cada `tengo que` en espera lleva una sola alerta con nombre del milestone, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
@@ -69,7 +70,7 @@ Cada MUST-DO incluye `why`; cada carril, `note`; toda postergación, fecha ISO y
 
 ## Calibración
 
-Corré `node scripts/calibration.js --days 30`. Usá sus factores por categoría sólo cuando haya datos observados suficientes; con muestra baja, declaralo. Para categorías sin evidencia, aplicá la guía por tipo de `context.md`/defaults del script (`dev`, `research`, `admin`).
+Corré `node scripts/calibration.js --days 30`. Usá sus factores por categoría sólo cuando haya datos observados suficientes; con muestra baja, declaralo. Para categorías sin evidencia, aplicá la guía por tipo de `context.md`/defaults del script (`dev`, `research`, `admin`) según la acción concreta, no según el proyecto: una entrega de cursada no es research por estar en Edimburgo. Si el tipo de la acción no es claro, no apliques factor y declaralo en `calibration_notes`.
 
 La calibración informa carga cuando existen estimaciones; no altera la selección por prioridad/fecha ni justifica un `calibration_factor` escalar. El runtime aprende de estimaciones históricas presentes en `blocks`; no afirmes que mide automáticamente los ítems flexibles.
 
