@@ -58,9 +58,8 @@ Después del upsert, si cambió el estado durable del proyecto, actualizá la no
 - Sobrescribí `## Estado actual` con el snapshot vigente, sin fechas.
 - Marcá en `## Cierre` sólo hitos demostrados por el log o confirmados por el usuario.
 - Append en `## Aprendizajes` sólo decisiones/hallazgos durables y de señal alta.
-- Regenerá `## Tasks activas` desde todos los proyectos de `tasks.md` cuya `nota:` apunta a esa nota: nombre, prioridad y estado por proyecto, y sus tareas abiertas debajo. El log no modifica `tasks.md`.
 - Seteá `status: cerrado` sólo con cierre confirmado de todos los proyectos asociados y checklist completo. Un `done` de tarea no cierra automáticamente el proyecto.
 
-No edites `Brain/Conventions/` ni inventes hechos ausentes. Ofrecé archivador si se cerró una task, sin ejecutarlo fuera del write-set autorizado.
+No edites `tasks.md` ni su vista derivada `## Tasks activas` desde esta skill. No edites `Brain/Conventions/` ni inventes hechos ausentes. Ofrecé archivador si se cerró una task, sin ejecutarlo fuera del write-set autorizado.
 
 Reportá entries agregadas/actualizadas, total del día, estimaciones aceptadas y notas-proyecto curadas.

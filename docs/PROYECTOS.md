@@ -43,7 +43,7 @@ próxima: con la fecha, cortar el ciclo 2 y regenerar lo marcado `\upd`
 ## Captura
 
 - Toda captura cae en un proyecto que ya existe, o crea uno con área, prioridad y estado. Si Facu no dice la prioridad, el capturador propone una y Facu la confirma. Un proyecto nuevo no entra como `tengo que` sin su sí.
-- Si ya hay 6 `tengo que`, el capturador pregunta cuál baja.
+- Si crear, promover o reactivar un proyecto lo convertiría en el séptimo `tengo que`, se pregunta cuál baja. Agregar o editar tareas dentro de un proyecto existente no consume otro lugar.
 - Lo que sale de una reunión va a la nota del vault del proyecto. Sólo entra al planner lo que es una acción de Facu.
 
 ## Cierre y vistas del vault

@@ -1,6 +1,6 @@
 # Rediseño del planner — spec de implementación
 
-Acordado con Facu (2026-06-03). Objetivo: que el planner entienda **qué estás haciendo** (no ordene tasks abstractas), partiendo de cómo laburás de verdad (multitasking, 10-12h, trabajo emergente, proyectos que se expanden). Ver memoria `feedback-plan-tablero-hibrido`, `user-como-labura-facu`.
+El tablero acompaña el trabajo real (multitasking, trabajo emergente y proyectos que se expanden). [PROYECTOS.md](PROYECTOS.md) define la organización en áreas/proyectos, las prioridades y la selección de acciones; este documento describe las superficies técnicas del tablero y del viewer.
 
 ## Principio de no-ruptura
 
@@ -29,17 +29,17 @@ El viewer (`viewer/viewer.js`), `serve.js:computeStats`, `stats.js`, `revisor-se
 
 ## Feature 2 — Plan = tablero de decisión híbrido
 
-**Qué:** el plan deja de ser agenda. Secciones: `⏰ FIJO` (calendar con hora, inamovible) · `🎯 MUST-DO` (deadline duro) · `🚦 CARRILES` (flexible/concurrente, sin hora) · `⚠️ ALERTAS` · `🔭 PRÓXIMOS ANCLAS`. Alimentado por **repo scouts** (subagentes por repo activo, antes de schedular).
+**Qué:** tablero con `⏰ FIJO` (Calendar con hora) · `🎯 MUST-DO` (próximas acciones de `tengo que` activos y fechas duras en hoy + 6 días o vencidas) · `🚦 CARRILES` (sólo pedido explícito de adelantar: `debería`, luego `puedo adelantar`) · `⚠️ ALERTAS` · `🔭 PRÓXIMOS ANCLAS`. Las acciones en espera/bloqueadas van a alertas accionables; cada `tengo que` en espera muestra quién/qué y desde cuándo según metadata. Los repo scouts aportan táctica sólo cuando el estado de un repo candidato puede cambiar la decisión.
 
 **Schema aditivo de `plans/*.json`:**
 - `blocks[]` — **sólo anclas FIJOS** (calendar con hora) + buffers. Mantiene `start`/`end` → viewer/stats no rompen.
-- `must_dos[]` — `{title, task_id?, module?, deadline, why, tactical?}` (sin hora).
+- `must_dos[]` — `{title, task_id?, module?, deadline?, why, tactical?}` (sin hora).
 - `carriles[]` — `{lane, title, task_id?, module?, concurrent_with?, note}` (sin hora).
 - `alertas[]` — `{kind: deadline|cabo-suelto|scope-creep|bloqueador, text}`.
 - `proximos_anclas[]` — `{date, text}`.
 - `repo_scouts[]` (opcional, debug) — resumen por repo.
 
-**Cambios:** `planner-diario/SKILL.md` (metodología tablero + paso repo-scouts + leer `## Cierre`), `viewer/viewer.js` + `styles.css` (render aditivo de las 4 secciones nuevas), `examples/plan.example.json`, CLAUDE.md (schema). Regla dura "no inventes deadlines fuera de tasks.md" se relaja a: los scouts proponen contexto/tactical, pero deadlines duros sólo de tasks.md/calendar.
+**Superficies:** `planner-diario/SKILL.md`, `references/plan-schema.md`, `viewer/viewer.js`, `styles.css`, `examples/plan.example.json` y CLAUDE.md. Los deadlines duros requieren evidencia explícita de tasks, Calendar, usuario o compromiso documentado en la nota; los scouts aportan contexto y táctica.
 
 ## Feature 3 — Tracking de cierre de proyectos abiertos
 
@@ -47,12 +47,12 @@ El viewer (`viewer/viewer.js`), `serve.js:computeStats`, `stats.js`, `revisor-se
 
 **Anatomía nueva de nota-módulo** (orden): `## Estado actual` → **`## Cierre`** → `## Conocimiento (Brain)` → `## Tasks activas` → `## Aprendizajes`.
 - `## Cierre` contiene: "**Mínimo funcional:**" (qué define cerrado) + checklist `- [ ]/[x]` de progreso. Frontmatter gana `status: cerrado` (además de `activo`/`dormido`).
-- **Quién mantiene:** define el mínimo → capturador/onboarding (al crear módulo). Progreso → logueador (al cerrar `/log`). `status: cerrado` → archivador/logueador al alcanzar el mínimo.
+- **Quién mantiene:** define el mínimo → capturador/onboarding. Progreso → logueador. `status: cerrado` → archivador/logueador con todos los proyectos asociados cerrados por decisión de Facu y checklist completo. `## Tasks activas` se regenera desde los proyectos cuya `nota:` apunta a esa nota: nombre, prioridad y estado, con sus tareas abiertas debajo.
 
 **Cambios en skills:**
 - `capturador` + `onboarding`: sumar `## Cierre` al template de nota-módulo nueva.
 - `logueador`: actualizar checklist de `## Cierre` junto a `## Estado actual`.
-- `planner-diario`: leer `## Cierre` → empujar MUST-DO hacia el mínimo + alerta `scope-creep` si se agregan features fuera del mínimo.
+- `planner-diario`: leer `## Cierre` para orientar la táctica de las acciones seleccionadas por prioridad/fecha y alertar scope creep.
 - `revisor-objetivos`: verdict `cerca-de-cierre` / `scope-creep`.
 - `archivador`: distinguir `cerrado` (mínimo alcanzado) de `dormido` (0 tasks por inactividad).
 - `revisor-semanal`: reportar avance-hacia-cierre.

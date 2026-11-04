@@ -31,7 +31,7 @@ Cada tarea vive bajo un área y un proyecto con ID, prioridad, estado, fecha dur
 ```
 
 - Asociá a un proyecto existente sólo si es inequívoco; su prioridad ya confirmada se conserva. Si hace falta uno nuevo, resolvé área, resultado finito, prioridad y estado antes de crearlo. Proponé una prioridad si falta y esperá la confirmación de Facu; un nuevo `tengo que` requiere su sí.
-- Contá proyectos `tengo que` activos y en espera. Si hay 6, preguntá cuál baja; no decidas ni excedas el tope. Reordená por prioridad y luego fecha tras la edición.
+- Antes de crear o promover un proyecto a `tengo que`, contá los activos y en espera con esa prioridad. Si ya hay 6, preguntá cuál baja; no decidas ni excedas el tope. Agregar una tarea a un proyecto existente no consume otro lugar. Reordená por prioridad y luego fecha tras la edición.
 - Al pasar un proyecto a espera, escribí `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de esa transición. Conservá una fecha ya conocida si continúa la misma espera. Si falta la fecha histórica, no uses la fecha de captura como sustituto: pedila o dejala sin dato.
 - Resolvé fechas relativas con la fecha local de America/Argentina/Buenos_Aires.
 - Agregá ` — vence YYYY-MM-DD`, ` — est Nh` o ` — depende: <id>` sólo si se conocen. No agregues energía, notas ni historia a las líneas de tareas.

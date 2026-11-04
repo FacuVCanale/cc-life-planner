@@ -61,9 +61,9 @@ Links Planner→Brain son one-way. Ninguna skill edita `Brain/Conventions/` sin 
 El plan es un tablero:
 
 - `blocks[]`: sólo Calendar/buffers con `start`/`end`.
-- `must_dos[]`: próximas acciones de proyectos `tengo que` activos y tareas/proyectos con fecha dura en los próximos 7 días, de cualquier prioridad, ordenados por fecha y sin duplicados.
+- `must_dos[]`: próximas acciones de proyectos `tengo que` activos y tareas/proyectos con fecha dura en los próximos 7 días o atrasada, de cualquier prioridad, ordenados por fecha y sin duplicados. Una acción en espera/bloqueada lleva sólo alerta accionable.
 - `carriles[]`: sólo ante pedido explícito de adelantar; `debería` primero y luego `puedo adelantar`, sin repetir MUST-DO. En el plan por defecto queda vacío.
-- `alertas[]`: riesgos/bloqueos y una línea por proyecto `tengo que` en espera, con quién/qué y desde cuándo según evidencia.
+- `alertas[]`: riesgos/bloqueos, vencidos y una línea por proyecto `tengo que` en espera. El estado guarda `esperando a <quién> (<qué>) desde YYYY-MM-DD`; capturador/archivador escriben la fecha al entrar en espera. Si falta, la vista dice `desde: sin dato`, sin inferirla.
 - `proximos_anclas[]`: compromisos futuros con fecha.
 
 El Markdown lleva las cinco secciones y footer de módulos; wikilinks sólo en Markdown. El schema detallado está en `.claude/skills/planner-diario/references/plan-schema.md` y el ejemplo canónico en `examples/plan.example.json`.

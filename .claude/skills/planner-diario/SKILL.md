@@ -61,6 +61,7 @@ El Markdown usa las cinco secciones equivalentes y footer de módulos. Wikilinks
 Dentro de la selección del modo, considerá fechas, dependencias, carga de los próximos siete días y progreso hacia `## Cierre`. Los goals y scouts aportan táctica sin reemplazar las prioridades confirmadas.
 
 - Estimaciones y dependencias se usan sólo cuando se conocen. No exijas un campo de energía ni rellenes duraciones por defecto en las tareas.
+- Si la carga supera la capacidad, señalá el conflicto en alertas sin recortar los MUST-DO obligatorios ni bajar prioridades.
 - Un evento `full` no admite concurrencia; `partial` sólo trabajo liviano compatible; `passive` admite trabajo compatible con el compromiso. Evaluá la acción concreta, sin inferir un campo de energía. `carriles[].concurrent_with` referencia el `id` del bloque Calendar.
 - Si la capacidad normal no alcanza y existe deadline ≤24h, explicá el conflicto y proponé un override de urgencia. Preferencia: extender hasta 02:00 antes de adelantar la mañana. Como el tablero no agenda trabajo flexible, registrá la decisión/costo sin fabricar bloques horarios.
 
