@@ -5,9 +5,9 @@ description: Revisa objetivos mensuales o trimestrales del planner y propone man
 
 # Revisor de objetivos
 
-Contrastá `state/goals.md` con tasks, logs y estado de proyecto. Separá hechos, inferencias y planes futuros.
+Contrastá `state/goals.md` con tasks, logs y estado de milestone. Separá hechos, inferencias y planes futuros.
 
-Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): relacioná goals con proyectos (resultado, prioridad, estado y próxima acción) y sus tareas. Localizá notas por `nota:`; para IDs archivados, consultá su proyecto en `state/tasks-archive.md`. Señalá esperas y fechas duras sin cambiar prioridades ni el tope de 6 `tengo que`.
+Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): relacioná goals con milestones (resultado, prioridad, estado y próxima acción) y sus tareas. Localizá notas por `nota:`; para IDs archivados, consultá su milestone en `state/tasks-archive.md`. Señalá esperas y fechas duras sin cambiar prioridades ni el tope de 6 `tengo que`.
 
 ## Operación
 

@@ -33,14 +33,14 @@
       "task_id": "ferr-ventas-pos",
       "module": "ferr-ventas",
       "deadline": "2026-11-06",
-      "why": "Próxima acción del proyecto Corregir los tickets duplicados (proy-tickets), tengo que activo; vence en 2 días. La acción y el vencimiento se muestran una sola vez."
+      "why": "Próxima acción del milestone Corregir los tickets duplicados (ms-tickets), tengo que activo; vence en 2 días. La acción y el vencimiento se muestran una sola vez."
     }
   ],
   "carriles": [],
   "alertas": [
     {
       "kind": "bloqueador",
-      "text": "Renovar la habilitación (proy-habilitacion), tengo que: esperando a la gestoría (comprobante del trámite) desde 2026-10-15; venció 2026-11-03. Reclamar el comprobante a la gestoría para destrabar la presentación."
+      "text": "Renovar la habilitación (ms-habilitacion), tengo que: esperando a la gestoría (comprobante del trámite) desde 2026-10-15; venció 2026-11-03. Reclamar el comprobante a la gestoría para destrabar la presentación."
     }
   ],
   "proximos_anclas": [],

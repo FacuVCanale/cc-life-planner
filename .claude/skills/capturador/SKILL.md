@@ -9,10 +9,10 @@ Convertí el contenido dado por el usuario al formato de [docs/PROYECTOS.md](../
 
 ## Cuándo escribir
 
-- Acción de Facu con resultado verificable → su proyecto en `state/tasks.md`.
+- Acción de Facu con resultado verificable → su milestone en `state/tasks.md`.
 - Objetivo o milestone amplio → `state/goals.md`.
-- Captura sin proyecto resuelto → `## Bandeja` al final de `state/tasks.md`.
-- Notas y resultados de una reunión → nota del vault del proyecto; sólo las acciones de Facu entran al planner.
+- Captura sin milestone resuelto → `## Bandeja` al final de `state/tasks.md`.
+- Notas y resultados de una reunión → nota del vault apuntada por `nota:`; sólo las acciones de Facu entran al planner.
 
 Un pedido de implementar, investigar o explicar algo no es por sí mismo un pedido de captura. Si el usuario dice que una tarea ya se hizo, no la agregues como pendiente ni inventes una task de verificación.
 
@@ -24,34 +24,34 @@ Tratálas como deltas: conservá todos los ítems no mencionados. Actualizá una
 
 ## Tareas
 
-Cada tarea vive bajo un área y un proyecto con ID, prioridad, estado, fecha dura o `—`, `nota:` o `—` y una próxima acción concreta. Usá el formato de la spec:
+Cada tarea vive bajo un proyecto y un milestone con ID, prioridad, estado, fecha dura o `—`, `nota:` o `—` y una próxima acción concreta. Usá el formato de la spec:
 
 ```markdown
 - [ ] <acción, hasta unos 200 caracteres> (id: <slug-único>)
 ```
 
-- Asociá a un proyecto existente sólo si es inequívoco; su prioridad ya confirmada se conserva. Si hace falta uno nuevo, resolvé área, resultado finito, prioridad y estado antes de crearlo. Proponé una prioridad si falta y esperá la confirmación de Facu; un nuevo `tengo que` requiere su sí.
-- Antes de crear o promover un proyecto a `tengo que`, contá los activos y en espera con esa prioridad. Si ya hay 6, preguntá cuál baja; no decidas ni excedas el tope. Agregar una tarea a un proyecto existente no consume otro lugar. Reordená por prioridad y luego fecha tras la edición.
-- Al pasar un proyecto a espera, escribí `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de esa transición. Conservá una fecha ya conocida si continúa la misma espera. Si falta la fecha histórica, no uses la fecha de captura como sustituto: pedila o dejala sin dato.
+- Asociá a un milestone existente sólo si es inequívoco; su prioridad ya confirmada se conserva. Si hace falta uno nuevo, resolvé proyecto, resultado finito, prioridad y estado antes de crearlo. Proponé una prioridad si falta y esperá la confirmación de Facu; un nuevo `tengo que` requiere su sí.
+- Antes de crear o promover un milestone a `tengo que`, contá los activos y en espera con esa prioridad. Si ya hay 6, preguntá cuál baja; no decidas ni excedas el tope. Agregar una tarea a un milestone existente no consume otro lugar. Reordená por prioridad y luego fecha tras la edición.
+- Al pasar un milestone a espera, escribí `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de esa transición. Conservá una fecha ya conocida si continúa la misma espera. Si falta la fecha histórica, no uses la fecha de captura como sustituto: pedila o dejala sin dato.
 - Resolvé fechas relativas con la fecha local de America/Argentina/Buenos_Aires.
 - Agregá ` — vence YYYY-MM-DD`, ` — est Nh` o ` — depende: <id>` sólo si se conocen. No agregues energía, notas ni historia a las líneas de tareas.
-- En la captura siguiente, intentá repartir lo que haya en Bandeja. Preguntá lo material para ubicar proyecto/prioridad; mientras falte respuesta, conservá la captura allí sin crear un proyecto ficticio. Retirá sólo las entradas efectivamente incorporadas, sin duplicarlas.
+- En la captura siguiente, intentá repartir lo que haya en Bandeja. Preguntá lo material para ubicar milestone/prioridad; mientras falte respuesta, conservá la captura allí sin crear un milestone ficticio. Retirá sólo las entradas efectivamente incorporadas, sin duplicarlas.
 
 ## Goals y Bandeja
 
 Goals: `## Corto plazo (semana/mes)`, `## Mediano plazo (semestre)`, `## Largo plazo (año+)`; formato `- <título> (deadline: <YYYY-MM-DD|sin deadline>)`. El corto plazo necesita deadline o `TBD` explícito.
 
-Bandeja conserva el texto pendiente de ubicar. Es la excepción a proyecto/prioridad obligatorios; no entra al plan. Si está vacía, usá `- _vacía_`. No dupliques capturas en otro inbox.
+Bandeja conserva el texto pendiente de ubicar. Es la excepción a milestone/prioridad obligatorios; no entra al plan. Si está vacía, usá `- _vacía_`. No dupliques capturas en otro inbox.
 
-## Nota-proyecto
+## Nota del vault
 
-Localizá la nota por el slug de `nota:` con `node viewer/vault-extractor.js <slug>` o glob `~/second-brain/Projects/**/<slug>.md`; no hardcodees el área ni deduzcas la nota del ID. `nota: —` es válido y no obliga a crear una nota.
+Localizá la nota por el slug de `nota:` con `node viewer/vault-extractor.js <slug>` o glob `~/second-brain/Projects/**/<slug>.md`; no hardcodees el proyecto ni deduzcas la nota del ID. `nota: —` es válido y no obliga a crear una nota.
 
-- Para una nota nueva, elegí una carpeta de contexto ya existente en `Projects/`; no crees contextos nuevos sin una decisión explícita del usuario.
+- Para una nota nueva, elegí una carpeta de proyecto ya existente en `Projects/`; no crees carpetas de proyectos nuevos sin una decisión explícita del usuario.
 - Si se crea una nota, seguí `~/second-brain/_meta/taxonomy.md` con `type: project`, `status: active`, `context`, `module`, `repos`, `people`, `companies`, `decisions`, `summary` y `tags`, y guardá su slug en `nota:`.
 - Orden del cuerpo: `## Estado actual`, `## Cierre` si tiene final definible, `## Conocimiento (Brain)`, `## Tasks activas`, `## Aprendizajes`.
-- Para un proyecto cerrable, usá el mínimo funcional ya definido en el pedido o la nota y expresalo como checklist; preguntá una sola vez sólo si falta esa decisión. Omití `## Cierre` en flujos continuos.
-- Regenerá entera `## Tasks activas` desde todos los proyectos de `tasks.md` cuya `nota:` apunta a esa nota: un renglón por proyecto con nombre, prioridad y estado, y sus tareas abiertas debajo. Al cambiar el vínculo, regenerá también la nota anterior. La nota nunca es source of truth de tareas.
+- Para un milestone cerrable, usá el mínimo funcional ya definido en el pedido o la nota y expresalo como checklist; preguntá una sola vez sólo si falta esa decisión. Omití `## Cierre` en flujos continuos.
+- Regenerá entera `## Tasks activas` desde todos los milestones de `tasks.md` cuya `nota:` apunta a esa nota: un renglón por milestone con nombre, prioridad y estado, y sus tareas abiertas debajo. Al cambiar el vínculo, regenerá también la nota anterior. La nota nunca es source of truth de tareas.
 - Podés enlazar Brain desde Projects. No edites `Brain/Conventions/` sin confirmación explícita.
 
 ## Resultado

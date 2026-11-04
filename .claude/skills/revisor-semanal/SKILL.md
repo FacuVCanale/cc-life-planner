@@ -5,9 +5,9 @@ description: Revisa una semana cerrada del planner y propone ajustes basados en 
 
 # Revisor semanal
 
-Generá `reviews/YYYY-WW.md` con una lectura honesta de ejecución, goals y cierre de proyectos.
+Generá `reviews/YYYY-WW.md` con una lectura honesta de ejecución, goals y cierre de milestones.
 
-Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md) para interpretar áreas, proyectos, prioridades y estados.
+Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md) para interpretar proyectos, milestones, prioridades y estados.
 
 ## Fuentes
 
@@ -26,13 +26,13 @@ El log real, la actividad vinculada a goals y el avance en `## Cierre` son las s
 
 ## Análisis
 
-- Revisá toda `## Bandeja` y proponé su reparto en proyectos existentes o nuevos con área, prioridad y estado. Facu confirma prioridades propuestas y cualquier nuevo `tengo que`. No escribas esos cambios desde esta skill: dejá las propuestas listas para `capturador`.
-- Contá proyectos `tengo que` activos y en espera: tope 6. Si está excedido o se propone agregar uno sin lugar, pedí a Facu cuál baja; no lo decidas por actividad, carga o goal.
-- Revisá proyectos en espera de cualquier prioridad: con más de 14 días desde la fecha de metadata, señalá quién/qué falta y proponé un reclamo o decisión. Si falta fecha, reportá `desde: sin dato`, sin inferir antigüedad. Los bloqueos con fecha dura merecen alerta aunque tengan menos de dos semanas.
+- Revisá toda `## Bandeja` y proponé su reparto en milestones existentes o nuevos con proyecto, prioridad y estado. Facu confirma prioridades propuestas y cualquier nuevo `tengo que`. No escribas esos cambios desde esta skill: dejá las propuestas listas para `capturador`.
+- Contá milestones `tengo que` activos y en espera: tope 6. Si está excedido o se propone agregar uno sin lugar, pedí a Facu cuál baja; no lo decidas por actividad, carga o goal.
+- Revisá milestones en espera de cualquier prioridad: con más de 14 días desde la fecha de metadata, señalá quién/qué falta y proponé un reclamo o decisión. Si falta fecha, reportá `desde: sin dato`, sin inferir antigüedad. Los bloqueos con fecha dura merecen alerta aunque tengan menos de dos semanas.
 - Horas y resultados por goal con vínculo verificable; declaralos sin actividad cuando corresponda.
 - Distribución por día/categoría sólo si el patrón tiene base suficiente.
-- Para cada proyecto cerrable: ítems que avanzaron, mínimo restante y posible scope creep.
-- Un proyecto sin tareas abiertas requiere decidir cierre o próxima acción nueva; proponé resolverlo con `archivador`, sin cerrarlo por ausencia de tareas.
+- Para cada milestone cerrable: ítems que avanzaron, mínimo restante y posible scope creep.
+- Un milestone sin tareas abiertas requiere decidir cierre o próxima acción nueva; proponé resolverlo con `archivador`, sin cerrarlo por ausencia de tareas.
 - Una corrección del usuario prevalece. No resucites trabajo declarado hecho ni conviertas planes en logros.
 
 ## Output

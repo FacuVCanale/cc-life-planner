@@ -7,13 +7,13 @@ description: Genera el tablero diario de cc-life-planner con lo obligatorio y, a
 
 Generá un tablero de decisión, no una agenda de tareas. Las horas pertenecen a compromisos fijos; el trabajo flexible se prioriza sin encajarlo artificialmente en slots.
 
-Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define proyectos, prioridades y las dos preguntas. Esta skill no cambia prioridades ni mueve proyectos.
+Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define milestones, prioridades y las dos preguntas. Esta skill no cambia prioridades ni mueve milestones.
 
 ## Contrato operacional
 
 1. Ejecutá `./scripts/drive-sync.sh pull`.
 2. Invocá `archivador` antes de planificar y resolvé sus preguntas pendientes.
-3. Leé `state/tasks.md`, `goals.md`, `context.md`, logs recientes, Calendar de hoy + 6 días y las notas-proyecto relevantes mediante `viewer/vault-extractor.js`.
+3. Leé `state/tasks.md`, `goals.md`, `context.md`, logs recientes, Calendar de hoy + 6 días y las notas del vault relevantes mediante `viewer/vault-extractor.js`.
 4. Escribí siempre `plans/YYYY-MM-DD.md` y `.json` coherentes entre sí.
 5. Ejecutá `./scripts/open-viewer.sh`, inspeccioná el plan renderizado y corregí problemas visibles.
 6. Ejecutá `./scripts/drive-sync.sh push`.
@@ -26,7 +26,7 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 
 - No resucites tareas que el usuario declaró hechas ni agregues “verificar” como sustituto.
 - Una edición del plan es un delta: conservá ítems no mencionados, salvo incompatibilidad real; explicá esa excepción en una línea.
-- Fechas límite duras requieren evidencia explícita: indicación del usuario, `tasks.md`, Calendar o un compromiso documentado en la nota-proyecto. Vault y repos pueden aportar estado y táctica; no deduzcas deadlines de actividad o menciones vagas.
+- Fechas límite duras requieren evidencia explícita: indicación del usuario, `tasks.md`, Calendar o un compromiso documentado en la nota del vault. Vault y repos pueden aportar estado y táctica; no deduzcas deadlines de actividad o menciones vagas.
 - Seleccioná por el modo pedido; la carga disponible o un goal no habilitan a agregar prioridades menores al plan por defecto.
 
 ## Fuentes relevantes
@@ -35,16 +35,16 @@ Calendar incluye `facundovcanale@gmail.com` y `Universidad`. Usá el conector Go
 
 Leé el `## Cierre` de los módulos candidatos para empujar el mínimo pendiente y detectar scope creep. Corré scouts sólo para repos asociados a tareas de código candidatas cuando el estado del repo pueda cambiar la prioridad o el siguiente paso. Un día sin tareas de código no requiere explorar `~/code/*`.
 
-Los hábitos de `context.md` aportan contexto de capacidad. Para recomendar una acción del hábito debe existir en un proyecto y cumplir los criterios del modo pedido.
+Los hábitos de `context.md` aportan contexto de capacidad. Para recomendar una acción del hábito debe existir en un milestone y cumplir los criterios del modo pedido.
 
 ## Las dos preguntas
 
-- Por defecto (`/plan-hoy [fecha]`), «¿qué tengo que hacer?»: `must_dos` contiene las próximas acciones de proyectos `tengo que` activos y toda tarea o proyecto con fecha dura entre la fecha del plan y seis días después, de cualquier prioridad. Incluí también vencidos con una alerta. Ordená por fecha, sin fecha al final, y deduplicá la misma acción por ID.
-- Si vence un proyecto, proponé su próxima acción concreta con la fecha del proyecto; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del proyecto en el título/justificación y omití `task_id`, sin inventar tareas.
-- «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de proyectos `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
-- En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay obligatorios, mostralo vacío, sin completarlo con otros proyectos.
-- Cada `tengo que` en espera lleva una sola alerta con nombre del proyecto, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
-- Bandeja y proyectos pausados no son candidatas. Señalá el tope excedido como alerta; Facu decide las prioridades.
+- Por defecto (`/plan-hoy [fecha]`), «¿qué tengo que hacer?»: `must_dos` contiene las próximas acciones de milestones `tengo que` activos y toda tarea o milestone con fecha dura entre la fecha del plan y seis días después, de cualquier prioridad. Incluí también vencidos con una alerta. Ordená por fecha, sin fecha al final, y deduplicá la misma acción por ID.
+- Si vence un milestone, proponé su próxima acción concreta con la fecha del milestone; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del milestone en el título/justificación y omití `task_id`, sin inventar tareas.
+- «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de milestones `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
+- En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay obligatorios, mostralo vacío, sin completarlo con otros milestones.
+- Cada `tengo que` en espera lleva una sola alerta con nombre del milestone, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
+- Bandeja y milestones pausados no son candidatas. Señalá el tope excedido como alerta; Facu decide las prioridades.
 
 ## Estructura del tablero
 

@@ -1,6 +1,6 @@
 # Rediseño del planner — spec de implementación
 
-El tablero acompaña el trabajo real (multitasking, trabajo emergente y proyectos que se expanden). [PROYECTOS.md](PROYECTOS.md) define la organización en áreas/proyectos, las prioridades y la selección de acciones; este documento describe las superficies técnicas del tablero y del viewer.
+El tablero acompaña el trabajo real (multitasking, trabajo emergente y milestones que se expanden). [PROYECTOS.md](PROYECTOS.md) define la organización en proyectos/milestones, las prioridades y la selección de acciones; este documento describe las superficies técnicas del tablero y del viewer.
 
 ## Principio de no-ruptura
 
@@ -41,13 +41,13 @@ El viewer (`viewer/viewer.js`), `serve.js:computeStats`, `stats.js`, `revisor-se
 
 **Superficies:** `planner-diario/SKILL.md`, `references/plan-schema.md`, `viewer/viewer.js`, `styles.css`, `examples/plan.example.json` y CLAUDE.md. Los deadlines duros requieren evidencia explícita de tasks, Calendar, usuario o compromiso documentado en la nota; los scouts aportan contexto y táctica.
 
-## Feature 3 — Tracking de cierre de proyectos abiertos
+## Feature 3 — Tracking de cierre de milestones abiertos
 
-**Qué:** nueva sección `## Cierre` en las notas-módulo de proyectos abiertos. Separa el **mínimo funcional para cerrar** (criterios curados, estables) del scope creep.
+**Qué:** nueva sección `## Cierre` en las notas-módulo de milestones abiertos. Separa el **mínimo funcional para cerrar** (criterios curados, estables) del scope creep.
 
 **Anatomía nueva de nota-módulo** (orden): `## Estado actual` → **`## Cierre`** → `## Conocimiento (Brain)` → `## Tasks activas` → `## Aprendizajes`.
 - `## Cierre` contiene: "**Mínimo funcional:**" (qué define cerrado) + checklist `- [ ]/[x]` de progreso. Frontmatter gana `status: cerrado` (además de `activo`/`dormido`).
-- **Quién mantiene:** define el mínimo → capturador/onboarding. Progreso → logueador. `status: cerrado` → archivador/logueador con todos los proyectos asociados cerrados por decisión de Facu y checklist completo. `## Tasks activas` se regenera desde los proyectos cuya `nota:` apunta a esa nota: nombre, prioridad y estado, con sus tareas abiertas debajo.
+- **Quién mantiene:** define el mínimo → capturador/onboarding. Progreso → logueador. `status: cerrado` → archivador/logueador con todos los milestones asociados cerrados por decisión de Facu y checklist completo. `## Tasks activas` se regenera desde los milestones cuya `nota:` apunta a esa nota: nombre, prioridad y estado, con sus tareas abiertas debajo.
 
 **Cambios en skills:**
 - `capturador` + `onboarding`: sumar `## Cierre` al template de nota-módulo nueva.

@@ -24,7 +24,7 @@ Campos top-level requeridos:
 }
 ```
 
-Reusá las categorías y colores del plan más reciente. Si no existe, derivá las categorías de las áreas presentes y asignales colores estables; `calendar: #94a3b8` y `buffer: #e5e7eb`. No crees secciones fijas por materia.
+Reusá las categorías y colores del plan más reciente. Si no existe, derivá las categorías de los proyectos presentes y asignales colores estables; `calendar: #94a3b8` y `buffer: #e5e7eb`. No crees secciones fijas por materia.
 
 ### `blocks[]`
 
@@ -40,15 +40,15 @@ Sólo anclas horarias:
 
 `{title,task_id?,module?,deadline?,why,tactical?,estimated_hours_default?}`. No lleva `start`/`end`.
 
-Incluí próximas acciones de proyectos `tengo que` activos, tareas o proyectos con fecha dura en hoy + 6 días y vencidos. Ordená por fecha (sin fecha al final), sin duplicar una acción. `deadline` sólo si hay evidencia. Para un vencimiento de proyecto usá su próxima acción; si no coincide con una tarea, omití `task_id` y nombrá el proyecto y su ID en `why`. Si la acción está en espera/bloqueada, llevála sólo a una alerta accionable.
+Incluí próximas acciones de milestones `tengo que` activos, tareas o milestones con fecha dura en hoy + 6 días y vencidos. Ordená por fecha (sin fecha al final), sin duplicar una acción. `deadline` sólo si hay evidencia. Para un vencimiento de milestone usá su próxima acción; si no coincide con una tarea, omití `task_id` y nombrá el milestone y su ID en `why`. Si la acción está en espera/bloqueada, llevála sólo a una alerta accionable.
 
-`module` es el slug de `nota:` del proyecto, si existe; con `nota: —`, omitilo. Las skills resuelven ese vínculo desde `tasks.md` y, para tareas archivadas, desde su proyecto en el archivo.
+`module` es el slug de `nota:` del milestone, si existe; con `nota: —`, omitilo. Las skills resuelven ese vínculo desde `tasks.md` y, para tareas archivadas, desde su milestone en el archivo.
 
 ### `carriles[]`
 
 `{lane,title,task_id?,module?,concurrent_with?,note,estimated_hours_default?}`. No lleva `start`/`end`. `lane` típico: `compromiso`, `emergente`, `uni`, `cierre`, `admin`.
 
-En el modo por defecto es `[]`. Ante pedido explícito de adelantar, incluí próximas acciones ejecutables de `debería`, después `puedo adelantar`, sin repetir MUST-DO. `note` explicita proyecto y prioridad; `lane` es sólo una etiqueta visual y no determina prioridad.
+En el modo por defecto es `[]`. Ante pedido explícito de adelantar, incluí próximas acciones ejecutables de `debería`, después `puedo adelantar`, sin repetir MUST-DO. `note` explicita milestone y prioridad; `lane` es sólo una etiqueta visual y no determina prioridad.
 
 Si `concurrent_with` referencia un ancla, el padre debe tener `id` y `attention: partial` o `passive`. Con `partial`, sólo trabajo liviano compatible; con `passive`, evaluá compatibilidad con el compromiso. Un ancla `full` no admite trabajo concurrente. No se requiere campo de energía ni estimación por defecto.
 
