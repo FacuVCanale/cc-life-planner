@@ -7,7 +7,7 @@ Incluye un viewer web local que muestra el plan del día como timeline tipo Goog
 ## Cómo funciona
 
 1. Vos mantenés tres archivos en `state/`: `tasks.md` (proyectos, milestones y tareas; Bandeja al final), `goals.md` y `context.md`. Cada milestone tiene prioridad: `tengo que`, `debería` o `puedo adelantar`. Hay un tope de 6 milestones `tengo que`, incluidos los que están en espera; vos decidís cuál baja si necesitás agregar otro.
-2. A la mañana corrés `/plan-hoy` → genera `plans/YYYY-MM-DD.{md,json}` con próximas acciones de `tengo que` activos y vencimientos duros de los próximos 7 días o atrasados. Las esperas/bloqueos van a alertas con responsable y fecha de inicio. `/plan-hoy adelantar` agrega acciones de `debería` y después `puedo adelantar`, sin repetir lo obligatorio.
+2. A la mañana corrés `/plan-hoy` → genera `plans/YYYY-MM-DD.{md,json}` con próximas acciones de `tengo que` activos y vencimientos duros de los próximos 7 días o atrasados. También trae todos los hábitos diarios de `context.md` como MUST-DO marcados `[Hábito]`, incluso sin milestones obligatorios: no son tareas ni consumen el tope de 6. Las esperas/bloqueos van a alertas con responsable y fecha de inicio. `/plan-hoy adelantar` agrega acciones de `debería` y después `puedo adelantar`, sin repetir lo obligatorio y conservando los hábitos.
 3. Durante el día, abrís `localhost:5173` (viewer) o usás `/log` desde el chat para registrar cuánto tardaste en cada tarea.
 4. La revisión compara estimaciones con tiempos reales cuando hay datos suficientes por categoría; no inventa una duración para cada acción.
 5. Una vez por semana corrés `/revisar-semana`; una vez por mes `/revisar-objetivos`.

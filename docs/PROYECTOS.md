@@ -40,6 +40,7 @@ próxima: con la fecha, cortar el ciclo 2 y regenerar lo marcado `\upd`
 - **«¿Qué tengo que hacer?»** Es el `/plan-hoy` por defecto. Trae las próximas acciones de los milestones `tengo que` en estado `activo` y toda tarea o milestone con fecha dura en los próximos 7 días, de cualquier prioridad. Va ordenado por fecha. Los `tengo que` en espera van aparte, en una línea cada uno: a quién se espera y desde cuándo. Nunca se completa con `debería` ni con `puedo adelantar`.
 - Un vencimiento atrasado entra en MUST-DO y lleva alerta. Si el milestone o la acción está en espera o bloqueado, va sólo una alerta accionable (a quién reclamar); no se recomienda una acción imposible.
 - **«¿Qué puedo adelantar?»** Responde a un pedido explícito (por ejemplo `/plan-hoy adelantar`, o «no tengo nada urgente, qué puedo tocar»). Trae `debería` primero y después `puedo adelantar`, sin repetir lo de la primera pregunta.
+- **Hábitos diarios.** La lista de `## Hábitos diarios` de `state/context.md` entra todos los días como ítems fijos de MUST-DO, también en modo adelantar y aunque no haya milestones obligatorios. Se marcan `[Hábito]` en el título, sin hora ni ID de tarea. No son tareas ni milestones, no se archivan y no consumen el tope de 6. Por ejemplo: mirar el mail de la universidad.
 
 ## Captura
 

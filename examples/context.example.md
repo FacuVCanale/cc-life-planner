@@ -13,6 +13,12 @@ Anotá `(attention: full | partial | passive)` después del título si querés q
 - Jueves 18:00–19:00: Clase de spinning que doy (attention: full)
 - Viernes 09:00–10:00: Reunión con proveedores (attention: partial)
 
+## Hábitos diarios
+
+- Mirar el mail de la universidad.
+
+Estos ítems aparecen todos los días en MUST-DO como hábitos, sin convertirse en tareas ni consumir el tope de milestones.
+
 ## Ventanas de energía
 
 - **Mañanas (08:00–11:00)**: alta energía, ideal para deep work / código complejo / estudio.

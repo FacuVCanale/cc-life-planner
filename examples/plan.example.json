@@ -34,6 +34,10 @@
       "module": "ferr-ventas",
       "deadline": "2026-11-06",
       "why": "Próxima acción del milestone Corregir los tickets duplicados (ms-tickets), tengo que activo; vence en 2 días. La acción y el vencimiento se muestran una sola vez."
+    },
+    {
+      "title": "[Hábito] Mirar el mail de la universidad",
+      "why": "Hábito diario de context.md"
     }
   ],
   "carriles": [],

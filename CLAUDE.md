@@ -61,14 +61,14 @@ Links Planner→Brain son one-way. Ninguna skill edita `Brain/Conventions/` sin 
 El plan es un tablero:
 
 - `blocks[]`: sólo Calendar/buffers con `start`/`end`.
-- `must_dos[]`: próximas acciones de milestones `tengo que` activos y tareas/milestones con fecha dura en los próximos 7 días o atrasada, de cualquier prioridad, ordenados por fecha y sin duplicados. Una acción en espera/bloqueada lleva sólo alerta accionable.
+- `must_dos[]`: próximas acciones de milestones `tengo que` activos y tareas/milestones con fecha dura en los próximos 7 días o atrasada, de cualquier prioridad, ordenados por fecha y sin duplicados; también incluye los hábitos diarios de contexto. Una acción en espera/bloqueada lleva sólo alerta accionable.
 - `carriles[]`: sólo ante pedido explícito de adelantar; `debería` primero y luego `puedo adelantar`, sin repetir MUST-DO. En el plan por defecto queda vacío.
 - `alertas[]`: riesgos/bloqueos, vencidos y una línea por milestone `tengo que` en espera. El estado guarda `esperando a <quién> (<qué>) desde YYYY-MM-DD`; capturador/archivador escriben la fecha al entrar en espera. Si falta, la vista dice `desde: sin dato`, sin inferirla.
 - `proximos_anclas[]`: compromisos futuros con fecha.
 
 El Markdown lleva las cinco secciones y footer de módulos; wikilinks sólo en Markdown. El schema detallado está en `.claude/skills/planner-diario/references/plan-schema.md` y el ejemplo canónico en `examples/plan.example.json`.
 
-`/plan-hoy` contesta «¿qué tengo que hacer?» sin completar con prioridades menores. `/plan-hoy adelantar` agrega la respuesta a «¿qué puedo adelantar?». Los hábitos de contexto no crean MUST-DO ni carriles por sí solos: una acción a priorizar debe pertenecer a un milestone.
+`/plan-hoy` contesta «¿qué tengo que hacer?» sin completar con prioridades menores. `/plan-hoy adelantar` agrega la respuesta a «¿qué puedo adelantar?». Todos los hábitos de `## Hábitos diarios` de `state/context.md` entran cada día como ítems fijos de MUST-DO en ambos modos, incluso sin milestones obligatorios. Se marcan `[Hábito]` en el título y no llevan hora, `task_id` ni `module`: no son tareas ni milestones, no se archivan ni consumen el tope de 6.
 
 Repo scouts sólo para tareas candidatas de código cuyo estado pueda cambiar la decisión. Los scouts aportan estado/táctica. Un deadline duro requiere evidencia explícita del usuario, tasks, Calendar o un compromiso documentado en la nota del vault; no se infiere de actividad o menciones vagas.
 

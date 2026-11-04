@@ -35,21 +35,21 @@ Calendar incluye `facundovcanale@gmail.com` y `Universidad`. Usá el conector Go
 
 Leé el `## Cierre` de los módulos candidatos para empujar el mínimo pendiente y detectar scope creep. Corré scouts sólo para repos asociados a tareas de código candidatas cuando el estado del repo pueda cambiar la prioridad o el siguiente paso. Un día sin tareas de código no requiere explorar `~/code/*`.
 
-Los hábitos de `context.md` aportan contexto de capacidad. Para recomendar una acción del hábito debe existir en un milestone y cumplir los criterios del modo pedido.
+Los ítems de `## Hábitos diarios` de `state/context.md` entran todos los días en MUST-DO, tanto por defecto como en modo adelantar, aunque no haya milestones obligatorios. Son ítems fijos del tablero sin hora, marcados `[Hábito]` en el título y con `why: Hábito diario de context.md`. No son tareas, no requieren milestone ni prioridad y no consumen el tope de 6. No les asignes `task_id`, `module` ni un vencimiento inventado, ni los copies a `tasks.md` o a carriles. Leé la lista vigente de contexto; por ejemplo, mirar el mail de la universidad.
 
 ## Las dos preguntas
 
 - Por defecto (`/plan-hoy [fecha]`), «¿qué tengo que hacer?»: `must_dos` contiene las próximas acciones de milestones `tengo que` activos y toda tarea o milestone con fecha dura entre la fecha del plan y seis días después, de cualquier prioridad. Incluí también vencidos con una alerta. Ordená por fecha, sin fecha al final, y deduplicá la misma acción por ID.
 - Si vence un milestone, proponé su próxima acción concreta con la fecha del milestone; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del milestone en el título/justificación y omití `task_id`, sin inventar tareas.
 - «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de milestones `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
-- En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay obligatorios, mostralo vacío, sin completarlo con otros milestones.
+- En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay acciones obligatorias de milestones, conservá los hábitos diarios en MUST-DO; sólo queda vacío si tampoco hay hábitos. No lo completes con otros milestones.
 - Cada `tengo que` en espera lleva una sola alerta con nombre del milestone, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
 - Bandeja y milestones pausados no son candidatas. Señalá el tope excedido como alerta; Facu decide las prioridades.
 
 ## Estructura del tablero
 
 - `blocks[]`: únicamente Calendar y buffers, con `start`/`end`. `attention` es `full` por default, `partial` o `passive`.
-- `must_dos[]`: acciones obligatorias según los criterios anteriores, sin hora.
+- `must_dos[]`: acciones obligatorias según los criterios anteriores y hábitos diarios, sin hora.
 - `carriles[]`: sólo modo adelantar, sin hora.
 - `alertas[]`: deadline, cabo suelto, scope creep o bloqueador.
 - `proximos_anclas[]`: compromisos con fecha de los próximos días.

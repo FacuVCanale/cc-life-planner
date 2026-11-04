@@ -44,6 +44,8 @@ Incluí próximas acciones de milestones `tengo que` activos, tareas o milestone
 
 `module` es el slug de `nota:` del milestone, si existe; con `nota: —`, omitilo. Las skills resuelven ese vínculo desde `tasks.md` y, para tareas archivadas, desde su milestone en el archivo.
 
+Agregá todos los ítems de `## Hábitos diarios` de `state/context.md` cada día, en ambos modos, después de las acciones con fecha. Representalos con los campos existentes: `{title:"[Hábito] <acción>",why:"Hábito diario de context.md"}`. La marca va en el título tanto en JSON como en Markdown para que también sea visible en el viewer. No llevan `task_id`, `module`, `deadline` ni hora: son ítems fijos del tablero, sin ser tareas o milestones ni consumir cupo. No se archivan ni se ofrecen como tareas para loguear. Con cero milestones obligatorios, MUST-DO conserva los hábitos.
+
 ### `carriles[]`
 
 `{lane,title,task_id?,module?,concurrent_with?,note,estimated_hours_default?}`. No lleva `start`/`end`. `lane` típico: `compromiso`, `emergente`, `uni`, `cierre`, `admin`.
