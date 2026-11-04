@@ -1,11 +1,13 @@
 ---
 name: planner-diario
-description: Genera el tablero diario de cc-life-planner cuando el usuario pide planificar o priorizar su día.
+description: Genera el tablero diario de cc-life-planner con lo obligatorio y, ante pedido explícito, lo que se puede adelantar.
 ---
 
 # Planner diario
 
 Generá un tablero de decisión, no una agenda de tareas. Las horas pertenecen a compromisos fijos; el trabajo flexible se prioriza sin encajarlo artificialmente en slots.
+
+Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define proyectos, prioridades y las dos preguntas. Esta skill no cambia prioridades ni mueve proyectos.
 
 ## Contrato operacional
 
@@ -25,7 +27,7 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 - No resucites tareas que el usuario declaró hechas ni agregues “verificar” como sustituto.
 - Una edición del plan es un delta: conservá ítems no mencionados, salvo incompatibilidad real; explicá esa excepción en una línea.
 - Fechas límite duras requieren evidencia explícita: indicación del usuario, `tasks.md`, Calendar o un compromiso documentado en la nota-proyecto. Vault y repos pueden aportar estado y táctica; no deduzcas deadlines de actividad o menciones vagas.
-- Priorizá primero compromisos y deadlines no repetibles, luego backlog flexible.
+- Seleccioná por el modo pedido; la carga disponible o un goal no habilitan a agregar prioridades menores al plan por defecto.
 
 ## Fuentes relevantes
 
@@ -33,13 +35,22 @@ Calendar incluye `facundovcanale@gmail.com` y `Universidad`. Usá el conector Go
 
 Leé el `## Cierre` de los módulos candidatos para empujar el mínimo pendiente y detectar scope creep. Corré scouts sólo para repos asociados a tareas de código candidatas cuando el estado del repo pueda cambiar la prioridad o el siguiente paso. Un día sin tareas de código no requiere explorar `~/code/*`.
 
-Los ítems de `## Hábitos diarios` de `context.md` entran como carril `admin`, o MUST-DO si tienen un vencimiento real esa semana.
+Los hábitos de `context.md` aportan contexto de capacidad. Para recomendar una acción del hábito debe existir en un proyecto y cumplir los criterios del modo pedido.
+
+## Las dos preguntas
+
+- Por defecto (`/plan-hoy [fecha]`), «¿qué tengo que hacer?»: `must_dos` contiene las próximas acciones de proyectos `tengo que` activos y toda tarea o proyecto con fecha dura entre la fecha del plan y seis días después, de cualquier prioridad. Incluí también vencidos con una alerta. Ordená por fecha, sin fecha al final, y deduplicá la misma acción por ID.
+- Si vence un proyecto, proponé su próxima acción concreta con la fecha del proyecto; una tarea con fecha propia entra por su ID. Usá el ID de tarea si la próxima acción coincide inequívocamente; en otro caso conservá la identidad del proyecto en el título/justificación y omití `task_id`, sin inventar tareas.
+- «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de proyectos `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
+- En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay obligatorios, mostralo vacío, sin completarlo con otros proyectos.
+- Cada `tengo que` en espera lleva una sola alerta con nombre del proyecto, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
+- Bandeja y proyectos pausados no son candidatas. Señalá el tope excedido como alerta; Facu decide las prioridades.
 
 ## Estructura del tablero
 
 - `blocks[]`: únicamente Calendar y buffers, con `start`/`end`. `attention` es `full` por default, `partial` o `passive`.
-- `must_dos[]`: entregas o decisiones imprescindibles hoy, sin hora.
-- `carriles[]`: trabajo flexible, concurrente o emergente, sin hora.
+- `must_dos[]`: acciones obligatorias según los criterios anteriores, sin hora.
+- `carriles[]`: sólo modo adelantar, sin hora.
 - `alertas[]`: deadline, cabo suelto, scope creep o bloqueador.
 - `proximos_anclas[]`: compromisos con fecha de los próximos días.
 
@@ -47,11 +58,10 @@ El Markdown usa las cinco secciones equivalentes y footer de módulos. Wikilinks
 
 ## Priorización
 
-Para cada candidata considerá deadline/slack, alineación a goals, dependencias, energía, carga de los próximos siete días y progreso hacia `## Cierre`.
+Dentro de la selección del modo, considerá fechas, dependencias, carga de los próximos siete días y progreso hacia `## Cierre`. Los goals y scouts aportan táctica sin reemplazar las prioridades confirmadas.
 
-- `est: TBD`: usá defaults `deep=2h`, `shallow=0.75h`, `admin=0.25h` y marcá `estimated_hours_default: true` en el ítem flexible.
-- No descartes tareas sin deadline si avanzan directamente un goal relevante.
-- Un evento `full` no admite concurrencia; `partial` sólo admin/shallow; `passive` admite cualquier energía. `carriles[].concurrent_with` referencia el `id` del bloque Calendar.
+- Estimaciones y dependencias se usan sólo cuando se conocen. No exijas un campo de energía ni rellenes duraciones por defecto en las tareas.
+- Un evento `full` no admite concurrencia; `partial` sólo trabajo liviano compatible; `passive` admite trabajo compatible con el compromiso. Evaluá la acción concreta, sin inferir un campo de energía. `carriles[].concurrent_with` referencia el `id` del bloque Calendar.
 - Si la capacidad normal no alcanza y existe deadline ≤24h, explicá el conflicto y proponé un override de urgencia. Preferencia: extender hasta 02:00 antes de adelantar la mañana. Como el tablero no agenda trabajo flexible, registrá la decisión/costo sin fabricar bloques horarios.
 
 Cada MUST-DO incluye `why`; cada carril, `note`; toda postergación, fecha ISO y razón. No inventes precisión de agenda ni cumplimiento.
@@ -60,7 +70,7 @@ Cada MUST-DO incluye `why`; cada carril, `note`; toda postergación, fecha ISO y
 
 Corré `node scripts/calibration.js --days 30`. Usá sus factores por categoría sólo cuando haya datos observados suficientes; con muestra baja, declaralo. Para categorías sin evidencia, aplicá la guía por tipo de `context.md`/defaults del script (`dev`, `research`, `admin`).
 
-La calibración ajusta la carga esperada y el ranking; no convierte el tablero en agenda ni justifica un `calibration_factor` escalar. El runtime actual aprende de estimaciones históricas presentes en `blocks`; no afirmes que mide automáticamente los ítems flexibles nuevos.
+La calibración informa carga cuando existen estimaciones; no altera la selección por prioridad/fecha ni justifica un `calibration_factor` escalar. El runtime aprende de estimaciones históricas presentes en `blocks`; no afirmes que mide automáticamente los ítems flexibles.
 
 ## Cierre
 

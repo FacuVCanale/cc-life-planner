@@ -2,6 +2,8 @@
 
 Leé esta referencia al generar o validar `plans/YYYY-MM-DD.{md,json}`.
 
+La selección sigue [docs/PROYECTOS.md](../../../../docs/PROYECTOS.md): MUST-DO responde lo obligatorio; carriles responde adelantar sólo cuando se pidió. El JSON conserva los arrays en ambos modos.
+
 ## JSON
 
 Campos top-level requeridos:
@@ -22,7 +24,7 @@ Campos top-level requeridos:
 }
 ```
 
-Reusá las categorías y colores del plan más reciente. Si no existe, usá la paleta establecida para categorías presentes: `ferreteria: #f59e0b`, `cocina: #10b981`, `gimnasio: #3b82f6`, `personal: #a78bfa`, `calendar: #94a3b8`, `buffer: #e5e7eb`. Agregá categorías nuevas sólo cuando aparezcan en el tablero.
+Reusá las categorías y colores del plan más reciente. Si no existe, derivá las categorías de las áreas presentes y asignales colores estables; `calendar: #94a3b8` y `buffer: #e5e7eb`. No crees secciones fijas por materia.
 
 ### `blocks[]`
 
@@ -38,15 +40,22 @@ Sólo anclas horarias:
 
 `{title,task_id?,module?,deadline?,why,tactical?,estimated_hours_default?}`. No lleva `start`/`end`.
 
+Incluí próximas acciones de proyectos `tengo que` activos, tareas o proyectos con fecha dura en hoy + 6 días y vencidos. Ordená por fecha (sin fecha al final), sin duplicar una acción. `deadline` sólo si hay evidencia. Para un vencimiento de proyecto usá su próxima acción; si no coincide con una tarea, omití `task_id` y nombrá el proyecto y su ID en `why`. Si la acción está en espera/bloqueada, llevála sólo a una alerta accionable.
+
+`module` es el slug de `nota:` del proyecto, si existe; con `nota: —`, omitilo. Las skills resuelven ese vínculo desde `tasks.md` y, para tareas archivadas, desde su proyecto en el archivo.
+
 ### `carriles[]`
 
 `{lane,title,task_id?,module?,concurrent_with?,note,estimated_hours_default?}`. No lleva `start`/`end`. `lane` típico: `compromiso`, `emergente`, `uni`, `cierre`, `admin`.
 
-Si `concurrent_with` referencia un ancla, el padre debe tener `id` y `attention: partial` o `passive`. Con `partial`, sólo trabajo shallow/admin; con `passive`, cualquier energía. Un ancla `full` no admite trabajo concurrente. Inferí la energía desde la task, sin agregar campos obligatorios al JSON.
+En el modo por defecto es `[]`. Ante pedido explícito de adelantar, incluí próximas acciones ejecutables de `debería`, después `puedo adelantar`, sin repetir MUST-DO. `note` explicita proyecto y prioridad; `lane` es sólo una etiqueta visual y no determina prioridad.
+
+Si `concurrent_with` referencia un ancla, el padre debe tener `id` y `attention: partial` o `passive`. Con `partial`, sólo trabajo liviano compatible; con `passive`, evaluá compatibilidad con el compromiso. Un ancla `full` no admite trabajo concurrente. No se requiere campo de energía ni estimación por defecto.
 
 ### Otros arrays
 
 - `alertas[]`: `{kind,text}`, con `kind` en `deadline|cabo-suelto|scope-creep|bloqueador`.
+- Por cada `tengo que` en espera, una alerta `bloqueador` con nombre, quién/qué y `desde YYYY-MM-DD` de metadata o `desde: sin dato`. Si además vence o está vencido, agregá el vencimiento y el reclamo a esa misma alerta, sin duplicarla. Otras prioridades bloqueadas con vencimiento próximo o pasado también requieren alerta accionable.
 - `proximos_anclas[]`: `{date,text}`.
 - `deferred[]`: `{title,task_id?,moved_to,reason}`.
 - `calibration_notes[]`: factores por categoría usados, ventana y confianza; nunca un promedio escalar.
