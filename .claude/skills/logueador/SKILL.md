@@ -7,6 +7,8 @@ description: Registra tiempo o estado de trabajo en el log diario del planner, i
 
 Registrá lo que realmente ocurrió en `log/YYYY-MM-DD.json` y regenerá su vista Markdown. No conviertas planes o eventos de Calendar en logros.
 
+Interpretá proyectos y tareas según [docs/PROYECTOS.md](../../../docs/PROYECTOS.md). Mantené el ID de la tarea al loguear; un ID `proy-...` no reemplaza al de sus tareas.
+
 ## Contrato
 
 - JSON es source of truth: `{date, entries:[{task_id,time_spent_min,status,notes,timestamp}]}`.
@@ -25,7 +27,7 @@ Logueá el tiempo del frente de trabajo, incluido trabajo ejecutado por agentes.
 
 ### Texto libre
 
-Mapeá contra `plans/YYYY-MM-DD.json` y el log existente. Inferí sólo lo inequívoco; si dos IDs son plausibles, preguntá cuál. Si el usuario ya dio task, tiempo y estado, escribí sin reconfirmar.
+Mapeá contra `plans/YYYY-MM-DD.json`, tareas de los proyectos en `state/tasks.md`, su archivo y el log existente. Inferí sólo lo inequívoco; si dos IDs son plausibles, preguntá cuál. Si el usuario ya dio task, tiempo y estado, escribí sin reconfirmar. Una actividad ad-hoc puede registrarse sin crear una tarea suelta; ofrecé `capturador` si necesita seguimiento.
 
 ### Sin argumentos
 
@@ -51,13 +53,13 @@ Proponé una entry por evento con `task_id: calendar-<slug>-<YYYY-MM-DD>` y dura
 
 La corrección más nueva del usuario prevalece. Calendar indica intención/compromiso, nunca prueba `done`. No reabras ni recrees una task que el usuario declaró hecha.
 
-Después del upsert, si cambió el estado durable del módulo, actualizá su nota-proyecto localizada por `module`:
+Después del upsert, si cambió el estado durable del proyecto, actualizá la nota localizada por el slug de `nota:` (o el `module` explícito del plan/log si no hay proyecto identificable). Con `nota: —`, no inventes vínculo. Para una tarea archivada, buscá su proyecto en el archivo.
 
 - Sobrescribí `## Estado actual` con el snapshot vigente, sin fechas.
 - Marcá en `## Cierre` sólo hitos demostrados por el log o confirmados por el usuario.
 - Append en `## Aprendizajes` sólo decisiones/hallazgos durables y de señal alta.
-- Regenerá `## Tasks activas` desde `tasks.md` si cambió una task.
-- Seteá `status: cerrado` sólo si el checklist de cierre quedó completo.
+- Regenerá `## Tasks activas` desde todos los proyectos de `tasks.md` cuya `nota:` apunta a esa nota: nombre, prioridad y estado por proyecto, y sus tareas abiertas debajo. El log no modifica `tasks.md`.
+- Seteá `status: cerrado` sólo con cierre confirmado de todos los proyectos asociados y checklist completo. Un `done` de tarea no cierra automáticamente el proyecto.
 
 No edites `Brain/Conventions/` ni inventes hechos ausentes. Ofrecé archivador si se cerró una task, sin ejecutarlo fuera del write-set autorizado.
 

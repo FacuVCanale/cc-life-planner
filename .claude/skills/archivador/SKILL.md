@@ -1,11 +1,11 @@
 ---
 name: archivador
-description: Archiva tareas cerradas y resuelve estados partial/deferred del planner. Usá al ejecutar /archivar o como preparación de /plan-hoy.
+description: Archiva tareas y proyectos cerrados y resuelve estados partial/deferred del planner. Usá al ejecutar /archivar o como preparación de /plan-hoy.
 ---
 
 # Archivador
 
-Mantené `state/tasks.md` como backlog activo. Archivá lo cerrado, conservá lo pausado como trabajo vivo y no resucites tareas que el usuario declaró hechas.
+Mantené proyectos y tareas vigentes según [docs/PROYECTOS.md](../../../docs/PROYECTOS.md). Archivá lo cerrado, conservá lo pausado como trabajo vivo y no resucites tareas que el usuario declaró hechas.
 
 ## Alcance
 
@@ -27,20 +27,22 @@ Si el usuario pasa `silent` o ya configuró no interrumpir el prepaso del planne
 ## Flujo
 
 1. Archivá las tasks ya `[x]`. Si el usuario confirmó inequívocamente un cierre por ID, podés marcarlo `[x]` y archivarlo sin reconfirmar, respetando cualquier reapertura más reciente. Si sólo el log dice `done` y tasks sigue `[ ]`, pedí una decisión antes de marcar o archivar; mientras esté pendiente, excluí esa discrepancia de las recomendaciones de trabajo para no resucitarla.
-2. Append a `state/tasks-archive.md` bajo `## Archivado YYYY-MM-DD (N tasks)`, agrupando por tema/módulo y conservando cada línea completa.
-3. Quitá únicamente esas líneas de `tasks.md`; si una sección queda vacía, conservá sus headers con `- _vacía_`.
+2. Append a `state/tasks-archive.md` bajo `## Archivado YYYY-MM-DD`, conservando cada línea completa e identificando área y proyecto (ID, metadata y `nota:`) para resolver su pertenencia histórica.
+3. Quitá únicamente esas líneas de `tasks.md`. Si la tarea hecha era la `próxima:`, resolvé la siguiente acción con Facu; no dejes una próxima ya cumplida. Si no hay tareas abiertas, preguntá si se cierra el proyecto o tiene una próxima acción nueva. Si elige continuar, escribí la próxima y su tarea abierta; si confirma cierre, archivá el proyecto entero con encabezado, metadata (`estado: cerrado`) y tareas restantes. No archives el proyecto sólo porque se quedó sin tareas. En modo silent, conservá el proyecto y reportá esa decisión pendiente.
 4. Revisá el log de ayer. Para cada `partial`/`deferred` que todavía exista activa, pedí una sola decisión: mantener, cambiar deadline, dividir o dropear. No preguntes por ad-hoc o tasks ya archivadas.
-5. Regenerá entera `## Tasks activas` de cada nota-proyecto afectada desde `tasks.md`.
-6. Si un módulo queda sin tasks: `status: cerrado` sólo cuando todo `## Cierre` está completo; en otro caso `status: dormido`.
+5. Regenerá entera `## Tasks activas` de cada nota afectada desde todos los proyectos de `tasks.md` cuya `nota:` apunta a su slug: nombre, prioridad y estado por proyecto, con sus tareas abiertas debajo. Si falta el vínculo (`nota: —`), no inventes una nota ni un mapping.
+6. La nota sigue `active` mientras tenga proyectos vivos asociados. Sin ellos, `status: cerrado` requiere los cierres confirmados y todo `## Cierre` completo; en otro caso `status: dormido`. El checklist de la nota no bloquea un archivo de proyecto que Facu confirmó. Conservá las notas y los encabezados de áreas vacías.
+
+Al resolver una transición a espera, escribí en metadata `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de la transición. Conservá la fecha de una espera que continúa; si falta su inicio histórico, no lo inventes y reportá `desde: sin dato`.
 
 Al dropear, archivá como `[DROP]` con fecha ISO y motivo del usuario. Si una nota-proyecto no existe, reportala pero no la crees desde esta skill.
 
 ## Tasks pausadas
 
-`state/tasks-pausadas.md` guarda trabajo vivo sin dueño o fecha actual. Pausar y despausar requiere pedido o confirmación explícita del usuario.
+`state/tasks-pausadas.md` guarda proyectos completos en `estado: pausado`. Pausar y despausar requiere pedido o confirmación explícita del usuario.
 
-- Al pausar, mové la línea completa bajo su tema/módulo y agregá `— PAUSADA YYYY-MM-DD: <motivo> · DESTRABA CUANDO: <condición>`.
-- Al despausar, devolvela a su ubicación original sin el sufijo.
+- Al pausar, mové encabezado, metadata, próxima acción y tareas bajo su área, conservando IDs, prioridad y `nota:`. Registrá motivo, fecha y condición de reactivación en la nota del vault mediante captura si requiere escritura fuera de este alcance; no alargues las tareas con historia.
+- Al despausar, devolvé el proyecto entero a su área con estado activo o espera confirmada, reordenado por prioridad/fecha. Si volvería como `tengo que`, revalidá el tope de 6 y preguntá cuál baja si no hay lugar.
 - El planner diario no usa este archivo como backlog.
 - Si una condición parece cumplida, avisá; no muevas la task solo.
 
