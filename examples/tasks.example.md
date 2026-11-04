@@ -1,35 +1,31 @@
-# Tareas
+# Proyectos
 
-Agrupadas por proyecto/tema (`## Tema`) y subtema (`### Módulo`). Cada tarea: `- [ ] título (id: slug) — vence YYYY-MM-DD — est Nh — energía: deep|shallow|admin — depende: id|nada`.
+Formato y reglas en [docs/PROYECTOS.md](../docs/PROYECTOS.md). Las áreas corresponden a carpetas del vault; cada proyecto tiene un resultado finito, prioridad confirmada y próxima acción. Ejemplo ficticio, con 2 proyectos `tengo que` (tope: 6).
 
-## Ferretería
-### Inventario
-- [ ] Recontar stock de tornillería y bulones (id: ferr-inventario-recuento) — vence 2026-05-18 — est 4h — energía: deep — depende: nada
-- [ ] Cargar productos nuevos al sistema (id: ferr-inventario-altas) — vence 2026-05-22 — est 2h — energía: shallow — depende: nada
-### Ventas
-- [ ] Arreglar el sistema que duplica tickets (id: ferr-ventas-pos) — vence 2026-05-12 — est 3h — energía: deep — depende: nada
-### Proveedores
-- [ ] Pedido mensual al proveedor de pinturas (id: ferr-prov-pintura) — vence 2026-05-10 — est 0.5h — energía: admin — depende: nada
+## Carrera
 
-## Cocina
-### Menú
-- [ ] Armar el menú de la semana (id: cocina-menu-semana) — vence 2026-05-11 — est 1h — energía: shallow — depende: nada
-### Compras
-- [ ] Pedido a la verdulería (id: cocina-compras-verduleria) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
-### Eventos
-- [ ] Cotizar catering para un casamiento (id: cocina-eventos-catering) — vence 2026-05-20 — est 3h — energía: deep — depende: nada
+### Corregir los tickets duplicados (id: proy-tickets)
+prioridad: tengo que · estado: activo · vence: 2026-11-06 · nota: [[ferr-ventas]]
+próxima: reproducir y corregir la doble emisión al cerrar una venta
+- [ ] Arreglar el sistema que duplica tickets (id: ferr-ventas-pos) — vence 2026-11-06 — est 3h
 
-## Gimnasio
-### Rutinas
-- [ ] Armar rutina de hipertrofia para cliente nuevo (id: gym-rutina-hipertrofia) — vence 2026-05-15 — est 2h — energía: deep — depende: nada
-### Clientes
-- [ ] Seguimiento mensual de progreso de clientes (id: gym-clientes-seguimiento) — vence 2026-05-30 — est 1.5h — energía: shallow — depende: nada
-### Clases
-- [ ] Reorganizar horarios de clases grupales (id: gym-clases-horarios) — vence TBD — est 1h — energía: admin — depende: nada
+### Completar el inventario del local (id: proy-inventario)
+prioridad: debería · estado: activo · vence: 2026-11-20 · nota: [[ferr-inventario]]
+próxima: recontar tornillería y bulones
+- [ ] Recontar stock de tornillería y bulones (id: ferr-inventario-recuento) — est 4h
+- [ ] Cargar productos nuevos al sistema (id: ferr-inventario-altas) — depende: ferr-inventario-recuento
 
-## Personal / admin
-### Trámites
-- [ ] Renovar habilitación municipal (id: habilitacion) — vence 2026-05-30 — est 2h — energía: admin — depende: nada
-- [ ] Pagar el seguro del local (id: seguro-local) — vence 2026-05-10 — est 0.25h — energía: admin — depende: nada
-- [ ] Mirar curso de marketing para PyMEs (id: curso-marketing) — vence TBD — est TBD — energía: shallow — depende: nada
-  <!-- TBD: el planner usa default por energía (shallow → 0.75h) y la marca con * en el plan -->
+### Entregar cotización del catering (id: proy-catering)
+prioridad: puedo adelantar · estado: activo · vence: 2026-11-25 · nota: [[cocina-eventos]]
+próxima: cotizar el catering con los precios disponibles
+- [ ] Cotizar catering para un casamiento (id: cocina-eventos-catering) — est 3h
+
+## Personal
+
+### Renovar la habilitación (id: proy-habilitacion)
+prioridad: tengo que · estado: esperando a la gestoría (comprobante del trámite) desde 2026-10-15 · vence: 2026-11-03 · nota: —
+próxima: con el comprobante, presentar la renovación
+- [ ] Presentar renovación de habilitación municipal (id: habilitacion) — est 2h
+
+## Bandeja
+- Consultar por el curso de marketing; falta decidir el resultado y el proyecto.

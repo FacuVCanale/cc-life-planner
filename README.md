@@ -1,15 +1,15 @@
 # cc-life-planner
 
-Sistema de planning personal con Claude Code. Tu estado (tareas, objetivos, logs) vive en archivos markdown; Claude Code es el motor que genera planes diarios justificados, captura tareas con formato canónico, loggea avance y revisa progreso contra objetivos.
+Sistema de planning personal con Claude Code. Organiza áreas, proyectos con resultado finito y sus tareas, y distingue lo obligatorio de lo que podés adelantar. El modelo y el formato de `state/tasks.md` están en [docs/PROYECTOS.md](docs/PROYECTOS.md).
 
 Incluye un viewer web local que muestra el plan del día como timeline tipo Google Calendar, permite cargar tiempos reales por tarea, y muestra estadísticas de los últimos 30 días (planificado vs real, por categoría, por día de la semana).
 
 ## Cómo funciona
 
-1. Vos mantenés tres archivos en `state/`: `tasks.md`, `goals.md`, `context.md`.
-2. A la mañana corrés `/plan-hoy` en Claude Code → genera `plans/YYYY-MM-DD.{md,json}` con bloques justificados, lista de "para después", y recomendaciones estratégicas.
+1. Vos mantenés tres archivos en `state/`: `tasks.md` (áreas, proyectos y tareas; Bandeja al final), `goals.md` y `context.md`. Cada proyecto tiene prioridad: `tengo que`, `debería` o `puedo adelantar`. Hay un tope de 6 `tengo que`, incluidos los que están en espera; vos decidís cuál baja si necesitás agregar otro.
+2. A la mañana corrés `/plan-hoy` → genera `plans/YYYY-MM-DD.{md,json}` con próximas acciones de `tengo que` activos y vencimientos duros de los próximos 7 días o atrasados. Las esperas/bloqueos van a alertas con responsable y fecha de inicio. `/plan-hoy adelantar` agrega acciones de `debería` y después `puedo adelantar`, sin repetir lo obligatorio.
 3. Durante el día, abrís `localhost:5173` (viewer) o usás `/log` desde el chat para registrar cuánto tardaste en cada tarea.
-4. El sistema calibra solo el factor de optimismo de tus estimaciones a partir de tus logs.
+4. La revisión compara estimaciones con tiempos reales cuando hay datos suficientes por categoría; no inventa una duración para cada acción.
 5. Una vez por semana corrés `/revisar-semana`; una vez por mes `/revisar-objetivos`.
 
 ## Setup
@@ -51,15 +51,18 @@ cp examples/context.example.md state/context.md
 | Comando | Qué hace |
 |---|---|
 | `/onboarding` | Guía interactiva paso a paso para poblar `state/` desde cero. Empezá por acá. |
-| `/plan-hoy` | Genera el plan del día con justificaciones, escribe `plans/*.md`, `plans/*.json`. |
-| `/capturar <texto>` | Agrega una tarea a `tasks.md` con formato canónico. Si falta info, va a `inbox.md`. |
+| `/plan-hoy [adelantar] [YYYY-MM-DD]` | Contesta qué tenés que hacer; con `adelantar`, agrega qué podés adelantar. Escribe `plans/*.md` y `plans/*.json`. |
+| `/capturar <texto>` | Ubica la acción en un proyecto; confirma prioridades propuestas y respeta el tope. Lo que falta ubicar queda en `## Bandeja` de `tasks.md`. |
+| `/archivar` | Archiva tareas hechas; pregunta si un proyecto sin tareas se cierra o tiene próxima acción nueva. |
 | `/log [texto]` | Registra avance del día en `log/YYYY-MM-DD.json`. |
 | `/revisar-semana` | Revisión semanal: avance vs objetivos, sugerencias para la semana siguiente. |
 | `/revisar-objetivos` | Revisión mensual/trimestral de `goals.md`. |
 
 ## Skills
 
-Las skills viven en `.claude/skills/` y contienen la metodología que Claude Code usa cuando se invoca cada comando. Si querés ajustar el método (factor de optimismo default, formato del plan, criterios de priorización), editá el `SKILL.md` correspondiente.
+Las skills viven en `.claude/skills/` y contienen la metodología que Claude Code usa cuando se invoca cada comando. El formato del plan está en [plan-schema.md](.claude/skills/planner-diario/references/plan-schema.md). El tablero conserva cinco secciones: fijos con hora, MUST-DO sin hora, carriles (vacíos salvo pedido de adelantar), alertas y próximos anclas.
+
+Las tareas hechas se guardan con su línea en `state/tasks-archive.md`; los proyectos cerrados, con encabezado y metadata completos. Los proyectos pausados viven en `state/tasks-pausadas.md`. El detalle y la historia van a la nota del vault vinculada por `nota:`; su sección `## Tasks activas` se deriva de los proyectos que la referencian. `task-module-map.json` es histórico y no interviene en las skills.
 
 ## Integración Google Calendar
 
@@ -68,7 +71,8 @@ Las skills viven en `.claude/skills/` y contienen la metodología que Claude Cod
 ## Estructura
 
 ```
-state/      tasks.md, goals.md, context.md, inbox.md   (gitignored)
+state/      tasks.md, goals.md, context.md,            (gitignored)
+            tasks-archive.md, tasks-pausadas.md
 plans/      YYYY-MM-DD.{md,json}                        (gitignored)
 log/        YYYY-MM-DD.{json,md}                        (gitignored)
 reviews/    YYYY-WW.md                                  (gitignored)
@@ -83,4 +87,4 @@ Todos los archivos con tu data personal (`state/`, `plans/`, `log/`, `reviews/`)
 
 ## Sync entre dispositivos (opcional)
 
-Si querés tener tu data en más de una PC y, de paso, usarla como base de conocimiento navegable, podés mover esas carpetas a un Obsidian vault y sincronizarlas con un repo privado. Setup en ~10 minutos, gratis. Ver [`docs/SYNC.md`](docs/SYNC.md).
+La data operacional sincroniza por Google Drive vía rclone: `./scripts/drive-sync.sh pull` al empezar un workflow y `./scripts/drive-sync.sh push` al terminar. Las notas de proyectos viven en el vault; no hace falta mover la data operacional. Ver [`docs/SYNC.md`](docs/SYNC.md).

@@ -1,13 +1,11 @@
 {
-  "date": "2026-05-02",
-  "generated_at": "2026-05-02T07:15:00-03:00",
+  "date": "2026-11-04",
+  "generated_at": "2026-11-04T07:15:00-03:00",
   "categories": {
-    "ferreteria": "#f59e0b",
-    "cocina":     "#10b981",
-    "gimnasio":   "#3b82f6",
-    "personal":   "#a78bfa",
-    "calendar":   "#94a3b8",
-    "buffer":     "#e5e7eb"
+    "carrera": "#f59e0b",
+    "personal": "#a78bfa",
+    "calendar": "#94a3b8",
+    "buffer": "#e5e7eb"
   },
   "blocks": [
     {
@@ -34,49 +32,21 @@
       "title": "Arreglar el sistema que duplica tickets",
       "task_id": "ferr-ventas-pos",
       "module": "ferr-ventas",
-      "deadline": "2026-05-12",
-      "why": "vence en 10d; si se rompe en una venta real es plata perdida",
-      "tactical": "el scout vio el bug en el cierre de caja — empezá por el lock del botón submit"
+      "deadline": "2026-11-06",
+      "why": "Próxima acción del proyecto Corregir los tickets duplicados (proy-tickets), tengo que activo; vence en 2 días. La acción y el vencimiento se muestran una sola vez."
     }
   ],
-  "carriles": [
-    {
-      "lane": "compromiso",
-      "title": "Armar rutina de hipertrofia para cliente nuevo",
-      "task_id": "gym-rutina-hipertrofia",
-      "module": "gym-rutinas",
-      "concurrent_with": "calendar-mostrador",
-      "note": "se puede ir armando durante el turno (passive); el cliente arranca el lunes"
-    },
-    {
-      "lane": "emergente",
-      "title": "Pedido a la verdulería + proveedor de pinturas",
-      "task_id": "cocina-compras-verduleria",
-      "module": "cocina-compras",
-      "note": "quick wins de admin, cuando haya un hueco"
-    }
-  ],
+  "carriles": [],
   "alertas": [
-    { "kind": "deadline", "text": "Pedido al proveedor de pinturas vence 2026-05-10 — quedan 2 días" },
-    { "kind": "scope-creep", "text": "El sistema de tickets ya cumple el mínimo; no le agregues reportes nuevos hasta cerrar el bug" }
-  ],
-  "proximos_anclas": [
-    { "date": "2026-05-04", "text": "Recuento de stock (medio día)" },
-    { "date": "2026-05-05", "text": "Reunión con proveedor de pinturas 10:00" }
-  ],
-  "deferred": [
     {
-      "title": "Cotizar catering para un casamiento",
-      "task_id": "cocina-eventos-catering",
-      "moved_to": "2026-05-05",
-      "reason": "holgura 16d, requiere juntar precios de proveedores primero"
+      "kind": "bloqueador",
+      "text": "Renovar la habilitación (proy-habilitacion), tengo que: esperando a la gestoría (comprobante del trámite) desde 2026-10-15; venció 2026-11-03. Reclamar el comprobante a la gestoría para destrabar la presentación."
     }
   ],
-  "strategic_recommendations": [
-    "El módulo 'eventos' de la cocina tenía 0 tareas activas esta semana. Bloqueé tiempo el lunes.",
-    "El scout de ferr-ventas marcó el POS como casi cerrado: falta solo el lock del submit + un test con el cajero."
-  ],
+  "proximos_anclas": [],
+  "deferred": [],
+  "strategic_recommendations": [],
   "calibration_notes": [
-    "Sin muestra reciente suficiente para esta categoría; se usó la guía dev de context.md sólo para comparar carga, no para asignar horario."
+    "Sin pares estimado/real observados suficientes; no se aplica factor."
   ]
 }
