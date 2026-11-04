@@ -5,7 +5,7 @@ description: Inicializa o completa context.md, goals.md y tasks.md de cc-life-pl
 
 # Onboarding
 
-Dejá el planner utilizable con contexto, objetivos y tareas suficientes. Aceptá información en bulk y no fuerces una entrevista si el usuario ya dio los datos.
+Dejá el planner utilizable con contexto, objetivos y proyectos según [docs/PROYECTOS.md](../../../docs/PROYECTOS.md). Aceptá información en bulk y no fuerces una entrevista si el usuario ya dio los datos.
 
 ## Inicio
 
@@ -31,22 +31,26 @@ Guardá fechas en ISO y usá America/Argentina/Buenos_Aires. Los hábitos viven 
 
 Usá los horizontes corto, mediano y largo. No conviertas algo planificado en logrado. Si un horizonte no aplica, dejalo explícitamente vacío.
 
-## Tareas
+## Áreas, proyectos y tareas
 
-Trabajá por tema/módulo y escribí:
+Identificá las áreas en las carpetas de `~/second-brain/Projects/`. Cada proyecto tiene un resultado que termina; no uses una materia o frente continuo como proyecto sin definir su resultado. Para cada uno, resolvé ID `proy-<slug>`, prioridad, estado, vencimiento duro o `—`, `nota: [[slug]]` o `—` y una próxima acción concreta. Usá el formato de la spec para `## Área` y `### Proyecto (id: ...)`.
+
+La prioridad es obligatoria. Si falta, proponela y esperá confirmación de Facu; un proyecto nuevo `tengo que` requiere su sí. Contá activos y en espera: máximo 6 `tengo que`; si no hay lugar, Facu decide cuál baja. Un proyecto en espera guarda quién, qué y `desde YYYY-MM-DD`; no inventes inicios históricos. Pausados viven completos en `state/tasks-pausadas.md` y no se reactivan desde onboarding.
+
+Cada tarea es una línea breve dentro de su proyecto:
 
 ```markdown
-- [ ] <título> (id: <slug>) — vence <YYYY-MM-DD|TBD> — est <Nh|TBD> — energía: <deep|shallow|admin> — depende: <id|nada>
+- [ ] <acción concreta> (id: <slug>)
 ```
 
-Toda edición es delta: conservá ítems no mencionados. Una tarea ya hecha no entra como pendiente. Si faltan deadline o estimación, usá `TBD`; el planner aplica defaults por energía.
+Agregá vencimiento, estimación o dependencia sólo si se conocen; hasta unos 200 caracteres, sin energía ni historia. Ordená proyectos por prioridad y fecha. Lo que falte ubicar queda en `## Bandeja` al final de tasks, para repartir en la captura siguiente o revisión semanal. Toda edición es delta y una tarea hecha no entra como pendiente.
 
 ## Bootstrap opcional del vault
 
-Sólo si el usuario lo acepta, creá notas en `~/second-brain/Projects/` según la taxonomía vigente. Localizá por `module`, no por carpeta hardcodeada.
+Sólo si el usuario lo acepta, creá notas en `~/second-brain/Projects/` según la taxonomía vigente. Localizá por slug con `viewer/vault-extractor.js`, no por carpeta hardcodeada, y guardá el vínculo en `nota:`. No es obligatorio crear una nota por proyecto.
 
-Cada nota-módulo usa, en orden: `## Estado actual`, `## Cierre` si tiene final definible, `## Conocimiento (Brain)`, `## Tasks activas`, `## Aprendizajes`. `Tasks activas` se deriva de `tasks.md`. No edites `Brain/Conventions/`.
+Cada nota usa, en orden: `## Estado actual`, `## Cierre` si tiene final definible, `## Conocimiento (Brain)`, `## Tasks activas`, `## Aprendizajes`. Regenerá `Tasks activas` desde todos los proyectos cuya `nota:` apunta a esa nota: nombre, prioridad, estado y tareas abiertas debajo. No edites `Brain/Conventions/`.
 
 ## Cierre
 
-Mostrá cantidad de tareas, goals y restricciones. Señalá `TBD` y goals cortos sin acción asociada. Si el usuario pide planificar, pasá a `planner-diario`; no lo conviertas en un paso obligatorio. Ejecutá `./scripts/drive-sync.sh push` después de las escrituras operacionales.
+Mostrá proyectos por prioridad (incluido el tope), tareas, Bandeja, goals y restricciones. Señalá datos faltantes y goals cortos sin acción asociada. Si el usuario pide planificar, pasá a `planner-diario`; no lo conviertas en un paso obligatorio. Ejecutá `./scripts/drive-sync.sh push` después de las escrituras operacionales.
