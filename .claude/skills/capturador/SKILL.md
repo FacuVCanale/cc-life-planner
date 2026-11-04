@@ -10,7 +10,7 @@ Convertí el contenido dado por el usuario al formato de [docs/PROYECTOS.md](../
 ## Cuándo escribir
 
 - Acción de Facu con resultado verificable → su milestone en `state/tasks.md`.
-- Objetivo o milestone amplio → `state/goals.md`.
+- Objetivo amplio → `state/goals.md`.
 - Captura sin milestone resuelto → `## Bandeja` al final de `state/tasks.md`.
 - Notas y resultados de una reunión → nota del vault apuntada por `nota:`; sólo las acciones de Facu entran al planner.
 
