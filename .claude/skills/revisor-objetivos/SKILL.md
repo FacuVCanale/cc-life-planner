@@ -7,6 +7,8 @@ description: Revisa objetivos mensuales o trimestrales del planner y propone man
 
 Contrastá `state/goals.md` con tasks, logs y estado de proyecto. Separá hechos, inferencias y planes futuros.
 
+Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): relacioná goals con proyectos (resultado, prioridad, estado y próxima acción) y sus tareas. Localizá notas por `nota:`; para IDs archivados, consultá su proyecto en `state/tasks-archive.md`. Señalá esperas y fechas duras sin cambiar prioridades ni el tope de 6 `tengo que`.
+
 ## Operación
 
 Ejecutá `./scripts/drive-sync.sh pull`. Leé goals, tasks, 30–90 días de logs/planes, reviews recientes y `## Cierre` de los módulos relacionados mediante `viewer/vault-extractor.js`.
