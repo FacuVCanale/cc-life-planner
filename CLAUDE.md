@@ -1,5 +1,10 @@
 # Reglas globales — cc-life-planner
 
+El planner personal de Facu sobre Claude Code: proyectos, milestones y tareas en `state/`, el plan del día,
+el log de tiempos y las revisiones, con los comandos de `.claude/commands/` (`/plan-hoy`, `/capturar`, `/log`,
+`/revisar-semana`, `/revisar-objetivos`, `/onboarding`, `/archivar`), las skills de `.claude/skills/` y un viewer web local
+(`bash scripts/open-viewer.sh`, puerto 5173). Uso y setup en `README.md`.
+
 Aplican a todo trabajo en este repo. Leé el detalle de la skill sólo cuando el pedido active ese workflow.
 
 ## Idioma, fechas y estado
@@ -21,6 +26,12 @@ Todo workflow que lea o escriba esa data ejecuta:
 3. `./scripts/drive-sync.sh push`
 
 No omitas el push después de una escritura. Para ver el planner en Obsidian, `~/second-brain/life-planner` apunta a este repo.
+
+Dónde está cada cosa: la copia de Drive es `gdrive:life-planner/` (bisync con `rclone`; las copias previas a
+cada pull quedan en `.drive-backups/` y en `gdrive:life-planner/.backups/`). El respaldo diario de la Mac
+sube además esa data a `gdrive:mac-respaldo/code/cc-life-planner/`. Nada de eso es regenerable. Fuera de git
+también quedan `bench/` (corridas del bench de harness) y `vm-oracle-inventario.md` (IPs y puertos; no se
+commitea).
 
 ## Write-set por workflow
 
@@ -71,6 +82,13 @@ El Markdown lleva las cinco secciones y footer de módulos; wikilinks sólo en M
 `/plan-hoy` contesta «¿qué tengo que hacer?» sin completar con prioridades menores. `/plan-hoy adelantar` agrega la respuesta a «¿qué puedo adelantar?». Todos los hábitos de `## Hábitos diarios` de `state/context.md` entran cada día como ítems fijos de MUST-DO en ambos modos, incluso sin milestones obligatorios. Se marcan `[Hábito]` en el título y no llevan hora, `task_id` ni `module`: no son tareas ni milestones, no se archivan ni consumen el tope de 6.
 
 Repo scouts sólo para tareas candidatas de código cuyo estado pueda cambiar la decisión. Los scouts aportan estado/táctica. Un deadline duro requiere evidencia explícita del usuario, tasks, Calendar o un compromiso documentado en la nota del vault; no se infiere de actividad o menciones vagas.
+
+## Estado
+
+Al 2026-12-09: en uso sobre `main`, al día con `origin/main` (último plan escrito: 2026-12-21; último log:
+2026-11-26). En el checkout hay
+trabajo sin commitear del bench de harness (`scripts/harness-bench.js`, `bench/`, cambios en
+`scripts/token-usage.js` y `viewer/viewer.js`). Rama de trabajo actual: `main`.
 
 ## Privacidad
 
