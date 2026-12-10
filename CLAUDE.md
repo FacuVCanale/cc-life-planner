@@ -28,10 +28,11 @@ Todo workflow que lea o escriba esa data ejecuta:
 No omitas el push después de una escritura. Para ver el planner en Obsidian, `~/second-brain/life-planner` apunta a este repo.
 
 Dónde está cada cosa: la copia de Drive es `gdrive:life-planner/` (bisync con `rclone`; las copias previas a
-cada pull quedan en `.drive-backups/` y en `gdrive:life-planner/.backups/`). El respaldo diario de la Mac
-sube además esa data a `gdrive:mac-respaldo/code/cc-life-planner/`. Nada de eso es regenerable. Fuera de git
-también quedan `bench/` (corridas del bench de harness) y `vm-oracle-inventario.md` (IPs y puertos; no se
-commitea).
+cada pull quedan en `.drive-backups/` y en `gdrive:life-planner/.backups/`). Esa copia es la única fuera de la Mac:
+no es regenerable. Fuera de git también quedan `bench/` (corridas del bench de harness) y
+`vm-oracle-inventario.md` (IPs y puertos; no se commitea); `vm-oracle-inventario.md` y
+`bench/harness-2026-09/runs-01` tienen copia en `gdrive:mac-respaldo/code/cc-life-planner/<ruta>.tar.zst` del
+2026-12-09.
 
 ## Write-set por workflow
 
@@ -85,10 +86,12 @@ Repo scouts sólo para tareas candidatas de código cuyo estado pueda cambiar la
 
 ## Estado
 
-Al 2026-12-09: en uso sobre `main`, al día con `origin/main` (último plan escrito: 2026-12-21; último log:
+Al 2026-12-09: en uso sobre `main`, un commit atrás de `origin/main` (este archivo) (último plan escrito: 2026-12-21; último log:
 2026-11-26). En el checkout hay
 trabajo sin commitear del bench de harness (`scripts/harness-bench.js`, `bench/`, cambios en
-`scripts/token-usage.js` y `viewer/viewer.js`). Rama de trabajo actual: `main`.
+`scripts/token-usage.js` y `viewer/viewer.js`). Rama de trabajo actual: `main`. En `origin` queda
+`noche/suscripciones` (2 commits de `token-usage` de octubre, sin mergear). Push: `origin`, `main` en
+fast-forward y sin force.
 
 ## Privacidad
 
