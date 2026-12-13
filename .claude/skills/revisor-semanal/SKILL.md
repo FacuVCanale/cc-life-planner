@@ -1,6 +1,6 @@
 ---
 name: revisor-semanal
-description: Revisa una semana cerrada del planner y propone ajustes basados en logs y avance verificable.
+description: Revisa una semana cerrada del planner y propone ajustes basados en logs y avance verificable, con la auditoría de las correcciones de Facu a los agentes (conteos por tema y por skill, tendencia, repetidas pese a estar escritas, parches a skills y lecciones nuevas). Usar cuando Facu pide «revisá la semana», «hacé la review semanal», «/revisar-semana», «cómo me fue esta semana», «qué me corregiste esta semana», «qué correcciones hubo», «las skills están bajando las correcciones?».
 ---
 
 # Revisor semanal
@@ -35,8 +35,28 @@ El log real, la actividad vinculada a goals y el avance en `## Cierre` son las s
 - Un milestone sin tareas abiertas requiere decidir cierre o próxima acción nueva; proponé resolverlo con `archivador`, sin cerrarlo por ausencia de tareas.
 - Una corrección del usuario prevalece. No resucites trabajo declarado hecho ni conviertas planes en logros.
 
+## Correcciones de la semana
+
+Antes de escribir la review, corré la auditoría (un `claude -p` por semana; tarda unos minutos):
+
+```bash
+caffeinate -i python3 /Users/facu/code/facu-skills/herramientas/auditoria-semanal/auditar.py --semana <YYYY-WW> --salida <repo>/reviews/
+```
+
+`<repo>` es la raíz de este repo (absoluta). Deja `reviews/correcciones-YYYY-WW.md` y `.json`; la tendencia sale de los `.json` de semanas anteriores en `reviews/`. Si sale ≠ 0, no inventes la sección: escribí la review sin ella y decí que la auditoría falló, con el error.
+
+En `reviews/YYYY-WW.md` sumá la sección `## Correcciones de la semana`, copiada del `.md` de la auditoría, sin reescribir los números:
+
+- Los conteos por tema y por skill con la tendencia contra las semanas anteriores.
+- Las repetidas pese a estar escritas (candidatas a guarda), con el archivo y renglón donde ya estaba la regla.
+- Los parches propuestos (`skills/<x>/SKILL.md:NN` y el texto nuevo); los marcados con ⚠ van como «a revisar».
+- Las lecciones nuevas propuestas (archivo y regla).
+- El enlace al completo: `[correcciones-YYYY-WW](correcciones-YYYY-WW.md)`.
+
 ## Output
 
 Usá frontmatter `tipo: review`, `capa: fecha`, período ISO, hallazgos cuantificados con sus límites y sugerencias accionables. Wikilinks sólo a módulos/temas/goals existentes; nunca a tasks o fechas. Footer: `**Módulos tocados:**` con módulos únicos derivados de planes/logs vinculados.
 
 No edites goals ni tasks desde esta skill. Ejecutá `./scripts/drive-sync.sh push` después de escribir la review.
+
+Al cerrar, ofrecele a Facu registrar las lecciones nuevas en `~/second-brain/Brain/Lessons/` (las escribís sólo con su OK) y aclarale que los parches a skills son propuestas: los aplica otra tarea con el OK del orquestador, no esta review.
