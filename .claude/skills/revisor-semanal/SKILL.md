@@ -43,7 +43,7 @@ Antes de escribir la review, corré la auditoría (un `claude -p` por semana; ta
 caffeinate -i python3 /Users/facu/code/facu-skills/herramientas/auditoria-semanal/auditar.py --semana <YYYY-WW> --salida <repo>/reviews/
 ```
 
-`<repo>` es la raíz de este repo (absoluta). Deja `reviews/correcciones-YYYY-WW.md` y `.json`; la tendencia sale de los `.json` de semanas anteriores en `reviews/`. Si sale ≠ 0, no inventes la sección: escribí la review sin ella y decí que la auditoría falló, con el error.
+`<YYYY-WW>` es la semana cerrada que se revisa (lunes a domingo, ISO); un lunes es la anterior, no la que empieza. `<repo>` es la raíz de este repo (absoluta). Deja `reviews/correcciones-YYYY-WW.md` y `.json`; la tendencia sale de los `.json` de semanas anteriores en `reviews/`. Si sale ≠ 0, no inventes la sección: escribí la review sin ella y decí que la auditoría falló, con el error.
 
 En `reviews/YYYY-WW.md` sumá la sección `## Correcciones de la semana`, copiada del `.md` de la auditoría, sin reescribir los números:
 
