@@ -1,6 +1,6 @@
 ---
 name: planner-diario
-description: Genera el tablero diario de cc-life-planner con lo obligatorio y, ante pedido explícito, lo que se puede adelantar.
+description: "Genera el tablero diario de cc-life-planner con lo obligatorio y, ante pedido explícito, lo que se puede adelantar; también rehace el día o la semana en el chat. Mira la hora y el calendario antes de cada plan, arma la logística real (traslados, comidas, siesta) y verifica cada pendiente y reunión en su fuente. Usar con /plan-hoy y cuando Facu dice «armame el día», «qué hago ahora?», «cómo queda el día», «cómo queda la semana desde hoy», «reordená la tarde», «metele el gym/la siesta», «cuándo hago X», «buscame un hueco en los próximos N días», «qué es lo más importante?», «ya hice X», «eso ya está»."
 ---
 
 # Planner diario
@@ -18,6 +18,14 @@ Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define milestones, priorid
 5. Ejecutá `./scripts/open-viewer.sh`, inspeccioná el plan renderizado y corregí problemas visibles.
 6. Ejecutá `./scripts/drive-sync.sh push`.
 
+## Antes de cada plan, y de cada respuesta que dependa del momento
+
+Vale para `/plan-hoy` y para cada vez que en el chat se rehace el día, la semana o se dice «ahora hacé X»:
+
+1. **La hora**: `TZ=Europe/London date '+%a %d/%m %H:%M'` (donde vive Facu). Entre un mensaje y otro pueden pasar horas: se mira en cada respuesta, no una vez por sesión. Lo que ya pasó no se planea ni se aconseja («hasta la reunión de las 16» a las 15:50 no sirve); el plan arranca en la hora actual.
+2. **El calendario del día** (y los 6 siguientes si se habla de la semana), con el conector de Calendar. Cada clase, reunión o turno sale de ahí con su hora y su título; nunca de memoria ni de lo que se habló en otro día.
+3. **Lo que Facu dijo en la charla** manda sobre las fuentes viejas (ya lo hizo, ya pasó, no va, cambió la hora).
+
 Usá America/Argentina/Buenos_Aires para la fecha del plan y `generated_at`, aunque la máquina esté en otra zona. Los bloques de Calendar llevan la hora en la zona del evento (Edimburgo mientras Facu vive ahí); si una entrega tiene hora, se escribe en esa misma zona.
 
 ## Reconciliar antes de priorizar
@@ -28,6 +36,12 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 - Una edición del plan es un delta: conservá ítems no mencionados, salvo incompatibilidad real; explicá esa excepción en una línea.
 - Fechas límite duras requieren evidencia explícita: indicación del usuario, `tasks.md`, Calendar o un compromiso documentado en la nota del vault. Vault y repos pueden aportar estado y táctica; no deduzcas deadlines de actividad o menciones vagas.
 - Seleccioná por el modo pedido; la carga disponible o un goal no habilitan a agregar prioridades menores al plan por defecto.
+
+## Pendientes y reuniones, verificados en su fuente
+
+- **Un pendiente se mira antes de listarlo.** Antes de poner una tarea en el tablero o decir que falta, se busca si ya está hecha: el log, el `## Estado actual` o `## Cierre` de la nota del vault, el repo (commits, el archivo entregado), el mail o el chat. Si está hecha, se archiva (`archivador`) y se cuenta en una línea, sin preguntarle a Facu si la cierra. Si Facu dice que algo ya está, se verifica en esa fuente y se cierra en el momento; con lo que no se puede verificar se le cree a él.
+- **Una reunión entra si es de Facu.** El calendario `Alethia` es del equipo: un evento entra como reunión de Facu sólo si él figura como invitado o la nota del proyecto lo dice. Si no, va como «Alethia, ocupado (no figura tu invitación)» o no va. El nombre de la reunión es el título del evento; no se adivina con qué reunión se corresponde (la interna no es «la de Microsoft»).
+- **Un dato logístico sale de una fuente o no va.** Dónde es, con qué hay que ir, cómo se presenta, qué llevar: cada uno con su fuente (el anuncio, el mail, el evento). Lo que agrega el agente por su cuenta se dice como sugerencia y por qué, nunca como requisito.
 
 ## Fuentes relevantes
 
@@ -57,7 +71,22 @@ Los ítems de `## Hábitos diarios` de `state/context.md` entran todos los días
 
 El Markdown usa las cinco secciones equivalentes y footer de módulos. Wikilinks sólo en Markdown; JSON usa slugs crudos. Leé [references/plan-schema.md](references/plan-schema.md) antes de escribir los archivos.
 
+## El día real
+
+El tablero no agenda el trabajo flexible, pero cuando Facu pide el día con horas (o el plan tiene bloques de Calendar seguidos) los bloques tienen que poder hacerse:
+
+- **Traslados**: de casa a la clase, a la biblioteca o al gym, y vuelta, con lo que hace falta llevar (la ropa del gym, la laptop). Si algo obliga a volver a casa, el plan lo dice. Las rutas y tiempos que ya están en el vault (`Projects/Edimburgo/`, `Projects/Personal/`) se usan; si no hay, un margen explícito.
+- **Comer**: cada comida con su tiempo entero, incluido cocinar, comer y limpiar, y con lo que hay en casa (no «pollo ya cocido» si no lo hay).
+- **Siesta, ducha, descanso**: la siesta va con su bloque si Facu la viene haciendo (aparece en los planes o logs recientes, o la nombró); ante la duda, se ofrece en el plan, no se omite. Después del gym va la ducha. Comer, descansar y pasarla bien con gente son parte del día, no huecos que se llenan con tareas.
+- **Lo que propone Facu** sobre su propio día (el orden, dónde toma una reunión) se toma tal cual; se marca sólo un choque real.
+- Gate antes de mostrar: ¿cada bloque empieza después de la hora actual y del bloque anterior más el traslado? ¿hay comida en las horas en que corresponde?
+
 ## Priorización
+
+- **Antes de decir qué es lo más importante**, se miran todos los milestones `tengo que` de `state/tasks.md` (Alethia incluida) y sus fechas, no sólo el tema de la charla.
+- **Una compra de viaje** (pasaje, cama) va en el tablero como **ida y vuelta juntas, con el total del par**, y la cama en el mismo momento. Nunca «la ida ya, la vuelta a la tarde». El detalle lo arma la skill `plan-de-viaje`.
+- **Una ventana pedida es la ventana**: «en los próximos 5 días» busca sólo ahí; si no hay hueco, se dice y recién ahí se ofrece fuera.
+- **La semana se muestra día por día desde hoy**, con la hora de Edimburgo, lo fijo de cada día y lo que va en cada uno, sin jerga del planner ni de agentes.
 
 Dentro de la selección del modo, considerá fechas, dependencias, carga de los próximos siete días y progreso hacia `## Cierre`. Los goals y scouts aportan táctica sin reemplazar las prioridades confirmadas.
 
@@ -75,5 +104,12 @@ Corré `node scripts/calibration.js --days 30`. Usá sus factores por categoría
 La calibración informa carga cuando existen estimaciones; no altera la selección por prioridad/fecha ni justifica un `calibration_factor` escalar. El runtime aprende de estimaciones históricas presentes en `blocks`; no afirmes que mide automáticamente los ítems flexibles.
 
 ## Cierre
+
+Gates antes de mostrar (en `/plan-hoy` y en cada replan del chat):
+- ¿Miré la hora en esta respuesta, y nada de lo que propongo ya pasó?
+- ¿Cada reunión y clase está en el calendario con esa hora y ese título, y es de Facu?
+- ¿Cada pendiente lo verifiqué abierto en su fuente?
+- ¿Cada dato logístico tiene su fuente, o está dicho como sugerencia?
+- ¿Entran traslados, comidas con su limpieza y la siesta si va?
 
 Mostrá el mismo tablero que guardaste. Señalá sólo decisiones materiales, datos faltantes y conflictos reales. El plan está terminado cuando ambos archivos existen, coinciden en contenido y el viewer muestra el target correcto.
