@@ -16,7 +16,7 @@ Mantené milestones y tareas vigentes según [docs/PROYECTOS.md](../../../docs/P
 
 ## Reconciliación
 
-La actualización más nueva y explícita del usuario prevalece. Una task `[x]` o una confirmación explícita del usuario habilitan su archivo. Un log `done` sobre una task todavía `[ ]` es una discrepancia a resolver; un evento de Calendar prueba un compromiso, no que una tarea se hizo. Si el usuario dice que algo ya está hecho, no crees una task de “verificarlo” ni lo devuelvas al backlog.
+La actualización más nueva y explícita del usuario prevalece. Una task `[x]` o una confirmación explícita del usuario habilitan su archivo. También la habilita la evidencia de que se entregó, en su fuente (el archivo entregado o el commit en el repo, el `## Cierre` de la nota, el mail enviado), citada en el reporte; un `done` del log solo sigue siendo discrepancia. Un log `done` sobre una task todavía `[ ]` es una discrepancia a resolver; un evento de Calendar prueba un compromiso, no que una tarea se hizo. Si el usuario dice que algo ya está hecho, no crees una task de “verificarlo” ni lo devuelvas al backlog.
 
 Toda edición es un delta: preservá tasks y secciones no mencionadas. Sólo retires una task activa si está cerrada, el usuario decide dropearla o autoriza pausarla.
 

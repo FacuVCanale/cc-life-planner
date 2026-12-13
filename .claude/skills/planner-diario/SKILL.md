@@ -1,6 +1,6 @@
 ---
 name: planner-diario
-description: "Genera el tablero diario de cc-life-planner con lo obligatorio y, ante pedido explícito, lo que se puede adelantar; también rehace el día o la semana en el chat. Mira la hora y el calendario antes de cada plan, arma la logística real (traslados, comidas, siesta) y verifica cada pendiente y reunión en su fuente. Usar con /plan-hoy y cuando Facu dice «armame el día», «qué hago ahora?», «cómo queda el día», «cómo queda la semana desde hoy», «reordená la tarde», «metele el gym/la siesta», «cuándo hago X», «buscame un hueco en los próximos N días», «qué es lo más importante?», «ya hice X», «eso ya está»."
+description: "Genera el tablero diario de cc-life-planner con lo obligatorio y, ante pedido explícito, lo que se puede adelantar; también rehace el día o la semana en el chat. Mira la hora y el calendario antes de cada plan, arma la logística real (traslados, comidas, siesta) y verifica cada pendiente y reunión en su fuente. Usar con /plan-hoy y cuando Facu dice «armame el día», «qué hago ahora?», «cómo queda el día», «cómo queda la semana desde hoy», «reordená la tarde», «metele el gym/la siesta», «cuándo hago X», «buscame un hueco en los próximos N días», «qué es lo más importante?», «ya hice X», «eso ya está», «qué hago después?», «qué sigue?»."
 ---
 
 # Planner diario
@@ -40,7 +40,7 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 ## Pendientes y reuniones, verificados en su fuente
 
 - **Un pendiente se mira antes de listarlo.** Antes de poner una tarea en el tablero o decir que falta, se busca si ya está hecha: el log, el `## Estado actual` o `## Cierre` de la nota del vault, el repo (commits, el archivo entregado), el mail o el chat. Si está hecha, se archiva (`archivador`) y se cuenta en una línea, sin preguntarle a Facu si la cierra. Si Facu dice que algo ya está, se verifica en esa fuente y se cierra en el momento; con lo que no se puede verificar se le cree a él.
-- **Una reunión entra si es de Facu.** El calendario `Alethia` es del equipo: un evento entra como reunión de Facu sólo si él figura como invitado o la nota del proyecto lo dice. Si no, va como «Alethia, ocupado (no figura tu invitación)» o no va. El nombre de la reunión es el título del evento; no se adivina con qué reunión se corresponde (la interna no es «la de Microsoft»).
+- **Una reunión entra si es de Facu.** El calendario `Alethia` es del equipo: un evento entra como reunión de Facu sólo si él figura como invitado o la nota del proyecto lo dice. Si no, va como «Alethia, ocupado (no figura tu invitación)» o no va. El nombre de la reunión es el título del evento; no se adivina con qué reunión se corresponde.
 - **Un dato logístico sale de una fuente o no va.** Dónde es, con qué hay que ir, cómo se presenta, qué llevar: cada uno con su fuente (el anuncio, el mail, el evento). Lo que agrega el agente por su cuenta se dice como sugerencia y por qué, nunca como requisito.
 
 ## Fuentes relevantes
@@ -73,17 +73,19 @@ El Markdown usa las cinco secciones equivalentes y footer de módulos. Wikilinks
 
 ## El día real
 
+En el tablero, traslados y comidas pegados a un bloque de Calendar van como `buffer`; gym, siesta y comidas con hora van en `blocks` solo si Facu los fijó. El día con todas las horas se da en el chat, no se escribe en `blocks`.
+
 El tablero no agenda el trabajo flexible, pero cuando Facu pide el día con horas (o el plan tiene bloques de Calendar seguidos) los bloques tienen que poder hacerse:
 
 - **Traslados**: de casa a la clase, a la biblioteca o al gym, y vuelta, con lo que hace falta llevar (la ropa del gym, la laptop). Si algo obliga a volver a casa, el plan lo dice. Las rutas y tiempos que ya están en el vault (`Projects/Edimburgo/`, `Projects/Personal/`) se usan; si no hay, un margen explícito.
-- **Comer**: cada comida con su tiempo entero, incluido cocinar, comer y limpiar, y con lo que hay en casa (no «pollo ya cocido» si no lo hay).
+- **Comer**: cada comida con su tiempo entero, incluido cocinar, comer y limpiar, y con lo que hay en casa (sin dar por hecho lo que no hay).
 - **Siesta, ducha, descanso**: la siesta va con su bloque si Facu la viene haciendo (aparece en los planes o logs recientes, o la nombró); ante la duda, se ofrece en el plan, no se omite. Después del gym va la ducha. Comer, descansar y pasarla bien con gente son parte del día, no huecos que se llenan con tareas.
 - **Lo que propone Facu** sobre su propio día (el orden, dónde toma una reunión) se toma tal cual; se marca sólo un choque real.
 - Gate antes de mostrar: ¿cada bloque empieza después de la hora actual y del bloque anterior más el traslado? ¿hay comida en las horas en que corresponde?
 
 ## Priorización
 
-- **Antes de decir qué es lo más importante**, se miran todos los milestones `tengo que` de `state/tasks.md` (Alethia incluida) y sus fechas, no sólo el tema de la charla.
+- **Antes de decir qué es lo más importante**, se miran todos los milestones `tengo que` de `state/tasks.md` (Alethia incluida) y sus fechas, no sólo el tema de la charla. Vale también cuando el agente, en medio de otra tarea, propone qué sigue.
 - **Una compra de viaje** (pasaje, cama) va en el tablero como **ida y vuelta juntas, con el total del par**, y la cama en el mismo momento. Nunca «la ida ya, la vuelta a la tarde». El detalle lo arma la skill `plan-de-viaje`.
 - **Una ventana pedida es la ventana**: «en los próximos 5 días» busca sólo ahí; si no hay hueco, se dice y recién ahí se ofrece fuera.
 - **La semana se muestra día por día desde hoy**, con la hora de Edimburgo, lo fijo de cada día y lo que va en cada uno, sin jerga del planner ni de agentes.

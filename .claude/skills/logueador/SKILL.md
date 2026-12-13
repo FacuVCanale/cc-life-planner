@@ -21,6 +21,9 @@ Para escribir, importá `upsertEntry` y `regenLogMd` desde `viewer/log-utils.js`
 
 ## Horas de frente
 
+- Las horas de clases y reuniones salen del calendario; un tiempo estimado por la hora de los mensajes se marca como estimado.
+- El log registra el día entero: comer, descansar y estar con gente van como entradas, no como huecos.
+
 Logueá el tiempo del frente de trabajo, incluido trabajo ejecutado por agentes. La suma diaria puede superar 24h: no prorratees ni preguntes por horas-persona para forzarla a cerrar. Conservá el contexto de viaje u otra simultaneidad en `notes`.
 
 ## Modos
