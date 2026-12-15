@@ -4,24 +4,28 @@
 //
 // Endpoints:
 //   GET  /                       → index.html
-//   GET  /viewer.js | /stats.js | /styles.css   → estáticos
+//   GET  /viewer.js | /stats.js | /projects.js | /styles.css   → estáticos
 //   GET  /api/dates              → {plans: [...], logs: [...]}
 //   GET  /api/plan/:date         → plans/YYYY-MM-DD.json (404 si no existe)
 //   GET  /api/log/:date          → log/YYYY-MM-DD.json   ({entries: []} si no existe)
 //   POST /api/log/:date          → upsert entry. body: {task_id, time_spent_min, status, notes}
 //   GET  /api/stats?days=30      → agregaciones
+//   GET  /api/tasks              → state/tasks.md parseado (proyectos, milestones, tareas, bandeja)
 //
 // Uso: node viewer/serve.js [puerto]   (default 5173)
+// PLANNER_DIR=<ruta> lee la data (state/, plans/, log/) de otro checkout, p. ej. desde un worktree.
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
 const { upsertEntry, regenLogMd } = require('./log-utils');
+const { parseTasks } = require('./tasks-parser');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(process.env.PLANNER_DIR || path.join(__dirname, '..'));
 const PLANS = path.join(ROOT, 'plans');
 const LOG = path.join(ROOT, 'log');
+const TASKS = path.join(ROOT, 'state', 'tasks.md');
 const VIEWER = __dirname;
 const PORT = Number(process.argv[2] || process.env.PORT || 5173);
 
@@ -30,6 +34,7 @@ const STATIC = {
   '/index.html': { file: path.join(VIEWER, 'index.html'), type: 'text/html; charset=utf-8' },
   '/viewer.js': { file: path.join(VIEWER, 'viewer.js'), type: 'application/javascript; charset=utf-8' },
   '/stats.js': { file: path.join(VIEWER, 'stats.js'), type: 'application/javascript; charset=utf-8' },
+  '/projects.js': { file: path.join(VIEWER, 'projects.js'), type: 'application/javascript; charset=utf-8' },
   '/styles.css': { file: path.join(VIEWER, 'styles.css'), type: 'text/css; charset=utf-8' },
 };
 
@@ -212,6 +217,12 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && pathname === '/api/stats') {
     const days = Math.max(1, Math.min(365, Number(parsed.query.days) || 30));
     return send(res, 200, computeStats(days));
+  }
+
+  // /api/tasks (sólo lectura)
+  if (req.method === 'GET' && pathname === '/api/tasks') {
+    if (!fs.existsSync(TASKS)) return send(res, 404, { error: 'no hay state/tasks.md' });
+    return send(res, 200, parseTasks(fs.readFileSync(TASKS, 'utf8')));
   }
 
   // /api/plan/:date

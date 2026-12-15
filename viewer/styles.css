@@ -163,6 +163,24 @@ main { padding: 0; }
 .notas-list li { color: var(--text-mut); font-size: var(--fs-sm); line-height: 1.6; padding: 6px 0 6px 14px; border-left: 2px solid var(--border-soft); margin-bottom: 9px; }
 .notas-list strong { color: var(--text-dim); font-weight: 600; }
 
+/* Proyectos — milestones de state/tasks.md, mismo tono editorial que el día */
+.ms-item { border-bottom: 1px solid var(--border-soft); }
+.ms-item:last-of-type { border-bottom: none; }
+.ms-item > summary { list-style: none; cursor: pointer; padding: 16px 0; }
+.ms-item > summary::-webkit-details-marker { display: none; }
+.ms-item > summary:hover .ms-title { color: var(--accent); }
+.ms-title { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+.ms-item .lo-toggle::before { content: '+'; }
+.ms-item[open] .lo-toggle::before { content: '−'; }
+.ms-line { color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.55; margin: 5px 0 0; max-width: 68ch; overflow-wrap: anywhere; }
+.ms-line b { font-weight: 600; color: var(--text-mut); }
+.ms-line.falta { color: var(--text-mut); font-style: italic; }
+.ms-espera { color: var(--text-mut); } .ms-espera.vieja { color: var(--warn); }
+.ms-tasks { list-style: none; margin: 14px 0 20px; padding: 0 0 0 14px; border-left: 2px solid var(--border-soft); }
+.ms-tasks > li { padding: 7px 0; font-size: var(--fs-base); line-height: 1.5; overflow-wrap: anywhere; }
+.ms-tasks > li.hecha { color: var(--text-mut); text-decoration: line-through; }
+.ms-sub { margin: 4px 0 0; padding-left: 18px; color: var(--text-mut); font-size: var(--fs-sm); }
+
 /* Detail / form de logueo (embebido en cards con task_id) */
 .tl-detail { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border-soft); }
 .tl-form { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }

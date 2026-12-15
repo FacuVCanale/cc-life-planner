@@ -20,6 +20,7 @@
       </nav>
       <nav class="views">
         <button id="btn-day" class="active">día</button>
+        <button id="btn-projects">proyectos</button>
         <button id="btn-stats">stats 30d</button>
       </nav>
     </header>
@@ -27,6 +28,10 @@
     <main>
       <section id="view-day">
         <article class="brief" id="brief"></article>
+      </section>
+
+      <section id="view-projects" hidden>
+        <article class="brief" id="projects"></article>
       </section>
 
       <section id="view-stats" hidden>
@@ -44,5 +49,6 @@
 
     <script src="/viewer.js"></script>
     <script src="/stats.js"></script>
+    <script src="/projects.js"></script>
   </body>
 </html>

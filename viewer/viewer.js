@@ -344,13 +344,15 @@
   document.getElementById('btn-today').addEventListener('click', () => loadDay(todayISO()));
   document.getElementById('date-picker').addEventListener('change', (e) => loadDay(e.target.value));
   document.getElementById('btn-day').addEventListener('click', () => switchView('day'));
+  document.getElementById('btn-projects').addEventListener('click', () => switchView('projects'));
   document.getElementById('btn-stats').addEventListener('click', () => switchView('stats'));
 
   function switchView(name) {
-    document.getElementById('view-day').hidden = name !== 'day';
-    document.getElementById('view-stats').hidden = name !== 'stats';
-    document.getElementById('btn-day').classList.toggle('active', name === 'day');
-    document.getElementById('btn-stats').classList.toggle('active', name === 'stats');
+    for (const v of ['day', 'projects', 'stats']) {
+      document.getElementById(`view-${v}`).hidden = name !== v;
+      document.getElementById(`btn-${v}`).classList.toggle('active', name === v);
+    }
+    if (name === 'projects' && window.loadProjects) window.loadProjects();
     if (name === 'stats' && window.loadStats) window.loadStats();
   }
 
