@@ -12,11 +12,21 @@ Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define milestones, priorid
 ## Contrato operacional
 
 1. Ejecutá `./scripts/drive-sync.sh pull`.
-2. Invocá `archivador` antes de planificar y resolvé sus preguntas pendientes.
-3. Leé `state/tasks.md`, `goals.md`, `context.md`, logs recientes, Calendar de hoy + 6 días y las notas del vault relevantes mediante `viewer/vault-extractor.js`.
-4. Escribí siempre `plans/YYYY-MM-DD.md` y `.json` coherentes entre sí.
-5. Ejecutá `./scripts/open-viewer.sh`, inspeccioná el plan renderizado y corregí problemas visibles.
-6. Ejecutá `./scripts/drive-sync.sh push`.
+2. Corré `python3 scripts/control-tareas.py` (ver «Alertas del control»).
+3. Invocá `archivador` antes de planificar y resolvé sus preguntas pendientes.
+4. Leé `state/tasks.md`, `goals.md`, `context.md`, logs recientes, Calendar de hoy + 6 días y las notas del vault relevantes mediante `viewer/vault-extractor.js`.
+5. Escribí siempre `plans/YYYY-MM-DD.md` y `.json` coherentes entre sí.
+6. Ejecutá `./scripts/open-viewer.sh`, inspeccioná el plan renderizado y corregí problemas visibles.
+7. Ejecutá `./scripts/drive-sync.sh push`.
+
+## Alertas del control
+
+`scripts/control-tareas.py` mira `state/tasks.md` sin LLM: issues y PRs citados que ya cerraron, PRs mergeados que nombran una tarea, `depende:` rotos, vencidas, esperas de más de 14 días y milestones activos sin `cierra cuando:` (si dice «—», Facu decidió que por ahora no tiene cierre y no es una falta).
+
+- Cada alerta va al tablero en una línea de `alertas[]`, con lo que hay que hacer: `deadline` para las vencidas, `bloqueador` para las esperas y las dependencias, `cabo-suelto` para el resto. Si ya hay una alerta de ese milestone o esa tarea (espera, vencimiento), se suma ahí, sin repetirla.
+- Un issue cerrado o un PR mergeado es una pista, no un cierre: verificalo como cualquier pendiente (abajo) antes de archivar.
+- Lo que el script dice que no pudo mirar (sin red, sin `gh`) va en una línea. Si sale ≠ 0, seguí con el plan y poné el error como alerta.
+- Si el último `reviews/limpieza-semanal-*.md` no tiene la línea `estado: aplicada`, va una alerta `cabo-suelto`: «limpieza del <fecha> pendiente de aprobar». Se aprueba con la skill `limpieza-semanal`. Si no hay ningún archivo, nada.
 
 ## Antes de cada plan, y de cada respuesta que dependa del momento
 
@@ -59,6 +69,7 @@ Los ítems de `## Hábitos diarios` de `state/context.md` entran todos los días
 - «¿Qué puedo adelantar?» requiere un pedido explícito como `/plan-hoy adelantar [fecha]`. Conservá MUST-DO y alertas y agregá `carriles`: próximas acciones ejecutables de milestones `debería`, luego `puedo adelantar`, sin repetir acciones de MUST-DO. Dentro de cada prioridad, ordená por fecha.
 - En el modo por defecto, `carriles: []`; la sección Markdown dice que no se pidió adelantar. Si no hay acciones obligatorias de milestones, conservá los hábitos diarios en MUST-DO; sólo queda vacío si tampoco hay hábitos. No lo completes con otros milestones.
 - Cada `tengo que` en espera lleva una sola alerta con nombre del milestone, a quién/qué se espera y `desde` de su metadata. Si falta la fecha, escribí `desde: sin dato`. Una acción en espera o con dependencia abierta no entra en MUST-DO ni carriles: si vence en la ventana o está vencida, generá una alerta accionable para reclamar/destrabar, sin inventar responsable.
+- Una tarea puede estar en espera aunque su milestone siga `activo`: `— esperando a <quién> (<qué>) desde YYYY-MM-DD`, antes de `(id: …)`. No entra en MUST-DO ni en carriles, tampoco como próxima acción del milestone. Va como alerta `bloqueador` (a quién reclamar, qué y desde cuándo) sólo si lleva más de 14 días, o si vence en la ventana o ya venció. Si es la misma espera que la del milestone, una sola alerta.
 - Bandeja y milestones pausados no son candidatas. Señalá el tope excedido como alerta; Facu decide las prioridades.
 
 ## Estructura del tablero

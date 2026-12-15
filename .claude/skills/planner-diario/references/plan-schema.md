@@ -40,7 +40,7 @@ Sólo anclas horarias:
 
 `{title,task_id?,module?,deadline?,why,tactical?,estimated_hours_default?}`. No lleva `start`/`end`.
 
-Incluí próximas acciones de milestones `tengo que` activos, tareas o milestones con fecha dura en hoy + 6 días y vencidos. Ordená por fecha (sin fecha al final), sin duplicar una acción. `deadline` sólo si hay evidencia. Para un vencimiento de milestone usá su próxima acción; si no coincide con una tarea, omití `task_id` y nombrá el milestone y su ID en `why`. Si la acción está en espera/bloqueada, llevála sólo a una alerta accionable.
+Incluí próximas acciones de milestones `tengo que` activos, tareas o milestones con fecha dura en hoy + 6 días y vencidos. Ordená por fecha (sin fecha al final), sin duplicar una acción. `deadline` sólo si hay evidencia. Para un vencimiento de milestone usá su próxima acción; si no coincide con una tarea, omití `task_id` y nombrá el milestone y su ID en `why`. Si la acción está en espera/bloqueada, llevála sólo a una alerta accionable. Una tarea con `— esperando a <quién> (<qué>) desde YYYY-MM-DD` nunca entra acá ni en `carriles[]`, aunque su milestone esté `activo`.
 
 `module` es el slug de `nota:` del milestone, si existe; con `nota: —`, omitilo. Las skills resuelven ese vínculo desde `tasks.md` y, para tareas archivadas, desde su milestone en el archivo.
 
@@ -58,6 +58,8 @@ Si `concurrent_with` referencia un ancla, el padre debe tener `id` y `attention:
 
 - `alertas[]`: `{kind,text}`, con `kind` en `deadline|cabo-suelto|scope-creep|bloqueador`.
 - Por cada `tengo que` en espera, una alerta `bloqueador` con nombre, quién/qué y `desde YYYY-MM-DD` de metadata o `desde: sin dato`. Si además vence o está vencido, agregá el vencimiento y el reclamo a esa misma alerta, sin duplicarla. Otras prioridades bloqueadas con vencimiento próximo o pasado también requieren alerta accionable.
+- Por cada tarea en espera de cualquier prioridad, una alerta `bloqueador` con quién, qué y desde cuándo si lleva más de 14 días, o si vence en hoy + 6 días o ya venció. Si el milestone espera lo mismo, va una sola.
+- Las alertas de `scripts/control-tareas.py` y la de la limpieza semanal pendiente entran acá, una por línea, con el `kind` que fija la skill.
 - `proximos_anclas[]`: `{date,text}`.
 - `deferred[]`: `{title,task_id?,moved_to,reason}`.
 - `calibration_notes[]`: factores por categoría usados, ventana y confianza; nunca un promedio escalar.

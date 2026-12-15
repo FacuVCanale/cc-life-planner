@@ -28,12 +28,13 @@ El log real, la actividad vinculada a goals y el avance en `## Cierre` son las s
 
 - Revisá toda `## Bandeja` y proponé su reparto en milestones existentes o nuevos con proyecto, prioridad y estado. Facu confirma prioridades propuestas y cualquier nuevo `tengo que`. No escribas esos cambios desde esta skill: dejá las propuestas listas para `capturador`.
 - Contá milestones `tengo que` activos y en espera: tope 6. Si está excedido o se propone agregar uno sin lugar, pedí a Facu cuál baja; no lo decidas por actividad, carga o goal.
-- Revisá milestones en espera de cualquier prioridad: con más de 14 días desde la fecha de metadata, señalá quién/qué falta y proponé un reclamo o decisión. Si falta fecha, reportá `desde: sin dato`, sin inferir antigüedad. Los bloqueos con fecha dura merecen alerta aunque tengan menos de dos semanas.
+- Revisá las esperas de cualquier prioridad, de milestone (`estado:`) y de tarea (`— esperando a <quién> (<qué>) desde YYYY-MM-DD` en su línea): con más de 14 días desde esa fecha, señalá quién/qué falta y proponé un reclamo o decisión. Si falta fecha, reportá `desde: sin dato`, sin inferir antigüedad. Los bloqueos con fecha dura merecen alerta aunque tengan menos de dos semanas.
 - Horas y resultados por goal con vínculo verificable; declaralos sin actividad cuando corresponda.
 - Distribución por día/categoría sólo si el patrón tiene base suficiente.
 - Para cada milestone cerrable: ítems que avanzaron, mínimo restante y posible scope creep.
 - Un milestone sin tareas abiertas requiere decidir cierre o próxima acción nueva; proponé resolverlo con `archivador`, sin cerrarlo por ausencia de tareas.
 - Una corrección del usuario prevalece. No resucites trabajo declarado hecho ni conviertas planes en logros.
+- La verificación tarea por tarea la hace `limpieza-semanal` (domingos, `reviews/limpieza-semanal-*.md`). Si la última está sin aplicar, decilo; no repitas ese trabajo acá.
 
 ## Correcciones de la semana
 
