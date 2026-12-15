@@ -33,7 +33,7 @@ Usá los horizontes corto, mediano y largo. No conviertas algo planificado en lo
 
 ## Proyectos, milestones y tareas
 
-Identificá los proyectos en las carpetas de `~/second-brain/Projects/`. Cada milestone tiene un resultado que termina; no uses una materia o frente continuo como milestone sin definir su resultado. Para cada uno, resolvé ID `ms-<slug>`, prioridad, estado, vencimiento duro o `—`, `nota: [[slug]]` o `—` y una próxima acción concreta. Usá el formato de la spec para `## Proyecto` y `### Milestone (id: ...)`.
+Identificá los proyectos en las carpetas de `~/second-brain/Projects/`. Cada milestone tiene un resultado que termina; no uses una materia o frente continuo como milestone sin definir su resultado. Para cada uno, resolvé ID `ms-<slug>`, prioridad, estado, vencimiento duro o `—`, `nota: [[slug]]` o `—`, `cierra cuando:` (obligatorio, ver `PROYECTOS.md`) y una próxima acción concreta. Usá el formato de la spec para `## Proyecto` y `### Milestone (id: ...)`.
 
 La prioridad es obligatoria. Si falta, proponela y esperá confirmación de Facu; un milestone nuevo `tengo que` requiere su sí. Contá activos y en espera: máximo 6 `tengo que`; si no hay lugar, Facu decide cuál baja. Un milestone en espera guarda quién, qué y `desde YYYY-MM-DD`; no inventes inicios históricos. Pausados viven completos en `state/tasks-pausadas.md` y no se reactivan desde onboarding.
 

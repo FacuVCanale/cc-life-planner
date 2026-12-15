@@ -29,7 +29,7 @@ No omitas el push después de una escritura. Para ver el planner en Obsidian, `~
 | onboarding | `state/*.md` | `state/context.md`, `goals.md`, `tasks.md`; bootstrap opcional en `~/second-brain/Projects/` |
 | archivador | tasks, archive, pausadas, log de ayer | tasks/archive/pausadas; `## Tasks activas` y status de notas del vault afectadas |
 | planner-diario | state, logs recientes, Calendar, notas del vault relevantes, repos relevantes | los dos `plans/YYYY-MM-DD.*` |
-| capturador | tasks, goals, notas del vault | tasks o goals; notas del vault afectadas |
+| capturador | tasks, pausadas, archive, goals, notas del vault | tasks o goals; notas del vault afectadas |
 | logueador | plan/log del día; scanner git en ese modo | los dos `log/YYYY-MM-DD.*`; estado/cierre/aprendizajes de notas del vault si cambió |
 | revisor-semanal | semana, goals/tasks, Bandeja, esperas, cierres | `reviews/YYYY-WW.md`; propone cambios sin editar tasks |
 | revisor-objetivos | goals, 30–90d, cierres | propone edits; modifica `goals.md` sólo con confirmación |

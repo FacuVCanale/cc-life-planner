@@ -33,7 +33,7 @@ Si el usuario pasa `silent` o ya configuró no interrumpir el prepaso del planne
 5. Regenerá entera `## Tasks activas` de cada nota afectada desde todos los milestones de `tasks.md` cuya `nota:` apunta a su slug: nombre, prioridad y estado por milestone, con sus tareas abiertas debajo. Si falta el vínculo (`nota: —`), no inventes una nota ni un mapping.
 6. La nota sigue `active` mientras tenga milestones vivos asociados. Sin ellos, `status: cerrado` requiere los cierres confirmados y todo `## Cierre` completo; en otro caso `status: dormido`. El checklist de la nota no bloquea un archivo de milestone que Facu confirmó. Conservá las notas y los encabezados de proyectos vacíos.
 
-Al resolver una transición a espera, escribí en metadata `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de la transición. Conservá la fecha de una espera que continúa; si falta su inicio histórico, no lo inventes y reportá `desde: sin dato`.
+Al resolver una transición a espera, escribí en metadata `estado: esperando a <quién> (<qué>) desde YYYY-MM-DD` con la fecha local de la transición. Conservá la fecha de una espera que continúa; si falta su inicio histórico, no lo inventes y reportá `desde: sin dato`. La espera de una sola tarea va en su línea, y `cierra cuando:` se conserva al archivar o pausar, según `PROYECTOS.md`.
 
 Al dropear, archivá como `[DROP]` con fecha ISO y motivo del usuario. Si una nota del vault no existe, reportala pero no la crees desde esta skill.
 
