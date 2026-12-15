@@ -64,6 +64,12 @@ Las skills viven en `.claude/skills/` y contienen la metodología que Claude Cod
 
 Las tareas hechas se guardan con su línea en `state/tasks-archive.md`; los milestones cerrados, con encabezado y metadata completos. Los milestones pausados viven en `state/tasks-pausadas.md`. El detalle y la historia van a la nota del vault vinculada por `nota:`; su sección `## Tasks activas` se deriva de los milestones que la referencian. `task-module-map.json` es histórico y no interviene en las skills.
 
+## Control y limpieza de tareas
+
+- `python3 scripts/control-tareas.py` marca lo que quedó viejo en `state/tasks.md`: issues cerrados, PRs que nombran una tarea, `depende:` rotos, vencidas, esperas largas y milestones sin `cierra cuando:`. No usa LLM ni escribe nada. `/plan-hoy` lo corre al empezar.
+- `scripts/limpieza-semanal.sh` corre los domingos a las 06:00 de Londres y deja `reviews/limpieza-semanal-YYYY-MM-DD.md` para aprobar (skill `limpieza-semanal`). `--dry-run` dice qué decidiría ahora. Se instala copiando `scripts/launchd/com.facu.planner-limpieza-semanal.plist` a `~/Library/LaunchAgents/` y corriendo `launchctl bootstrap gui/$(id -u)` con esa ruta. Log en `~/Library/Logs/planner-limpieza-semanal.log`.
+- Tests: `python3 -m unittest discover -s scripts/tests`.
+
 ## Integración Google Calendar
 
 `/plan-hoy` lee tus eventos del día vía MCP de Google Calendar (si está configurado) y los respeta como bloques inamovibles. La primera vez que corrás, te va a pedir autenticar.

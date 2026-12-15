@@ -32,6 +32,7 @@ No omitas el push después de una escritura. Para ver el planner en Obsidian, `~
 | capturador | tasks, pausadas, archive, goals, notas del vault | tasks o goals; notas del vault afectadas |
 | logueador | plan/log del día; scanner git en ese modo | los dos `log/YYYY-MM-DD.*`; estado/cierre/aprendizajes de notas del vault si cambió |
 | revisor-semanal | semana, goals/tasks, Bandeja, esperas, cierres | `reviews/YYYY-WW.md`; propone cambios sin editar tasks |
+| limpieza-semanal | tasks, PRs, issues y commits de los repos, `.omx/evidence/`, vault, logs y planes | `reviews/limpieza-semanal-YYYY-MM-DD.md` (la escribe `scripts/limpieza-semanal.sh`); al aplicarla con el sí de Facu, tasks vía `archivador` y `capturador` |
 | revisor-objetivos | goals, 30–90d, cierres | propone edits; modifica `goals.md` sólo con confirmación |
 
 Si una skill necesita escribir fuera de su fila, requiere confirmación explícita.
