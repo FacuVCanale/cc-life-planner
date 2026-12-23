@@ -87,12 +87,10 @@ Repo scouts sólo para tareas candidatas de código cuyo estado pueda cambiar la
 
 ## Estado
 
-Al 2026-12-09: en uso sobre `main`, un commit atrás de `origin/main` (este archivo) (último plan escrito: 2026-12-21; último log:
-2026-11-26). En el checkout hay
-trabajo sin commitear del bench de harness (`scripts/harness-bench.js`, `bench/`, cambios en
-`scripts/token-usage.js` y `viewer/viewer.js`). Rama de trabajo actual: `main`. En `origin` queda
-`noche/suscripciones` (2 commits de `token-usage` de octubre, sin mergear). Push: `origin`, `main` en
-fast-forward y sin force.
+En uso sobre `main`. El estado vivo sale de los comandos, no de este archivo: `git status -sb` (puede haber trabajo
+sin commitear de otra sesión: no se pisa ni se commitea junto con lo tuyo), `git log -1 origin/main`, y el último
+archivo de `plans/` y de `log/`. En `origin` queda `noche/suscripciones` (2 commits de `token-usage` de octubre, sin
+mergear). Push: `origin`, `main` en fast-forward y sin force.
 
 ## Privacidad
 

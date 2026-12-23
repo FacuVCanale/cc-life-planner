@@ -455,10 +455,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=ROOT, help="repo con state/ (default: el canónico)")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--hoy", help="AAAA-MM-DD; default, hoy en Londres")
+    ap.add_argument("--hoy", help="AAAA-MM-DD; default, hoy en Buenos Aires")
     ap.add_argument("--sin-gh", action="store_true", help="saltea las alertas que consultan GitHub")
     a = ap.parse_args(argv)
-    hoy = dt.date.fromisoformat(a.hoy) if a.hoy else dt.datetime.now(ZoneInfo("Europe/London")).date()
+    hoy = dt.date.fromisoformat(a.hoy) if a.hoy else dt.datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()
     try:
         r = controlar(Path(a.root).resolve(), hoy, None if a.sin_gh else Gh())
     except NoSePudoLeer as e:

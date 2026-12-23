@@ -20,7 +20,7 @@ Leé `state/tasks.md` y después, por cada milestone, buscá juntas sus ids, sus
 1. **PRs e issues**: `gh pr list --repo <dueño/repo> --state merged --search "<palabras del tema>"`, `gh pr view`, `gh issue view`, `gh search prs`. Los repos están en `state/repo-map.json` y en la nota del milestone; hay repos de Facu que no están en el mapa.
 2. **Commits**: `git -C /Users/facu/code/<repo> log --oneline --since=… --grep=…`, con la ruta absoluta escrita así. `cd <repo> && git log` se rechaza.
 3. **`.omx/evidence/`** de este repo y de los demás (`ls` y Read; está en `.gitignore`, así que una búsqueda desde la raíz puede no verlo: buscá con esa carpeta como ruta). Ahí dejan su veredicto las tandas de agentes.
-4. **Vault** (`/Users/facu/second-brain`): la nota de `nota:` (`## Estado actual`, `## Cierre`), `Meetings/` e `Inbox/granola/` desde la última limpieza o los últimos 30 días.
+4. **Vault** (`/Users/facu/second-brain`): la nota de `nota:` (`## Estado actual`, `## Cierre`), `Meetings/` e `Inbox/yogurt/` desde la última limpieza o los últimos 30 días.
 5. **`log/` y `plans/`** recientes, y `state/tasks-archive.md` por si ya se cerró con otra id.
 
 El 15/12/2026 una verificación dio por abiertas tareas con el trabajo hecho en PRs mergeados (Overworld #436 y #440) y en `.omx/evidence/`. Antes de escribir «sin evidencia» hay que haber mirado 1, 2 y 3 para esa tarea.
@@ -76,11 +76,11 @@ Sólo esto, en este orden. La numeración es corrida de punta a punta, para que 
 
 ## Aplicar
 
-Con el sí de Facu, en el chat:
+En el chat, con Facu:
 
-1. `./scripts/drive-sync.sh pull` y leé el último `reviews/limpieza-semanal-*.md` con `estado: pendiente`. Mostrale primero «Cerrar» y después el resto, en el orden del archivo.
+1. `./scripts/drive-sync.sh pull` y leé el último `reviews/limpieza-semanal-*.md` con `estado: pendiente`. Lo de «Cerrar» con su `cierra cuando:` cumplido se aplica sin preguntar y se cuenta en una línea por tarea. El resto se le muestra en el orden del archivo.
 2. Pudo pasar una semana: antes de tocar una tarea, releela en `state/tasks.md`. Si cambió desde la propuesta, manda lo nuevo.
-3. Aplicá sólo lo que aprobó. Los cierres, con `archivador`; lo demás, con `capturador`. Un cambio de prioridad o un milestone cerrado necesitan su sí explícito.
+3. Del resto, aplicá sólo lo que aprobó. Los cierres, con `archivador`; lo demás, con `capturador`. Un cambio de prioridad, o cerrar un milestone que no cumplió su `cierra cuando:`, necesita su sí explícito.
 4. En el archivo de la limpieza, cambiá `estado: pendiente` por `estado: aplicada` y agregá al final `## Aplicado <fecha>` con los números aprobados y los que no. Lo rechazado también la da por aplicada; si Facu la dejó por la mitad, sigue `pendiente`.
 5. `./scripts/drive-sync.sh push`.
 

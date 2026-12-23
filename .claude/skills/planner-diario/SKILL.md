@@ -32,11 +32,11 @@ Leé [docs/PROYECTOS.md](../../../docs/PROYECTOS.md): define milestones, priorid
 
 Vale para `/plan-hoy` y para cada vez que en el chat se rehace el día, la semana o se dice «ahora hacé X»:
 
-1. **La hora**: `TZ=Europe/London date '+%a %d/%m %H:%M'` (donde vive Facu). Entre un mensaje y otro pueden pasar horas: se mira en cada respuesta, no una vez por sesión. Lo que ya pasó no se planea ni se aconseja («hasta la reunión de las 16» a las 15:50 no sirve); el plan arranca en la hora actual.
+1. **La hora**: `TZ=America/Argentina/Buenos_Aires date '+%a %d/%m %H:%M'`. Para compararla con un evento de otra zona, pasá las dos a la misma. Entre un mensaje y otro pueden pasar horas: se mira en cada respuesta, no una vez por sesión. Lo que ya pasó no se planea ni se aconseja («hasta la reunión de las 16» a las 15:50 no sirve); el plan arranca en la hora actual.
 2. **El calendario del día** (y los 6 siguientes si se habla de la semana), con el conector de Calendar. Cada clase, reunión o turno sale de ahí con su hora y su título; nunca de memoria ni de lo que se habló en otro día.
 3. **Lo que Facu dijo en la charla** manda sobre las fuentes viejas (ya lo hizo, ya pasó, no va, cambió la hora).
 
-Usá America/Argentina/Buenos_Aires para la fecha del plan y `generated_at`, aunque la máquina esté en otra zona. Los bloques de Calendar llevan la hora en la zona del evento (Edimburgo mientras Facu vive ahí); si una entrega tiene hora, se escribe en esa misma zona.
+Usá America/Argentina/Buenos_Aires para la fecha del plan y `generated_at`, aunque la máquina esté en otra zona. Los bloques de Calendar llevan la hora en la zona del evento, dicha si no es Buenos Aires; si una entrega tiene hora, se escribe en esa misma zona.
 
 ## Reconciliar antes de priorizar
 
@@ -49,7 +49,7 @@ La actualización más nueva y explícita del usuario prevalece sobre fuentes an
 
 ## Pendientes y reuniones, verificados en su fuente
 
-- **Un pendiente se mira antes de listarlo.** Antes de poner una tarea en el tablero o decir que falta, se busca si ya está hecha: el log, el `## Estado actual` o `## Cierre` de la nota del vault, el repo (commits, el archivo entregado), el mail o el chat. Si está hecha, se archiva (`archivador`) y se cuenta en una línea, sin preguntarle a Facu si la cierra. Si Facu dice que algo ya está, se verifica en esa fuente y se cierra en el momento; con lo que no se puede verificar se le cree a él.
+- **Un pendiente se mira antes de listarlo.** Antes de poner una tarea en el tablero o decir que falta, se busca si ya está hecha: el log, el `## Estado actual` o `## Cierre` de la nota del vault, el repo (commits, el archivo entregado), el mail o el chat. Si está hecha, se archiva (`archivador`) y se cuenta en una línea, sin preguntarle a Facu si la cierra. Sólo si es una tarea compleja y no se sabe si terminó, cambió o se convirtió en otra, se le pregunta en pocas líneas. Si Facu dice que algo ya está, se verifica en esa fuente y se cierra en el momento; con lo que no se puede verificar se le cree a él.
 - **Una reunión entra si es de Facu.** El calendario `Alethia` es del equipo: un evento entra como reunión de Facu sólo si él figura como invitado o la nota del proyecto lo dice. Si no, va como «Alethia, ocupado (no figura tu invitación)» o no va. El nombre de la reunión es el título del evento; no se adivina con qué reunión se corresponde.
 - **Un dato logístico sale de una fuente o no va.** Dónde es, con qué hay que ir, cómo se presenta, qué llevar: cada uno con su fuente (el anuncio, el mail, el evento). Lo que agrega el agente por su cuenta se dice como sugerencia y por qué, nunca como requisito.
 
